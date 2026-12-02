@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Farey Crossings under Dyadic Zoom: Diophantine Bounds and Finite-Horizon Viability"
+authors:
+  - family-names: Tournier
+    given-names: Julien
+    affiliation: "Independent Researcher, France"
+    email: julien@ecomail.fr
+    orcid: "https://orcid.org/0009-0004-6298-7303"
+keywords:
+  - "Farey tessellation"
+  - "continued fractions"
+  - "badly approximable numbers"
+  - "MSC2020: 11J70"
+  - "MSC2020: 11J06"
+  - "MSC2020: 11K50"
+  - "MSC2020: 65G20"
+repository-code: "https://github.com/subwheat/farey"

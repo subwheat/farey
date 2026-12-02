@@ -35,14 +35,16 @@
 \setcounter{bottomnumber}{2}
 \setcounter{totalnumber}{4}
 \title{Farey Crossings under Dyadic Zoom:\\ Diophantine Bounds and Finite-Horizon Viability}
-\author{Julien Tournier} % Affiliation and ORCID to be supplied.
-\date{}
+\author{Julien Tournier\\ \small Independent Researcher, France\\ \small \texttt{julien@ecomail.fr}\\ \small ORCID: \href{https://orcid.org/0009-0004-6298-7303}{0009-0004-6298-7303}}
+\date{December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 We study transverse crossings of a height-truncated Farey tessellation inside shrinking angular windows. A crossing joins two intact triangles lying on opposite sides of the window axis through full-edge adjacency. With Eisenstein height and dyadic angular refinement, the required resolution multiplied by the half-width is bounded precisely at badly approximable slopes. Ejection of a convergent yields an exact threshold and a normalized asymptotic peak depending on two successive denominator scales. For four periodic continued fractions, we compute limiting cost bands and dyadic opening frequencies. A one-dimensional analogue has the same Diophantine classification; replaying 252 windows on equal-cardinality uniform grids removes all 63 Farey closures at the tested budget. Local steering favours small partial quotients on finite prefixes, whereas finitely many independently refreshed uniform probes almost surely produce limits outside the badly approximable set. For budget-independent mobility, a sharp finite-horizon uniform bound holds on a continuum of initial angles. Coupling mobility to the tested width instead produces a disconnected feasible-budget set, with a certified isolated minimum on a specified common-start sample. Numerical certificates concern recorded centres and explicit threshold witnesses rather than all intermediate simulator decisions.
 \end{abstract}
 \noindent\textbf{Keywords.} Farey tessellation; continued fractions; badly approximable numbers; dyadic refinement; viability; interval arithmetic.
+
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 11J70; Secondary 11J06, 11K50, 65G20.
 
 \section{Introduction and Model}\label{sec:model}
 \subsection{Setting and contributions}
@@ -172,7 +174,7 @@ For the secondary passive-motion baseline, the two scans use $\sigma_t=\kappa\el
 
 The nine realized sweep values are $M_0=79,99,132,165,198,232,265,298,364$, with $B=M_0\pi/(12\sqrt3)$. The local-selection streams use seeds 42 (grid and passive arms) and 77 (refreshed-probe arm); the deep lamp uses seed 42. The budget sweep uses separate start and tie seeds 42 and 617, respectively. The matched laser uses start, passive-motion and tie-permutation seeds 42, 431 and 712, respectively. These integers specify the recorded simulations, rather than a probability measure on finite samples.
 
-Exact integer heights and rational interval certificates are distinguished from the floating-point or Decimal rules used to generate trajectories. For the recorded matched laser cohort there are 5400 certified costs, 7200 independent deep-block triangulations at the two specified budgets, and 150 certified terminal prefixes. For example, at $B=40.5$ its hybrid has 720/720 openings on $t=12,\ldots,35$ and 1058/1080 on $t=0,\ldots,35$. These counts have different denominators. The certificate evaluates recorded centres, not every intermediate score, tie or unselected candidate. The same distinction applies to the other experiments. Repository provenance of additional protocol fields is documented in the companion code and data repository.
+Exact integer heights and rational interval certificates are distinguished from the floating-point or Decimal rules used to generate trajectories. For the recorded matched laser cohort there are 5400 certified costs, 7200 independent deep-block triangulations at the two specified budgets, and 150 certified terminal prefixes. For example, at $B=40.5$ its hybrid has 720/720 openings on $t=12,\ldots,35$ and 1058/1080 on $t=0,\ldots,35$. These counts have different denominators. The certificate evaluates recorded centres, not every intermediate score, tie or unselected candidate. The same distinction applies to the other experiments. Repository provenance of additional protocol fields is documented in the companion code and data repository, \url{https://github.com/subwheat/farey}, archived on Zenodo as \href{https://doi.org/10.5281/zenodo.24752805}{doi:10.5281/zenodo.24752805}.
 
 \section{Static Crossings, Ejection Peaks, and Periodic Bands}\label{sec:static}
 \subsection{The static classification}

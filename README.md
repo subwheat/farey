@@ -6,7 +6,7 @@ Companion code, data, finite certificates and figures for the manuscript [paper/
 
 ## Quick start
 
-Python 3.11+ and GNU Make are recommended (the release was tested with Python 3.13; Python 3.11+ is required for the pinned plotting dependencies). The numerical verifiers use only the standard library. The independent exhaustive 1D denominator sweep additionally uses a C++ compiler (`g++`); without it, verification falls back to checking the archived sweep records and marks that step `ARCHIVE ONLY`. For figures, install the pinned Python dependencies in a virtual environment. For the paper, install pdfLaTeX, latexmk and standard TeX Live packages (including Latin Modern, AMS, booktabs, longtable, tabularx, microtype, hyperref, graphicx).
+Python 3.12 or later and GNU Make are required (the release was tested with Python 3.13). Python 3.12 changed the summation of floats in `sum()`; under Python 3.11 or earlier the passive-baseline and active-lamp simulation checks differ from the reference records in the last one or two digits of some floating-point summaries (correlations, Khinchin means), so `make verify` reports two FAIL groups. With 3.12-style compensated summation both match the reference records exactly. The numerical verifiers use only the standard library. The independent exhaustive 1D denominator sweep additionally uses a C++ compiler (`g++`); without it, verification falls back to checking the archived sweep records and marks that step `ARCHIVE ONLY`. For figures, install the pinned Python dependencies in a virtual environment. For the paper, install pdfLaTeX, latexmk and standard TeX Live packages (including Latin Modern, AMS, booktabs, longtable, tabularx, microtype, hyperref, graphicx).
 
 ```sh
 python3 -m venv .venv
@@ -24,6 +24,8 @@ The audit's group-specific entry points are `python src/static_seams.py`, `pytho
 
 `data/` contains reference records; it is not modified by the audit. Only matched laser runs are used for the laser comparison. In the original mixed observation file, only the deep-lamp cohort is retained. The original historical simulator modules may still contain functions for other runs, but those unpaired results are neither used in the paper nor replayed by the default audit. `figures/out/` contains vector PDF files and PNG previews. `paper/main.tex` preserves the approved mathematical text and includes the seven PDFs. `make paper-journal` builds a separate, standalone source directory and a TeX-plus-figures submission archive (`paper/submission.tar.gz`); it is a generic article bundle, not a journal-specific class or a guarantee of arXiv acceptance.
 
-## Publication checklist
+## Citation and licence
 
-This is a local repository, not a public deposit. The manuscript and `CITATION.cff` identify Julien Tournier; affiliation and ORCID remain to be supplied. Confirm licensing and the author list, publish the repository, add the public repository URL and Zenodo DOI when assigned, and choose the journal/arXiv license and formatting requirements. No DOI or publication status is invented. Code is MIT; data and figures are CC BY 4.0 (see [LICENSE](LICENSE)).
+Julien Tournier, *Farey Crossings under Dyadic Zoom: Diophantine Bounds and Finite-Horizon Viability*, version 1.0.1, December 2026. Repository: <https://github.com/subwheat/farey>. Archived on Zenodo, concept DOI [10.5281/zenodo.24752805](https://doi.org/10.5281/zenodo.24752805) (resolves to the latest version). See [CITATION.cff](CITATION.cff).
+
+Version 1.0.1 publishes the full manuscript (Sections 1–6 and Appendix A) together with the original v0.1.1 certificate bundle (commit `5fac86d`). It supersedes v1.0.0, which contained only a draft of Sections 1–3. Code is MIT; data and figures are CC BY 4.0 (see [LICENSE](LICENSE)). No journal publication status is claimed.

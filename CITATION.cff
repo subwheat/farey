@@ -2,19 +2,25 @@ cff-version: 1.2.0
 message: "Please cite this repository and its accompanying manuscript when using the code or data."
 title: "Farey Crossings under Dyadic Zoom: Diophantine Bounds and Finite-Horizon Viability"
 type: software
-version: 0.1.1
-# Uncomment and complete optional author metadata and DOI before publication.
+version: 1.0.1
+date-released: "2026-12-02"
 authors:
   - family-names: "Tournier"
     given-names: "Julien"
-    # affiliation: ""
-    # orcid: "https://orcid.org/XXXX-XXXX-XXXX-XXXX"
-# doi: "10.5281/zenodo.XXXXXXX"
-# repository-code: "https://github.com/OWNER/farey-crossings"
+    affiliation: "Independent Researcher, France"
+    email: "julien@ecomail.fr"
+    orcid: "https://orcid.org/0009-0004-6298-7303"
+doi: "10.5281/zenodo.24752805"
+repository-code: "https://github.com/subwheat/farey"
 keywords:
   - Farey tessellation
   - continued fractions
   - Diophantine approximation
+  - badly approximable numbers
   - viability
   - interval arithmetic
+  - "MSC2020: 11J70"
+  - "MSC2020: 11J06"
+  - "MSC2020: 11K50"
+  - "MSC2020: 65G20"
 license: MIT

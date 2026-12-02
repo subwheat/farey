@@ -1,0 +1,210 @@
+{
+  "scope": "Finite replay, not machine verification of analytic proofs",
+  "full_controller_replay": false,
+  "groups": [
+    {
+      "group": "line",
+      "seconds": 5.568,
+      "checks": [
+        {
+          "check": "fixed-line-costs",
+          "seconds": 1.219,
+          "status": "PASS",
+          "log": "line-fixed-line-costs.log"
+        },
+        {
+          "check": "guided",
+          "seconds": 0.739,
+          "status": "PASS",
+          "log": "line-guided.log"
+        },
+        {
+          "check": "three-terrains",
+          "seconds": 1.099,
+          "status": "PASS",
+          "log": "line-three-terrains.log"
+        },
+        {
+          "check": "persistent",
+          "seconds": 0.737,
+          "status": "PASS",
+          "log": "line-persistent.log"
+        },
+        {
+          "check": "independent-denominators",
+          "seconds": 1.763,
+          "status": "PASS",
+          "log": "line-independent-denominators.log"
+        }
+      ]
+    },
+    {
+      "group": "static",
+      "seconds": 9.881,
+      "checks": [
+        {
+          "check": "360-thresholds-36-triangulations",
+          "seconds": 1.046,
+          "status": "PASS",
+          "log": "static-360-thresholds-36-triangulations.log"
+        },
+        {
+          "check": "lag-19",
+          "seconds": 0.94,
+          "status": "PASS",
+          "log": "static-lag-19.log"
+        },
+        {
+          "check": "passive-baseline",
+          "seconds": 7.892,
+          "status": "PASS",
+          "log": "static-passive-baseline.log"
+        }
+      ]
+    },
+    {
+      "group": "lamp",
+      "seconds": 10.942,
+      "checks": [
+        {
+          "check": "local-simulation",
+          "seconds": 8.803,
+          "status": "PASS",
+          "log": "lamp-local-simulation.log"
+        },
+        {
+          "check": "1050-prefixes",
+          "seconds": 1.208,
+          "status": "PASS",
+          "log": "lamp-1050-prefixes.log"
+        },
+        {
+          "check": "freeze",
+          "seconds": 0.924,
+          "status": "PASS",
+          "log": "lamp-freeze.log"
+        }
+      ]
+    },
+    {
+      "group": "laser",
+      "seconds": 5.79,
+      "checks": [
+        {
+          "check": "periodic-bands",
+          "seconds": 0.655,
+          "status": "PASS",
+          "log": "laser-periodic-bands.log"
+        },
+        {
+          "check": "block-and-matched-certificates",
+          "seconds": 5.131,
+          "status": "PASS",
+          "log": "laser-block-and-matched-certificates.log"
+        }
+      ]
+    },
+    {
+      "group": "coupled",
+      "seconds": 5.776,
+      "checks": [
+        {
+          "check": "23-exclusions",
+          "seconds": 0.743,
+          "status": "PASS",
+          "log": "coupled-23-exclusions.log"
+        },
+        {
+          "check": "isolated-routes",
+          "seconds": 1.163,
+          "status": "PASS",
+          "log": "coupled-isolated-routes.log"
+        },
+        {
+          "check": "next-feasible",
+          "seconds": 1.076,
+          "status": "PASS",
+          "log": "coupled-next-feasible.log"
+        },
+        {
+          "check": "noble-continuations",
+          "seconds": 0.733,
+          "status": "PASS",
+          "log": "coupled-noble-continuations.log"
+        },
+        {
+          "check": "mixed-route",
+          "seconds": 1.25,
+          "status": "PASS",
+          "log": "coupled-mixed-route.log"
+        },
+        {
+          "check": "15p2",
+          "seconds": 0.799,
+          "status": "PASS",
+          "log": "coupled-15p2.log"
+        }
+      ]
+    },
+    {
+      "group": "fixed",
+      "seconds": 9.946,
+      "checks": [
+        {
+          "check": "continuum",
+          "seconds": 0.749,
+          "status": "PASS",
+          "log": "fixed-continuum.log"
+        },
+        {
+          "check": "28-initial-policy-thresholds",
+          "seconds": 5.038,
+          "status": "PASS",
+          "log": "fixed-28-initial-policy-thresholds.log"
+        },
+        {
+          "check": "held-post-pointing",
+          "seconds": 1.959,
+          "status": "PASS",
+          "log": "fixed-held-post-pointing.log"
+        },
+        {
+          "check": "recentered-post-pointing",
+          "seconds": 2.192,
+          "status": "PASS",
+          "log": "fixed-recentered-post-pointing.log"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "table_checks": {
+    "2": 6,
+    "3": 4,
+    "4": 2,
+    "A1": 8,
+    "5a": 7,
+    "5b": 7,
+    "5c": 7,
+    "6a": 5,
+    "6b": 9,
+    "7a": 5,
+    "7b": 5,
+    "8": 8,
+    "A3d": 4,
+    "A3a": 7,
+    "2-ejection": 3,
+    "A3b": 20,
+    "A3c": 38,
+    "A3e": 6,
+    "A3f": 23,
+    "A3g": 30,
+    "A3h": 30,
+    "A3i": 16,
+    "A2": 10,
+    "A3h-extra": 2,
+    "A1-extra": 2
+  },
+  "seconds": 20.114,
+  "status": "PASS"
+}

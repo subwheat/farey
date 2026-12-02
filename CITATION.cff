@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this repository and its accompanying manuscript when using the code or data."
+title: "Farey Crossings under Dyadic Zoom: Diophantine Bounds and Finite-Horizon Viability"
+type: software
+version: 0.1.0
+# Replace placeholder author metadata and uncomment the DOI after Zenodo deposit.
+authors:
+  - family-names: "AUTHOR NAME TO BE SUPPLIED"
+# doi: "10.5281/zenodo.XXXXXXX"
+# repository-code: "https://github.com/OWNER/farey-crossings"
+keywords:
+  - Farey tessellation
+  - continued fractions
+  - Diophantine approximation
+  - viability
+  - interval arithmetic
+license: MIT

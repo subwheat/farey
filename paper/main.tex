@@ -1,0 +1,1374 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{microtype}
+\usepackage{graphicx}
+\graphicspath{{../figures/out/}{figures/}}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Bad}{\mathrm{Bad}}
+\newcommand{\Mreq}{M_{\mathrm{req}}}
+\newcommand{\hmin}{h_{\min}}
+\newcommand{\eulertot}{\varphi_{\mathrm E}}
+\newcommand{\openbit}{\mathsf{c}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\allowdisplaybreaks[2]
+% Permit text and figures to share pages after replacing the boxes.
+\renewcommand{\topfraction}{.93}
+\renewcommand{\bottomfraction}{.88}
+\renewcommand{\textfraction}{.07}
+\renewcommand{\floatpagefraction}{.80}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\title{Farey Crossings under Dyadic Zoom:\\ Diophantine Bounds and Finite-Horizon Viability}
+\author{} % Author details to be supplied by the authors.
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study transverse crossings of a height-truncated Farey tessellation inside shrinking angular windows. A crossing joins two intact triangles lying on opposite sides of the window axis through full-edge adjacency. With Eisenstein height and dyadic angular refinement, the required resolution multiplied by the half-width is bounded precisely at badly approximable slopes. Ejection of a convergent yields an exact threshold and a normalized asymptotic peak depending on two successive denominator scales. For four periodic continued fractions, we compute limiting cost bands and dyadic opening frequencies. A one-dimensional analogue has the same Diophantine classification; replaying 252 windows on equal-cardinality uniform grids removes all 63 Farey closures at the tested budget. Local steering favours small partial quotients on finite prefixes, whereas finitely many independently refreshed uniform probes almost surely produce limits outside the badly approximable set. For budget-independent mobility, a sharp finite-horizon uniform bound holds on a continuum of initial angles. Coupling mobility to the tested width instead produces a disconnected feasible-budget set, with a certified isolated minimum on a specified common-start sample. Numerical certificates concern recorded centres and explicit threshold witnesses rather than all intermediate simulator decisions.
+\end{abstract}
+\noindent\textbf{Keywords.} Farey tessellation; continued fractions; badly approximable numbers; dyadic refinement; viability; interval arithmetic.
+
+\section{Introduction and Model}\label{sec:model}
+\subsection{Setting and contributions}
+Continued fractions encode geodesics on the modular surface and successive mediants in the Farey tessellation \cite{series}. The local problem considered here is different from finding a good rational approximation: we ask how much resolution is necessary to connect resolved triangles on opposite sides of a prescribed axis. The threshold is defined by a discrete connectivity condition, not by the distance to the nearest rational alone. We then let the axis move while the window shrinks, and ask which crossings a controller can maintain at a fixed budget.
+
+The classical theory of badly approximable numbers gives the relevant arithmetic classification \cite{schmidt1965,beresnevich}. Schmidt's nested-interval games \cite{schmidt1966} are a conceptual precedent: the limiting point of a sequence of nested intervals is central in both settings. The structural distinction is that our problem has one controller, operating on a fixed deterministic tessellation; there is no opposing player choosing intervals. We use \emph{viability} to describe the existence of an admissible sequence of controls. For the refreshed-probe model, the related geometric property is porosity of sets defined by bounded Diophantine approximation constants; restricted continued-fraction alphabets are treated in \cite{urbanski}. The refreshed-probe probability argument uses this property with an explicit block-of-probes argument, rather than a game-theoretic winning strategy.
+
+The static classification is Theorem~\ref{thm:static}. The ejection lemma and its asymptotic normalization identify a mechanism for arbitrarily large costs, and the periodic examples provide exact reference bands. Theorem~\ref{thm:line} removes the triangular faces while retaining rational spacing. The matched-grid experiment then changes the spacing while preserving the number of vertices. These comparisons distinguish the arithmetic obstruction from the effects of angular refinement alone.
+
+The subsequent control analysis distinguishes local face-based selection from infinite-horizon claims. For a finite-horizon, target-informed controller with budget-independent mobility, the uniform minimum over all initial angles in $[15^\circ,45^\circ]$, scoring $t=0,\ldots,35$, is
+\begin{equation}\label{eq:uniform-intro}
+ B_{\rm unif}=\frac{400}{\sqrt3}\arctan\frac{2\sqrt3}{9}
+ =84.852454215363\ldots
+\end{equation}
+for every endpoint-inclusive equispaced grid of $K\ge7$ probes. This continuum statement is independent of the sampled starts and does not assert that a blind minimax controller alone achieves the bound. In contrast, the coupled-mobility experiment with $K=65$ and 30 prescribed common starts, scoring $t=1,\ldots,36$, has an isolated feasible minimum $B_*=17.648346465850\ldots$ and an open gap before its next feasible value $17.968289903584\ldots$. The latter phenomenon is a property of the specified finite viability problem and closed-half-window convention, not a universal numerical invariant of Farey geometry.
+
+\subsection{Height, windows, and crossings}
+We work in the angular sector $[0,\pi/3]$ of the disk. Its rational boundary vertices are represented by primitive integer vectors $v=(p,q)$ with $p\ge2q\ge0$, with $v=(1,0)$ and $(2,1)$ at the two endpoints. Define
+\begin{equation}\label{eq:height}
+ z_v=p-\frac q2+i\frac{\sqrt3}{2}q,\qquad
+ N(v)=|z_v|^2=p^2-pq+q^2.
+\end{equation}
+The slope of a vertex with $q>0$ is $p/q$. For an interior real slope $x>2$ and the associated angle, set
+\begin{equation}\label{eq:angle}
+ g(x)=x^2-x+1,\quad
+ \theta(x)=2\arctan\frac{\sqrt3}{2x-1},\quad
+ x(\theta)=\frac12+\frac{\sqrt3}{2}\cot\frac\theta2,
+ \quad \theta'(x)=-\frac{\sqrt3}{g(x)}.
+\end{equation}
+Thus $\theta(v)=2\arg z_v$, with $\theta(1,0)=0$. Angles and angular half-widths in formulas are in radians; degree notation is used only to label centres and widths. The half-width is $h$, not the full diameter $2h$.
+
+Two primitive vectors are Farey neighbours if $|\det(v,w)|=1$. Starting from the endpoint pair, insert the mediant $v+w$ between each adjacent pair $v,w$, and attach the triangle $(v,w,v+w)$ on their common edge. This recursively generates the sector triangulation. We use the combinatorial complex of ideal vertices, edges, and triangles (equivalently, its straight-chord realization). The norm strictly increases upon adding a nonzero vector in the sector: the complex vectors have arguments in $[0,\pi/6]$, hence positive pairwise scalar products. The height cutoff $N\le M$ is therefore ancestor-closed in the recursive construction. At finite $M\ge3$ the unwindowed complex is a triangulation of a polygon with all vertices on its boundary; its face-adjacency dual is a tree, because each new triangle is attached along one previously exposed edge.
+
+At centre $\theta$ and half-width $h$, use the closed angular interval
+\[
+ I(\theta,h)=[\theta-h,\theta+h]\cap[0,\pi/3].
+\]
+Retain all resolved vertices in $I$, all edges between retained endpoints, and all triangles with their three vertices retained. The two closed half-windows are obtained by intersecting $I$ with $(-\infty,\theta]$ and $[\theta,\infty)$, respectively. A face is \emph{pure left} or \emph{pure right} when all its vertices are in the corresponding half. In particular a rational vertex on the central axis is allowed in both halves. Define $\openbit(M,\theta,h)=1$ if a path of intact faces sharing full edges joins a pure-left face to a pure-right face, and set it to zero otherwise. A vertex contact alone does not give face adjacency.
+
+Write $V,E,F$ for the vertex, edge, and intact-face counts, including edges that bound no intact face. Let $S$ count edges shared by two intact faces and $D$ be the maximum number of intact faces incident to a vertex; set $D=0$ and $F/D=0$ if $F=0$. A well is the event $V\le1$ and $F=0$. The identity
+\begin{equation}\label{eq:euler}
+ V-E+F=\mathbf{1}_{\{V>0\}}
+\end{equation}
+holds for the induced angular complex: its vertices form a contiguous boundary arc of the outerplanar triangulation, and successive mediant insertions within this arc attach a single edge or a filled triangle along an existing edge of the contractible complex (or create its first vertex), so a nonempty complex is contractible. Indeed, if an inserted vertex lies in the arc but neither adjacent old endpoint does, the arc contains no old vertex; if both lie in the arc the insertion attaches a filled triangle along the old edge; otherwise it attaches one edge. The starting endpoint pair also has this property. This gives an Euler check independent of the crossing predicate, which must be tested separately.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.96\linewidth,height=.70\textheight,keepaspectratio]{fig1_sector.pdf}
+ \caption{The height-truncated Farey sector and a crossing window. Indicate the angular centre $\theta$, the two boundary angles $\theta\pm h$, a mixed face intersecting both halves, a pure-left and a pure-right witness face, and the path between them in the full-edge adjacency dual. All displayed faces of the path must be resolved at the same $M$ and have their vertices inside the window. A contact at a single vertex is not an edge of the dual.}
+ \label{fig:sector}
+\end{figure}
+
+\subsection{Costs, scales, and controls}
+At a fixed interior slope $x$ and half-width $h>0$, let $\Mreq(x,h)$ be the least height cutoff admitting a crossing. At fixed $M$ and interior axis $\theta$, let $\hmin(M,\theta)$ be the least half-width admitting one. Each threshold is $+\infty$ if the corresponding set of admissible values is empty (for $\hmin$ this means impossibility even in the whole sector). Define the reduced budget and required reduced cost by
+\begin{equation}\label{eq:costs}
+ B=\frac{Mh}{\sqrt3},\qquad u(M,\theta)=\frac{M\hmin(M,\theta)}{\sqrt3}.
+\end{equation}
+The two inverse threshold problems give the same bit:
+\begin{equation}\label{eq:equiv}
+ \openbit(M,\theta,h)=1\quad\Longleftrightarrow\quad u(M,\theta)\le B
+ \quad\Longleftrightarrow\quad \Mreq(x(\theta),h)\le M.
+\end{equation}
+The minima exist whenever a crossing is possible: a finite witness chain realizes the minimum over the discrete heights, and at fixed $M$ only finitely many vertices are involved. For each fixed irrational interior slope and positive width, existence follows from arbitrarily small bracketing Farey intervals and a subsequent turn to each side.
+
+Use the static labels $R_k$ for
+\begin{equation}\label{eq:clock-static}
+ h_k=\frac\pi6 2^{1-k},\qquad M_k=100\,2^{k-1},\qquad
+ U_k(x)=\frac{h_k\Mreq(x,h_k)}{\sqrt3}.
+\end{equation}
+The opening criterion is $U_k(x)\le B_0$, where $B_0=100\pi/(6\sqrt3)=30.2299894039\ldots$. The unreduced product $P_k=h_k\Mreq(x,h_k)=\sqrt3 U_k$ and the unreduced budget $C=Mh=\sqrt3 B$ are used only for conversion. In particular $C_0=52.3598775598\ldots$. The values of $U_k(x)$ and $u(M_k,\theta(x))$ need not coincide even though they give the same verdict.
+
+For moving axes we use the clock $M_t=M_0 2^t$, with decision index $t$ beginning at zero. In the nominal disk protocol, $\ell_t=(\pi/12)2^{-t}$ is the reference half-width. The actual test radius at a reduced budget $B$ is
+\[
+ h_t(B)=\frac{\sqrt3 B}{M_t}.
+\]
+With budget-independent mobility the allowed displacement is at most $\ell_t/2$; with coupled mobility it is at most $h_t(B)/2$. For the latter, $I(\theta_{t+1},h_{t+1}(B))\subseteq I(\theta_t,h_t(B))$, allowing equality at a boundary. When $M_0=200$ and $B=B_0$, the nominal clock starts at $R_2$ and the two mobility constraints agree. A $K$-probe grid is equispaced, including the two endpoints of the allowed displacement interval. The lookahead horizon is $W$; a held-candidate forecast evaluates one axis at future resolutions, whereas a recentering forecast allows further admissible controls within its horizon. In either case only the first move is executed before replanning. The refreshed-probe model uses a fixed finite number $m$ of independent uniform candidate displacements at each step, with independence across steps. The selected candidate must be one of the drawn probes.
+
+On the line $[0,1]$ use the real coordinate $y$, centre $c_t$ and real half-width $r_t=b/M_t$, where $b=Mh$ is \emph{not} divided by $\sqrt3$. Vertices have height $q^2$, not $N(p,q)$. Cells are segments between successive resolved vertices, and the crossing definition there uses one complete cell in each closed half-window, joined by consecutive segments. We give its formal consequences in Section~\ref{sec:line}.
+
+For a continued fraction $x=[a_0;a_1,a_2,\ldots]$, write $v_n=(p_n,q_n)$ for the convergents, $\tau=[a_{n+1};a_{n+2},\ldots]=a+\eta$ with $a=a_{n+1}$ and $0<\eta<1$, and $r=q_{n-1}/q_n$ when discussing two successive convergents. The golden ratio is $\varphi=(1+\sqrt5)/2$; the Euler totient is $\eulertot$. Put
+\begin{equation}\label{eq:bad}
+ D_j=\left\{x\in\mathbb R:\left|x-\frac pq\right|\ge\frac{1}{jq^2}
+ \text{ for all }p\in\mathbb Z,\ q\in\mathbb N\right\},\qquad
+ \Bad=\bigcup_{j\ge1}D_j.
+\end{equation}
+The equivalence between membership in $\Bad$ and bounded partial quotients is classical \cite{schmidt1965,beresnevich}.
+
+\subsection{Experimental register and interpretation of statistics}
+Table~\ref{tab:registry} fixes the cohorts and conventions throughout the article. All starting angles for the stochastic disk cohorts are sampled uniformly on $[15^\circ,45^\circ]$ unless explicitly prescribed. In the local-policy ablation each arm uses its own stream of starts and tie choices, so comparisons are not paired by initial angle. The matched laser and budget-sweep designs generate starts before simulation and reuse them across their arms. The matched laser shares active tie permutations; passive steps use a separate stream.
+
+The six local-selection policies consist of a passive uniform step and five lexicographic maximizers at the next level. Their recorded score tuples are $(F,S,V)$, $(\openbit)$, $(\operatorname{round}(F/D,6),F)$, $(\openbit,\operatorname{round}(F/D,6),F)$ and $(-F,-V)$, respectively. The refreshed-probe control uses the fourth active score. Here the rounding is the simulator's six-decimal score convention; the separate nine-budget sweep compares $F/D$ as an exact rational number. Ties in the local-selection arms are resolved by the recorded random-choice rule.
+
+For digit statistics, a terminal prefix consists of digits common to the endpoint slopes of the specified final window. Prefix length excludes $a_0$. The pooled geometric mean at a specified starting rank is $\exp(N_d^{-1}\sum\log a_n)$, where $N_d$ is the number of readable digits in that pool. At a fixed rank the denominator instead counts trajectories that reach that rank. The nominal final windows define prefixes in the budget-independent laser design; the actual final windows define prefixes in the coupled design. Neither a finite prefix nor a low pooled geometric mean certifies an infinite bounded alphabet. For a fixed slope drawn from an absolutely continuous distribution, the classical almost-everywhere geometric mean is the Khintchine constant $2.685452\ldots$ \cite{khintchine,bailey}; this is a reference for interpretation, not a finite-sample prediction for controlled prefixes.
+
+In cost summaries, the quantile of order $p$ is the observation at zero-based index $\lfloor pN_s\rfloor$ of the sorted list of $N_s$ costs, with $0<p<1$. The median peak is the upper median of the per-trajectory maxima in the specified block. A proportion of open states uses all scored states in its stated block, and is distinct from the proportion of trajectories open at every scored level.
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{@{}L{.16\textwidth}L{.125\textwidth}L{.18\textwidth}L{.36\textwidth}L{.105\textwidth}@{}}
+\caption{Experimental and proof-protocol register. Except where indicated, $M_t=M_0 2^t$ and each radius halves at each level. The nominal radius $\ell_0=\pi/12$; the actual disk test radius at $t=0$ is $h_0(B)=\sqrt3 B/M_0$. CF denotes continued-fraction statistics. A dash indicates no pooled digit statistic.}\label{tab:registry}\\
+\toprule
+Design & Scored levels & $M_0$; initial radius & Cohort, probes, and matching & CF ranks\\
+\midrule\endfirsthead
+\multicolumn{5}{@{}l}{\small Table \thetable\ (continued)}\\
+\toprule Design & Scored levels & $M_0$; initial radius & Cohort, probes, and matching & CF ranks\\\midrule\endhead
+\midrule\multicolumn{5}{r@{}}{\small Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Static disk & $R_2$--$R_{61}$ & $100$; $\pi/6$ at $R_1$ & Six fixed seams, 60 readings each; $B=B_0$. No probes. & --\\
+Periodic disk & All fine scales & Asymptotic & Four periodic seams; continuous corners and dyadic frequency at $B=30$. No probes. & --\\
+Matched line and controls & $t=1$--36 & $200$; $b/200$ & Six fixed centres at $b=2,10$; one guided path at $b=10$ from $5/8$, $K=65$, known target $1/\varphi$. Identical windows on four terrains. & --\\
+Passive motion baseline & $t=0$--15 & $200$; $\ell_0$ & 200 paths per speed setting; uniform steps and reflection in the admissible centre interval. Reference only. & --\\
+Cusp profile & $t=4$ & $M=3200$; $h=\pi/192$ & 11 prescribed centres at $0.25^\circ$ spacing around $3/1$. No steering. & --\\
+Local selection & $t=0$--21 & $200$; $\ell_0$ & 150 paths per arm; six policies; passive uniform step or $K=7$ grid. Extra arm with $m=7$ refreshed probes, 150 paths. Separately sampled arms. & $a_1+$; deep $a_3+$\\
+Frozen centres & Freeze at 21; score 22--37 & $200$; $\ell_0$ continued & 150 combined-rule and 150 passive centres from local selection; no further movement. & --\\
+Deep lamp & $t=0$--37 & $200$; $\ell_0$ & 40 paths, $K=7$, combined face/crossing rule; 1520 states. & $a_1+$; bins of five\\
+Budget sweep & $t=0$--29 & Nine $M_0$; $\ell_0$ fixed & 40 common starts per setting, $K=7$, shared tie draws; vary $M_0$ only. & $a_1+$\\
+Matched laser & $t=0$--35; deep 12--35 & $200$; $\ell_0$ for motion, $h_0(B)$ for test & 30 common starts per policy; passive or $K=9$; held-axis $W=1,2,3$ and hybrid $W=3$. Read at $B=30,40.5$. & Deep $a_4+$; length $a_1+$\\
+Initial state scored & $t=0$--35 & $200$; $\ell_0$ for motion, $h_0(B)$ for test & 30 common starts; $K=3,5,7,9,17,33,65$, $W=3$--6; held-axis minimax. & --\\
+Continuum guarantee & $t=0$--35 & $200$; $\ell_0$ for motion, $h_0(B)$ for test & Every start in $[15^\circ,45^\circ]$, every equispaced $K\ge7$; three preassigned targets; no required lookahead. & --\\
+Post-pointing, fixed mobility & $t=1$--36 & $200$; $\ell_0$ for motion, $h_0(B)$ for test & Same 30 starts; $K=65$, held-axis $W=3$ or recentering $W=3$--6; fixed noble on same clock. & --\\
+Post-pointing, coupled mobility & $t=1$--36 & $200$; $h_0(B)$ for motion and test & Same 30 starts, $K=65$, $W=4$--6 and a $W=3$ variant. Alternative optimum and an additional single-start witness at $B=15.2$. & $a_1+$; deep $a_4+$\\
+\end{longtable}
+\endgroup
+
+For the secondary passive-motion baseline, the two scans use $\sigma_t=\kappa\ell_t$ with $\kappa\in\{0,0.25,0.5,0.75,1,1.5,2.5,5\}$, and $\sigma_t=(\ell_0/2)2^{-\alpha t}$ with $\alpha\in\{0,0.25,0.5,0.75,1,1.25,1.5,2\}$, respectively. Each move before reflection is $\sigma_t\xi_t$, $\xi_t$ uniform on $[-1,1]$. This baseline is not used as a claim of an invariant opening frequency.
+
+The nine realized sweep values are $M_0=79,99,132,165,198,232,265,298,364$, with $B=M_0\pi/(12\sqrt3)$. The local-selection streams use seeds 42 (grid and passive arms) and 77 (refreshed-probe arm); the deep lamp uses seed 42. The budget sweep uses separate start and tie seeds 42 and 617, respectively. The matched laser uses start, passive-motion and tie-permutation seeds 42, 431 and 712, respectively. These integers specify the recorded simulations, rather than a probability measure on finite samples.
+
+Exact integer heights and rational interval certificates are distinguished from the floating-point or Decimal rules used to generate trajectories. For the recorded matched laser cohort there are 5400 certified costs, 7200 independent deep-block triangulations at the two specified budgets, and 150 certified terminal prefixes. For example, at $B=40.5$ its hybrid has 720/720 openings on $t=12,\ldots,35$ and 1058/1080 on $t=0,\ldots,35$. These counts have different denominators. The certificate evaluates recorded centres, not every intermediate score, tie or unselected candidate. The same distinction applies to the other experiments. Repository provenance of additional protocol fields is documented in the companion code and data repository.
+
+\section{Static Crossings, Ejection Peaks, and Periodic Bands}\label{sec:static}
+\subsection{The static classification}
+For a fixed irrational slope $x$, the successive Farey brackets containing $x$ determine a unique infinite ray of mixed triangles in the dual tree. In the following, we use the word \emph{seam} for this ray. Its angular brackets are nested. The successive convergent pairs occur on this ray: starting with the endpoints $(1,0),(2,1)$, the initial mediants of denominator one reach $(a_0,1)$, whereupon the bracket is $v_{-1},v_0$ with $v_{-1}=(1,0)$ and $v_0=(a_0,1)$. Given a bracketing pair $v_n,v_{n-1}$, the direction of $x$ is represented by $\tau v_n+v_{n-1}$ with $\tau=[a_{n+1};\ldots]$. The determinant of the pair is a unit. Thus the slopes of $v_{n-1}+jv_n$ move monotonically towards $v_n$, remaining on the side of $v_{n-1}$ for $1\le j\le a_{n+1}$. After exactly these insertions the bracket is $v_n,v_{n+1}$, with $v_{n+1}=a_{n+1}v_n+v_{n-1}$. Induction proves the claim and identifies every run of the seam. At a triangle with bracket endpoints $A,B$ and mediant $A+B$, one child is again mixed, and the other lies wholly on one side of the axis. The root triangle of the latter child-subtree is the first pure witness on that branch. It has mediant $2A+B$ or $A+2B$, according to the side. All descendants on that branch lie inside the angular bracket of the witness and have strictly larger height than its mediant.
+
+Consequently, a crossing must leave the seam into a pure branch on each side. The unique dual path between those pure branches passes through their attachment triangles. If a mixed bracket is outside the window, no crossing path can use its triangle. Once a bracket lies inside the window, every subsequent seam bracket and every attached pure branch within that bracket lies inside. Among such admissible brackets, take the earliest available pure witness on each side. This minimizes the maximum required height: within each run of mediants on one side the witness heights increase; between successive runs the bracket endpoints increase componentwise whenever they are replaced by a mediant. In particular, if a later candidate on the same side were to follow a change of side, its root includes as a summand a seam endpoint on that side at least as large componentwise as the last one retained on that side, and its other endpoint has also increased. More explicitly, on the side of smaller angle the pure witness always has the form $2A+B$ with $A$ the current smaller-angle endpoint, and on the other side it is $A+2B$ with $B$ the current larger-angle endpoint. Both expressions are nondecreasing componentwise along the seam. The norm is increasing under such sector-vector additions in the mediant construction. Equivalently, for successive brackets, each of these expressions increases by a positive multiple of an existing endpoint. Thus the first two witnesses, one per side, suffice, and no path using a later witness or a deeper pure descendant can reduce the threshold. This observation will be used in the ejection and periodic calculations.
+
+\begin{theorem}[Static bounded-cost classification]\label{thm:static}
+For every irrational $x>2$,
+\begin{equation}\label{eq:static-thm}
+ \sup_{k\ge2}U_k(x)<\infty
+ \quad\Longleftrightarrow\quad \sup_{n\ge1}a_n(x)<\infty
+ \quad\Longleftrightarrow\quad x\in\Bad.
+\end{equation}
+If the partial quotients are unbounded, every finite positive reduced budget produces arbitrarily long blocks of consecutive closed states on the static dyadic clock.
+\end{theorem}
+\begin{proof}
+First assume that $a_n\le A$ for $n\ge1$. The convergent identities
+\begin{equation}\label{eq:conv}
+ q_{n+1}=a_{n+1}q_n+q_{n-1},\quad
+ |\det(v_n,v_{n-1})|=1,\quad
+ \left|x-\frac{p_n}{q_n}\right|<\frac{1}{q_nq_{n+1}}
+\end{equation}
+follow from the continued-fraction recurrence. Consecutive convergents bracket $x$. On a sufficiently small compact interval about $x$, contained in $(2,\infty)$, the map $\theta$ is Lipschitz with a finite constant $L_1$, by \eqref{eq:angle}. Fix $L>0$ such that $L^2>L_1$. For sufficiently small $h$ take the first index $n$ with $q_n\ge Lh^{-1/2}$. The denominator recurrence gives
+\[
+ Lh^{-1/2}\le q_n\le (A+1)Lh^{-1/2},\qquad
+ q_n<q_{n+1}\le(A+1)^2Lh^{-1/2}.
+\]
+The two convergents $v_n,v_{n+1}$ are then Farey neighbours, and their angular distances to the axis are at most $L_1/q_n^2<h$ and $L_1/q_{n+1}^2<h$. Their entire bracket is inside the window. Starting from this bracket the mediants of the seam stay inside it. The continued-fraction recurrence implies that a run of successive mediants on the same side has length at most $A$: with a bracketing pair $v_j,v_{j-1}$, the vectors $v_{j-1}+i v_j$, $1\le i\le a_{j+1}$, lie on the side of $v_{j-1}$, while the next one lies on the side of $v_j$. Therefore a witness on each side is reached after at most $A+1$ seam steps and one additional mediant for the pure branch. The denominators of these finitely many witnesses are bounded by a constant depending on $A$ times $q_n+q_{n+1}$, since each step is an addition of two vectors. Their slopes belong to the initial compact interval. By $N(p,q)=q^2g(p/q)$, all their heights, including the intermediate mixed triangles, are $O_{x,A}(1/h)$. The dual path between the witnesses gives $\Mreq(x,h)=O_{x,A}(1/h)$. All finitely many earlier dyadic widths have finite thresholds, so $\sup_{k\ge2}U_k(x)<\infty$.
+
+For the converse, Lemma~\ref{lem:eject} below shows that each sufficiently deep index with $a=a_{n+1}\ge2$ produces a dyadic level $k$ at which
+\begin{equation}\label{eq:finite-lower}
+ U_k(x)\ge\frac12\sqrt{\frac37}\,a^2\frac{q_n}{q_{n-1}}.
+\end{equation}
+The ratio on the right is at least one. Along a subsequence of unbounded partial quotients these lower bounds tend to infinity. The corresponding levels tend to infinity because the excluded convergents approach $x$ and the angular distance tends to zero. This proves the first equivalence; the second is the classical characterization recalled after \eqref{eq:bad}.
+
+Finally $\Mreq(x,h)$ is nondecreasing as $h$ decreases: any crossing admissible in a smaller window is admissible in a larger window at the same axis and resolution. Hence for $j\ge0$,
+\[
+ U_{k+j}(x)\ge 2^{-j}U_k(x).
+\]
+If $U_k(x)>B$, all integers $j\ge0$ satisfying $j<\log_2(U_k(x)/B)$ yield a closed state. This gives at least $\lceil\log_2(U_k(x)/B)\rceil$ consecutive closures starting at $k$. Unboundedness proves the final assertion. This lower bound does not determine the exact length of a blackout, since the threshold may jump again before the window reopens.
+\end{proof}
+
+\subsection{The ejection lemma}
+\begin{lemma}[Exact ejection threshold]\label{lem:eject}
+Let $x>2$ be irrational, and take an index $n$ with $q_{n-1}>0$ such that $v_n,v_{n-1},v_n-v_{n-1}$ belong to the sector cone. Suppose $a=a_{n+1}\ge2$. Put
+\[
+ d=|\theta(v_{n-1})-\theta(x)|,\qquad b_j=v_{n-1}+jv_n,\qquad
+ w=v_{n-1}+(a+2)v_n.
+\]
+Then for every $h$ with $d/2\le h<d$,
+\begin{equation}\label{eq:eject}
+ \Mreq(x,h)=N(w).
+\end{equation}
+At the first dyadic width $h_k$ strictly smaller than $d$ (for $n$ sufficiently large), \eqref{eq:finite-lower} holds.
+\end{lemma}
+\begin{proof}
+The condition on the three vectors holds at all sufficiently large $n$. In fact $v_n-v_{n-1}=(a_n-1)v_{n-1}+v_{n-2}$, a nonzero vector in the sector as soon as the two earlier convergents lie there. Write $q=q_n$, $s=q_{n-1}$, $r=s/q$, and $\tau=a+\eta=[a_{n+1};\ldots]$. The vector $\tau v_n+v_{n-1}$ represents the direction of $x$ by the convergent formula
+\begin{equation}\label{eq:tail}
+ x=\frac{\tau p_n+p_{n-1}}{\tau q+s}.
+\end{equation}
+Extend $z$ linearly to real pairs. For nonzero vectors in the cone, the Euclidean scalar product of their images under $z$ is strictly positive, since their arguments differ by at most $\pi/6$. In particular the identities
+\[
+ z_{v_n}=z_{v_{n-1}}+z_{v_n-v_{n-1}},\qquad
+ z_{v_n}+z_{v_{n-1}}=2z_{v_{n-1}}+z_{v_n-v_{n-1}}
+\]
+imply $|z_{v_n}|>|z_{v_{n-1}}|$ and $|z_{v_n}+z_{v_{n-1}}|>2|z_{v_{n-1}}|$. The determinant in the $z$-plane equals $\sqrt3/2$ times the integer determinant in the $(p,q)$-plane. Thus for any nonzero vector $v$ representing a direction in the sector,
+\begin{equation}\label{eq:det-angle}
+ 2\sin\frac{|\theta(v)-\theta(x)|}{2}
+ =\frac{\sqrt3\,|\det(v,\tau v_n+v_{n-1})|}
+ {|z_v|\,|\tau z_{v_n}+z_{v_{n-1}}|}.
+\end{equation}
+Use $|\det(v_n,v_{n-1})|=1$. If $d_y=|\theta(y)-\theta(x)|$, division of \eqref{eq:det-angle} for $v_n$ and $b_1$ by the same identity for $v_{n-1}$ gives
+\[
+ \frac{\sin(d_{v_n}/2)}{\sin(d/2)}
+ =\frac{|z_{v_{n-1}}|}{\tau |z_{v_n}|}<\frac12,\qquad
+ \frac{\sin(d_{b_1}/2)}{\sin(d/2)}
+ =\left(1-\frac1\tau\right)\frac{|z_{v_{n-1}}|}{|z_{v_n}+z_{v_{n-1}}|}<\frac12.
+\]
+Here $\tau>2$. Convexity of $\arcsin$ on $[0,1)$ and $\arcsin(0)=0$ give $d_{v_n}<d/2$ and $d_{b_1}<d/2$. Consequently $v_n$ and $b_1$ are admitted for the stated $h$, whereas $v_{n-1}$ is not. They are the first intact bracketing pair along the seam: the preceding bracket has endpoints $v_n,v_{n-1}$, and every preceding bracket contains the excluded direction $\theta(v_{n-1})$. All subsequent brackets lie inside the first intact one.
+
+As a function of $j$, the slope of $b_j$ moves strictly monotonically from the slope of $v_{n-1}$ towards that of $v_n$, because the endpoints have nonzero determinant. Equation~\eqref{eq:tail} places $x$ between the slopes of $b_a$ and $b_{a+1}$, since $a<\tau<a+1$. Thus the first mixed triangle with bracket $v_n,b_1$ has mediant $b_2$ on the side of $v_{n-1}$, and the subsequent mediants on that side are $b_3,\ldots,b_a$ if present. Its pure child on that side is the triangle with endpoints $b_1,b_2$ and mediant $b_1+b_2=2v_{n-1}+3v_n$. The first return to the opposite side has mediant $b_{a+1}$ with bracket $v_n,b_a$. Its pure child has mediant $v_n+b_{a+1}=w$. All vertices on the path from the former pure child to the latter are in the first intact bracket. The difference
+\[
+ w-(2v_{n-1}+3v_n)=(a-1)v_n-v_{n-1}
+   =(a-2)v_n+(v_n-v_{n-1})
+\]
+is a nonzero vector in the sector cone. Positivity of scalar products gives $N(w)>N(2v_{n-1}+3v_n)$. Every intermediate mixed mediant has norm smaller than $N(w)$, since $w$ is a later sum of vectors in the cone. The path is therefore resolved at $N(w)$. Before the first intact bracket all mixed faces are excluded; from that bracket through the first return, no earlier branch on the side of $v_n$ is available. All later pure witnesses on that side have at least the height of $w$ by the seam monotonicity above, and all their descendants have greater height. Tree uniqueness excludes paths avoiding the seam attachment of the two opposite-side witnesses. This proves \eqref{eq:eject}.
+
+For the quantitative bound, specialize \eqref{eq:det-angle} to $v_{n-1}$:
+\[
+ 2\sin(d/2)=\frac{\sqrt3\,\tau}{|z_{v_{n-1}}|\,|\tau z_{v_n}+z_{v_{n-1}}|}.
+\]
+Since $d\ge2\sin(d/2)$, $h\ge d/2$, $|z_w|\ge(a+2)|z_{v_n}|$, and $|\tau z_{v_n}+z_{v_{n-1}}|\le(\tau+1)|z_{v_n}|$, we have
+\begin{align*}
+ \frac{hN(w)}{\sqrt3}
+ &\ge\frac12(a+2)^2\frac{\tau}{\tau+1}\frac{|z_{v_n}|}{|z_{v_{n-1}}|}\\
+ &\ge\frac12 a^2\frac{|z_{v_n}|}{|z_{v_{n-1}}|}.
+\end{align*}
+The last inequality follows from $\tau>a$ and $(a+2)^2 a/(a+1)>a^2$. The slopes $p_n/q$ and $p_{n-1}/s$ are at least 2 and differ by $1/(qs)\le1$. The polynomial $g$ is increasing on $[2,\infty)$ and $g(y)/g(y+1)\ge3/7$ for $y\ge2$; indeed $7g(y)-3g(y+1)=4y^2-10y+4=2(2y-1)(y-2)\ge0$. Hence $|z_{v_n}|/|z_{v_{n-1}}|\ge(q/s)\sqrt{3/7}$. The first dyadic width below $d$ is at least $d/2$ by the halving schedule, which proves \eqref{eq:finite-lower}.
+\end{proof}
+
+\subsection{Universal leading coefficient and dyadic phase}
+\begin{proposition}[Reduced ejection peak]\label{prop:peak}
+Under the hypotheses of Lemma~\ref{lem:eject}, write $x_{n-1}=p_{n-1}/q_{n-1}$ and $x_w$ for the slope of $w$. The continuous reduced product at the ejection is
+\begin{equation}\label{eq:exactpeak}
+ \frac{dN(w)}{\sqrt3}
+ =\frac{(a+2+r)^2}{r}\frac{\tau}{\tau+r}
+ \frac{g(x_w)}{\sqrt{g(x)g(x_{n-1})}}\frac{d/2}{\sin(d/2)}.
+\end{equation}
+For a fixed $x$, along any subsequence with $n\to\infty$ and $a=a_{n+1}\to\infty$,
+\begin{equation}\label{eq:asymppeak}
+ \frac{dN(w)}{\sqrt3}\sim(a_{n+1}+2)^2\frac{q_n}{q_{n-1}}.
+\end{equation}
+At the first dyadic width strictly smaller than $d$, the sampled cost is exactly $U_k=\rho\,dN(w)/\sqrt3$ with $\rho=h_k/d\in[1/2,1)$.
+\end{proposition}
+\begin{proof}
+Equation~\eqref{eq:det-angle} for $v_{n-1}$ and $|\det(v_{n-1},\tau v_n+v_{n-1})|=\tau$ yield
+\[
+ 2\sin(d/2)=\frac{\sqrt3\,\tau}{s(\tau q+s)\sqrt{g(x_{n-1})g(x)}}.
+\]
+The denominator of $w$ is $(a+2)q+s=q(a+2+r)$, so $N(w)=q^2(a+2+r)^2g(x_w)$. Multiply the preceding identity by $N(w)/\sqrt3$ and by $(d/2)/\sin(d/2)$ to obtain \eqref{eq:exactpeak}. This product is the one-sided limit of $h\Mreq(x,h)/\sqrt3$ as $h\uparrow d$ from below by Lemma~\ref{lem:eject}; it need not mark a strict discontinuity if the same height is already required just above $d$.
+
+As $n\to\infty$, the slopes of both successive convergents converge to $x$; the slope of $w$, a positive linear combination, is between them and also converges to $x$. The function $g$ is positive and continuous. Moreover $d\to0$, $0<r\le1$, and $a<\tau<a+1$. Thus along the stated subsequence
+\[
+ \frac{(a+2+r)^2}{(a+2)^2}\to1,\qquad \frac{\tau}{\tau+r}\to1,\qquad
+ \frac{g(x_w)}{\sqrt{g(x)g(x_{n-1})}}\to1,\qquad
+ \frac{d/2}{\sin(d/2)}\to1.
+\]
+Substitution into \eqref{eq:exactpeak}, and $1/r=q_n/q_{n-1}$, give \eqref{eq:asymppeak}. Equivalently, the angular Jacobian $\sqrt3/g(x)$ and the height factor $g(x)$ cancel after division by $\sqrt3$: the leading coefficient in the reduced cost is one. The unreduced continuous product has leading coefficient $\sqrt3$. The phase identity follows from \eqref{eq:eject} and the dyadic schedule.
+\end{proof}
+
+If two consecutive partial quotients satisfy $a_n=a_{n+1}=A\to\infty$, then $q_n/q_{n-1}=A+q_{n-2}/q_{n-1}=A+O(1)$. Equation~\eqref{eq:asymppeak} gives cubic-order continuous products, and the dyadic reading preserves at least half the continuous value. Thus a law depending only quadratically on the next quotient does not in general describe the peak; the preceding denominator scale matters.
+
+\subsection{\texorpdfstring{A two-plateau blackout at $10e^\circ$ and six fixed seams}{A two-plateau blackout and six fixed seams}}
+For the axis $\theta=10e^\circ=\pi e/18$ radians, the relevant convergents at $R_{30}$ are
+\[
+ v_n=(94504,23151),\qquad v_{n-1}=(12385,3034),\qquad a=59.
+\]
+The complete quotient is $\tau\simeq59.608032$, the denominator ratio $q_n/q_{n-1}\simeq7.630521$, and $\rho\simeq0.538327003$. The witness $w=v_{n-1}+61v_n=(5777129,1415245)$ has height $27\,202\,084\,961\,061$. To compare \eqref{eq:asymppeak} with the finite identity, define $A_0=(a+2)^2/r$, $A_1=(a+2+r)^2\tau/[r(\tau+r)]$, and $A_2=dN(w)/\sqrt3$. The second retains the two complete-quotient corrections in \eqref{eq:exactpeak}, and the third includes the angular and norm factors as well. The recorded interval calculations, converted to reduced units, give
+\begin{equation*}
+\begin{array}{lrr}
+ \toprule
+ & \text{Continuous product} & \text{Dyadic product at }R_{30}\\
+ \midrule
+ A_0\text{ (leading term)} & 28393.167765 & 15284.808914\\
+ A_1\text{ (correction in }r,\tau\text{)} & 28452.743363 & 15316.880067\\
+ A_2\text{ (full geometry)} & 28452.743470 & 15316.880124\\
+ \bottomrule
+\end{array}
+\end{equation*}
+The sampled column is $\rho A_i$. Each reduced entry is rounded to six decimal places after division by $\sqrt3$ within the rational interval verifier. The relative underestimate of the leading term, relative to the full product, is approximately $0.2094\%$. The corrected and full sampled products differ by about $5.8\times10^{-5}$ in reduced units, and agree when rounded to four decimal places. The comparison illustrates both finite continued-fraction corrections and dyadic sampling.
+
+The first height remains required on $R_{30},\ldots,R_{37}$. At $R_{38}$ a second threshold jump requires the witness $(22635996,5545225)$ of height $417\,616\,144\,293\,541$; this threshold persists through $R_{44}$. At the static budget $B_0$ the two plateaux together give 13 successive closed states, $R_{30},\ldots,R_{42}$, partitioned into eight on the first plateau and five on the second. If the first plateau had persisted, its dyadic cost alone would have given nine closed states through $R_{38}$ and reopened at $R_{39}$. The second jump therefore adds four closed levels relative to that counterfactual, rather than nine plus four as a partition of the observed plateaux. The actual reopening is at $R_{43}$, where $U_{43}\simeq28.7049<B_0$.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.96\linewidth,height=.70\textheight,keepaspectratio]{fig2_blackout.pdf}
+ \caption{Two-stage closure for the fixed seam $\theta=10e^\circ$. Plot the reduced required cost $U_k$ relative to the constant budget $B_0$ (horizontal line $U_k/B_0=1$). The plateau of height $27\,202\,084\,961\,061$ on $R_{30}$--$R_{37}$ is followed at $R_{38}$ by the threshold $417\,616\,144\,293\,541$. A dashed extension of the first plateau gives the counterfactual reopening at $R_{39}$; the measured reopening is $R_{43}$. Mark the thirteen consecutive closed states and distinguish actual plateaux from the counterfactual duration.}
+ \label{fig:10e}
+\end{figure}
+
+Table~\ref{tab:static} reports the six fixed axes in reduced units. The heights in this experiment are integers; the angular membership comparisons are certified by outward-rounded rational enclosures. At each of the first three measured levels for each axis, a separate induced-complex enumeration at $\Mreq-1$ and $\Mreq$ verifies closure and opening, respectively, including the Euler check \eqref{eq:euler}. There are 360 threshold readings and 36 such triangulations. The two explicitly nonperiodic continued fractions in the last rows are defined for all ranks. In contrast, the membership in $\Bad$ of the individual transformed slopes of $60^\circ/\pi$ and $10e^\circ$ is not determined by the finite computation. In particular, the known continued fraction of $e$ does not give the continued fraction of $\frac12+\frac{\sqrt3}{2}\cot(\pi e/36)$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Six fixed seams, $R_2$--$R_{61}$ at $B_0=30.229989\ldots$. Both extrema are of $U_k$ (not $P_k$). The peak index is the level at which the maximum is observed; the last column is the longest observed run of consecutive closures. The final two slopes have $a_0=3$.}\label{tab:static}
+\begin{tabular}{@{}L{.35\linewidth}rrrrr@{}}
+\toprule
+Seam & Open/60 & $\min U_k$ & $\max U_k$ & Peak $k$ & Run\\
+\midrule
+Noble $x=2+\varphi$ &42&13.67907&40.06725&14&2\\
+Crystal $\theta=30^\circ$ &35&7.25047&87.94780&20&2\\
+$\theta=60^\circ/\pi$ &23&8.32886&1711.57050&59&8\\
+$\theta=10e^\circ$ &25&8.21104&15316.88012&30&13\\
+$a_j=2$ for $j=1,2,4,8,\ldots$; $1$ otherwise &41&9.27770&54.33442&52&2\\
+$[3;2,2,3,3,4,4,\ldots]$ &22&7.20796&768.76980&57&5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Periodic bands from staircase corners}\label{subsec:periodic}
+We next calculate asymptotic cost bands for periodic continued fractions. To separate the continuous staircase from the sampled values, write
+\[
+ \mathcal U(x,h)=h\Mreq(x,h)/\sqrt3.
+\]
+Let $v_n,v_{n-1}$ be sufficiently deep successive convergents and retain the notation $q=q_n$, $r=q_{n-1}/q$, $\tau=[a_{n+1};\ldots]$ and $a=\lfloor\tau\rfloor$. For $0\le j<a$, the bracket with endpoints $v_n$ and $b_j=v_{n-1}+jv_n$ is followed by the bracket with endpoints $v_n,b_{j+1}$. These are exactly the successive seam brackets during this run. Let $h_{n,j}$ be the larger angular distance from $x$ to the two endpoints of the first bracket. If this is the first intact bracket in the window, then the two first pure witnesses have mediants
+\begin{equation}\label{eq:periodic-witness}
+ 2v_{n-1}+(2j+1)v_n,\qquad v_{n-1}+(a+2)v_n.
+\end{equation}
+The first witness is $b_j+b_{j+1}$ on the side of $v_{n-1}$, since $j+1\le a$; the opposite witness occurs at the first return $b_{a+1}$ and is $v_n+b_{a+1}$. All their ancestors on the seam after the first intact bracket are inside it. The same-side witnesses have nondecreasing height, by the monotonicity of the endpoint sums proved at the beginning of Section~\ref{sec:static}, and the first opposite witness has minimal height on its side. Thus the threshold is exactly the maximum of the two heights in \eqref{eq:periodic-witness}. This argument also applies if $a=1$, where Lemma~\ref{lem:eject} is not needed.
+
+The convergent formula \eqref{eq:tail} and unit determinant give the exact slope errors
+\begin{equation}\label{eq:errors}
+ \left|x-\frac{p_n}{q}\right|=\frac{1}{q^2(\tau+r)},\qquad
+ |x-x_{b_j}|=\frac{\tau-j}{q^2(r+j)(\tau+r)}.
+\end{equation}
+For the second identity subtract the two quotients with tails $\tau$ and $j$; the numerator has absolute value $\tau-j$ and the product of denominators is $q^2(\tau+r)(j+r)$. In a fixed periodic phase, all endpoint slopes tend to $x$, $r$ tends to a positive limiting value, and $a,\tau$ are fixed. The mean-value theorem applied to \eqref{eq:angle}, together with \eqref{eq:errors}, therefore gives
+\[
+ \frac{q^2g(x)}{\sqrt3}h_{n,j}\longrightarrow
+ H_j:=\frac{\max\{1,(\tau-j)/(r+j)\}}{\tau+r},
+\]
+where $r$ on the right is its limiting phase value. Similarly the denominators of the witnesses in \eqref{eq:periodic-witness} are $q(2r+2j+1)$ and $q(r+a+2)$. Their slopes tend to $x$, so if $M_{n,j}$ denotes the height threshold for this first intact bracket,
+\[
+ \frac{M_{n,j}}{q^2g(x)}\longrightarrow G_j:=\max\{2r+2j+1,r+a+2\}^2.
+\]
+We have used $r$ for the finite ratio as well as its limiting value in these two displayed expressions; the phase is specified explicitly below.
+
+Let $H_j^-$ denote the previous bracket width expressed in the same normalization. For $j>0$, $H_j^-=H_{j-1}$. At $j=0$ the previous bracket is the last bracket of the preceding continued-fraction run. If that preceding phase has values $a',\tau',r'$ and last index $a'-1$, its width normalized with $q_{n-1}^2g(x)/\sqrt3$ is $H_{a'-1}(\tau',r')$. In the current normalization it is
+\begin{equation}\label{eq:prevwidth}
+ H_0^- = H_{a'-1}(\tau',r')/r^2.
+\end{equation}
+Since brackets are nested, $H_j^-\ge H_j$. A positive-width active step, meaning $H_j^- > H_j$, has limiting reduced corners
+\begin{equation}\label{eq:corners}
+ L_j=H_jG_j,\qquad L_j^+=H_j^-G_j.
+\end{equation}
+To see this directly, at finite depth the interval of widths for which a bracket is first intact is $[h_{n,j},h_{n,j}^-)$, and $\Mreq$ is the constant $M_{n,j}$ there. Multiplication by $h/\sqrt3$ gives the two one-sided corner values. If a phase has limiting zero width, its width ratio tends to one and contributes no limiting logarithmic length. Its limiting cost is between the corners of the adjacent noncollapsed steps: the heights are nondecreasing as widths decrease, while the two endpoint widths have asymptotically the same value. Hence such a phase adds neither a more extreme corner nor a positive-frequency interval. Consecutive positive-width steps may have the same height; keeping them separate does not alter any of the results.
+
+For completeness, the two continuous threshold problems have the same limiting extrema. As the width decreases, list the distinct successive heights as $m_i$ and their first admissible radii as $s_i$, ordered with $m_i$ increasing and $s_i$ decreasing. Then $\Mreq=m_i$ on $[s_i,s_{i-1})$ and $\hmin=s_i$ on $[m_i,m_{i+1})$. The corresponding products have lower corners $m_is_i/\sqrt3$ in both parametrizations; the upper corner $m_i s_{i-1}/\sqrt3$ in the first is the upper corner of the previous interval in the second. Restricting $M$ to integers does not affect the asymptotic extrema, because the error in the product from replacing $m_i$ by $m_i-1$ is at most $s_{i-1}/\sqrt3\to0$.
+
+Here are the substitutions that give the four exact bands. For a period of length one, $\tau=a+1/\tau$ and $r=1/\tau$ in the limit. For the alternating period $(1,2)$, the two values are $\tau_1=(1+\sqrt3)/2$ and $\tau_2=1+\sqrt3$, with $r_i=1/\tau_{i-1}$ using cyclic indices. This is obtained from the reversed ratio recurrence $r_n=1/(a_n+r_{n-1})$; the period-one and period-two backward tails have the same periodic digits as the corresponding forward tails. Convergence follows, for example, by expressing the finite reversed continued fractions as convergents of these infinite tails, whose successive bracketing intervals shrink by the denominator recurrence. Applying \eqref{eq:prevwidth}--\eqref{eq:corners} gives the following positive-width intervals in reduced product, with phases listed in the order of the run indices:
+\begin{align*}
+ (1):\;&\left[\frac{15+7\sqrt5}{2},\ 20+9\sqrt5\right];\\
+ (2):\;&\left[3+\frac{11\sqrt2}{4},\ 20+\frac{57\sqrt2}{4}\right];\\
+ (1,2):\;&[12+7\sqrt3,\ 45+26\sqrt3],\quad
+ [3+2\sqrt3,\ 12+7\sqrt3];\\
+ (3):\;&\left[\frac{20}{3}+\frac{77\sqrt{13}}{39},\ \frac{85}{2}+\frac{307\sqrt{13}}{26}\right],\quad
+ \left[4+\frac{17\sqrt{13}}{13},\ \frac{15}{2}+\frac{57\sqrt{13}}{26}\right].
+\end{align*}
+For $(1)$ the active index is $j=0$; for $(2)$ it is $j=1$; for $(1,2)$ both active indices occur in the run of digit 2, at $j=0,1$; for $(3)$ they are $j=1,2$. For example, with $a=3$, $r=(\sqrt{13}-3)/2$, $\tau=(3+\sqrt{13})/2$, one obtains $H_1=1/6+7\sqrt{13}/78$, $H_2=\sqrt{13}/13$, $H_1^-=3/2+11\sqrt{13}/26$, $H_2^-=H_1$, $G_1=31/2+7\sqrt{13}/2$, and $G_2=17+4\sqrt{13}$. Their products give the two displayed bronze intervals. For the silver case $H_1=\sqrt2/4$, $H_1^-=1+3\sqrt2/4$, $G_1=11+6\sqrt2$; multiplication gives its endpoints. For the noble case $H_0=1/2+3\sqrt5/10$, $H_0^-=3/2+7\sqrt5/10$, $G_0=15/2+5\sqrt5/2$. In the alternating case, the two active steps have $G_0=G_1=12+6\sqrt3$, $H_0=1/2+\sqrt3/3$, $H_1=\sqrt3/6$, $H_0^-=2+7\sqrt3/6$, and $H_1^-=H_0$. These substitutions establish the exact corners without a numerical extrapolation.
+
+It remains to justify the limiting dyadic sampling frequencies. If the digit period has length $p$, its denominator recurrence has matrix product formed from the matrices $\begin{pmatrix}a&1\\1&0\end{pmatrix}$. For the four periods, the dominant eigenvalues $\Lambda$ are, respectively, $\varphi$, $1+\sqrt2$, $2+\sqrt3$, and $(3+\sqrt{13})/2$. Each is a quadratic algebraic unit larger than one, with conjugate of absolute value $1/\Lambda$. The denominator along any given phase has the form $c\Lambda^m+O(\Lambda^{-m})$ after $m$ periods, with $c>0$: diagonalization of the two-dimensional recurrence gives the two eigencomponents, and positivity and unbounded growth of denominators force a positive dominant coefficient. Therefore the width of a fixed bracket phase is $c'\Lambda^{-2m}(1+o(1))$ with $c'>0$ by the expression for $H_j$. Likewise its threshold height is $c''\Lambda^{2m}(1+o(1))$ with $c''>0$.
+
+Put $L=2\log\Lambda$. The logarithmic widths of all phase boundaries, modulo $L$, converge to fixed boundary phases. The sequence $-\log h_k$ advances by $\log 2$ each step. The ratio $\log 2/L$ is irrational: a rational relation would imply $\Lambda^{2m}=2^n$ for positive integers $m,n$; taking quadratic field norms gives $1=2^{2n}$, a contradiction. Weyl equidistribution for an irrational rotation now gives the relative logarithmic length of every limiting phase interval. More explicitly, the finitely many limiting phase boundaries and any crossing-budget boundary can be enclosed in intervals of total length as small as desired. Outside these intervals the finite-phase width and height errors tend to zero uniformly within each period, so the opening bit agrees with the limiting bit for all sufficiently late samples. The upper limiting proportion of excluded samples is at most the relative total length of the neighbourhoods by equidistribution. Letting those lengths tend to zero proves the limit. This also covers a budget equal to a corner, as the boundary has zero phase measure. The same density argument for $\log M_t$ gives access to all interior phases of the inverse staircase. Thus the dyadic subsequences have the continuous limiting corner extrema as well.
+
+Within an active step, $\mathcal U$ decreases with the shrinking width from $L_j^+$ to $L_j$. The logarithmic length of its open part at reduced budget $B$ is $[\log(\min\{B,L_j^+\}/L_j)]_+$, where $[v]_+=\max\{v,0\}$. Its full logarithmic length is $\log(L_j^+/L_j)$. Summing over the active steps of one period gives the exact asymptotic frequency
+\begin{equation}\label{eq:freq}
+ f(B)=\frac{\sum_j[\log(\min\{B,L_j^+\}/L_j)]_+}
+ {\sum_j\log(L_j^+/L_j)}.
+\end{equation}
+This formula, not just the overall amplitude, is needed for the bronze case because it has two distinct active steps. Table~\ref{tab:periodic} gives their overall extrema and the limiting frequency at $B=30$, distinct from the finite-sample $B_0$ used in Table~\ref{tab:static}. The noble and silver upper bounds differ by about $0.02793$ in reduced units. A budget strictly above the limiting ceiling gives eventual permanent opening at that fixed periodic seam; strictly below the floor gives eventual permanent closure.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Exact asymptotic reduced cost bands and limiting dyadic opening frequencies. All slopes are $[3;\overline{\text{period}}]$. The floor and ceiling apply to both continuous inverse-threshold costs and their dyadic subsequences; the frequency column is for dyadic refinement in $h$ at $B=30$.}\label{tab:periodic}
+ \begin{tabular}{@{}llllr@{}}\toprule
+ Seam & Period & Reduced floor & Reduced ceiling & Open at $B=30$\\\midrule
+ Noble & $(1)$ & $(15+7\sqrt5)/2$ & $20+9\sqrt5$ & 69.79\%\\
+ Silver & $(2)$ & $3+11\sqrt2/4$ & $20+57\sqrt2/4$ &83.46\%\\
+ Crystal & $(1,2)$ & $3+2\sqrt3$ & $45+26\sqrt3$ &58.28\%\\
+ Bronze & $(3)$ & $4+17\sqrt{13}/13$ & $85/2+307\sqrt{13}/26$ &56.38\%\\\bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.96\linewidth,height=.70\textheight,keepaspectratio]{fig3_periodic.pdf}
+ \caption{Periodic staircase and dyadic sampling. Display the normalized corner products $H_jG_j$ and $H_j^-G_j$ versus logarithmic width over one period, with the budget $B=30$ indicated. Show the two positive-width active steps in the bronze case and their logarithmic lengths separately; a limiting zero-width step contributes no phase length. The open fractions are the relative logarithmic lengths in \eqref{eq:freq}. The plot is a representation of the asymptotic corners, not a fitted finite-sample envelope.}
+ \label{fig:bands}
+\end{figure}
+
+\paragraph{The crystal's long near-recurrence.}
+The crystal permits an additional exact finite-depth check. Put $\lambda=2+\sqrt3$ and let $A(p,q)=(4p-q,p)$. Its determinant is one, its two real eigenvalues are $\lambda,\lambda^{-1}$, and their eigendirections have slopes $\lambda,\lambda^{-1}$. In the $z$-plane these directions are orthogonal: their scalar product is $(\lambda-1/2)(\lambda^{-1}-1/2)+3/4=0$. The first eigendirection has angle $\pi/6$ in the doubled angular coordinate. The map scales the tangent of the signed half-angle from this direction by $\lambda^{-2}$. The root endpoints $(1,0),(2,1)$ are at equal angular distances $\pi/6$ from the seam, with signed half-angle tangents $\pm\lambda^{-1}$. Hence the symmetric brackets obtained by applying $A^m$ have half-widths
+\[
+ d_m=2\arctan(\lambda^{-(2m+1)}),\qquad m\ge0.
+\]
+For $0<h\le d_0$, the exact required height is $L_m^\circ=N(A^m(5,1))$, where $m$ is the least index with $d_m\le h$. To verify this, at $h=d_0$ the two earliest pure witnesses are $(5,2)$ and $(5,1)$, of heights 19 and 21. When both root endpoints are excluded but the bracket $[(4,1),(7,2)]$ is intact, the first possible intact bracket is $[(4,1),(3,1)]$ or $[(4,1),(7,2)]$. The first pure witness on the larger-angle side is then $(10,3)$ or $(18,5)$, respectively; the first on the smaller-angle side is $(19,5)$. This follows by successive mediants $(3,1),(4,1),(7,2),(11,3),(15,4)$ of the seam. Each right-side witness has smaller height than $(19,5)$, and each preceding seam bracket contains an excluded root endpoint. If the width is smaller still, apply the same argument to the new symmetric bracket: $A$ maps the root pair to $(4,1),(7,2)$, preserves mediants, and maps the sector cone into itself. Under $A^{m-1}$, the differences $(19,5)-(10,3)=(9,2)$ and $(19,5)-(18,5)=(1,0)$ remain in the cone, preserving the required norm inequalities by positivity of scalar products. The corresponding bottleneck is $A^{m-1}(19,5)=A^m(5,1)$. This proves the claimed staircase on $[d_m,d_{m-1})$ for each $m\ge1$, including the lower endpoint by closed boundaries.
+
+Orthogonality of the eigendirections gives $L_{m+2}^\circ=14L_{m+1}^\circ-L_m^\circ$ with initial values $21,291$. The sequence $J_m=2N(A^m(1,0))$ obeys the same recurrence with initial values $2,26$. The images of the root endpoints have squared norms in ratio $1:3$ (reflection in the seam eigendirection and scaling by $\sqrt3$ commute with $A$ in the $z$-plane). The unit-determinant angular formula gives $\sin d_m=1/J_m$. At $R_k$, choose the last $m$ with $L_m^\circ\le M_k$; the exact crossing condition is then $J_m\sin h_k\ge1$. Since $\log_2(\lambda^2)\simeq3.799937$ is close to $19/5$, the finite opening word has a long near-recurrence at lag 19. For the 60 levels of Table~\ref{tab:static}, all 41 lag-19 pairs agree. The integer recurrence and rational bounds $\pi^-<\pi<\pi^+$ with $\pi^-=314159265358979323846/10^{20}$ and $\pi^+-\pi^-=10^{-20}$ certify the first later lag-19 disagreement at $R_{8541}$, where the bit changes from the zero at $R_{8522}$ to one. In the finite check, use $z-z^3/6<\sin z<z$ for $z=h_k$, bounding the cubic by $\pi<4$; one of the two bounds decides the verdict at every visited level $k\ge2$. The recurrence is not a periodicity assertion: the irrationality of the logarithmic phase established above excludes a locked exact rotation period.
+
+\subsection{Measure-zero sets and moving axes}
+The set $\Bad$ has Lebesgue measure zero and Hausdorff dimension one \cite{jarnik,beresnevich}. On each compact subinterval of $(2,\infty)$, $\theta$ and its inverse are Lipschitz by \eqref{eq:angle}. A countable compact exhaustion transfers nullity to the angular image $\theta(\Bad\cap(2,\infty))$, and local bi-Lipschitz invariance gives dimension one. Consequently, if each centre $\theta_t$ has an absolutely continuous marginal law, then almost surely none of the centres at integer times belongs to that angular image, by a countable union of null events. This applies to passive motion with an absolutely continuous initial centre and independent increments followed by reflection (translation and piecewise isometric reflection preserve absolute continuity). At every positive-width window, however, the interior slopes include quadratic irrationals, which are dense and have eventually periodic, hence bounded, partial quotients. The nullity assertion about centres does not determine the limiting centre of a shrinking nested sequence. For almost every fixed slope Theorem~\ref{thm:static} gives arbitrarily long blackouts at any finite budget, whereas a moving controller samples different slopes. This is why the later limit results require a separate porosity or determinant argument.
+
+\section{One-Dimensional Mechanism and Matched-Grid Ablation}\label{sec:line}
+\subsection{Exact classification on the line}
+Let $M_t=M_0 2^t$ with $M_0>0$ fixed and let $Q_t=\lfloor\sqrt{M_t}\rfloor$. On $[0,1]$ use all reduced rationals $p/q$ with $q\le Q_t$, ordered increasingly. Connect successive vertices by a segment. A closed window $J_t=[c_t-r_t,c_t+r_t]\cap[0,1]$ at real half-width $r_t=b/M_t$ retains its vertices and all segments with both endpoints retained. The induced complex is a path or the empty complex, so $V-E=\mathbf{1}_{\{V>0\}}$. The two closed halves meet at $c_t$. A crossing exists exactly when there are at least two resolved vertices in each half: if this holds, each half contains a segment between consecutive resolved vertices, and all intervening segments are present; conversely a complete segment has two distinct endpoints. In particular a centre coinciding with a vertex can use that vertex in both halves.
+
+\begin{theorem}[Nested line windows]\label{thm:line}
+An interior point $y\in(0,1)$ is the limit of nested windows $J_t$ with half-width $r_t=b/M_t$, for some finite $b>0$, which are open at every sufficiently large dyadic level, if and only if $y\in\Bad$. In the sufficient direction, the centres may all be fixed at $y$.
+\end{theorem}
+\begin{proof}
+Suppose first that such windows exist. Their diameters tend to zero, so by nestedness $y$ is contained in every window. Fix any reduced rational $p/q$ with $q>0$. At an open level a complete cell gives a visible vertex $a/d\ne p/q$ with $d\le\sqrt{M_t}$. The integer determinant gives $|aq-pd|\ge1$ and therefore
+\[
+ \left|\frac ad-\frac pq\right|\ge\frac1{dq}\ge\frac1{q\sqrt{M_t}}.
+\]
+The visible vertex and $y$ lie in the same window, whose diameter is at most $2b/M_t$. By the triangle inequality,
+\begin{equation}\label{eq:line-necessary}
+ \left|y-\frac pq\right|\ge\frac1{q\sqrt{M_t}}-\frac{2b}{M_t}.
+\end{equation}
+If $y$ were rational, choose $p/q=y$ and let $M_t\to\infty$ through the open levels. For $\sqrt{M_t}>2bq$ the right-hand side is positive, a contradiction.
+
+For $q$ sufficiently large, choose the first dyadic level at or above $16b^2q^2$. Then $16b^2q^2\le M_t<32b^2q^2$ and that level is beyond the assumed onset of permanent opening. The second term in \eqref{eq:line-necessary} is at most half of the first because $\sqrt{M_t}\ge4bq$. Thus
+\[
+ q^2\left|y-\frac pq\right|\ge\frac{q}{2\sqrt{M_t}}>\frac1{8\sqrt2 b}.
+\]
+For the finitely many smaller denominators the irrationality of $y$ gives a positive minimum of $q^2|y-p/q|$, since for each fixed $q$ there is a positive distance to the discrete lattice $q^{-1}\mathbb Z$. Taking the smaller of this minimum and $1/(8\sqrt2 b)$ proves $y\in\Bad$.
+
+Conversely suppose $y=[a_0;a_1,\ldots]\in\Bad$ and let $A$ be a positive integer bounding its partial quotients from rank one. Write $D_0=A+1$ (a constant unrelated to the disk's maximum face incidence $D$). The recurrence of convergent denominators gives $q_{j+1}\le D_0 q_j$. Choose $n$ at each sufficiently large $M=M_t$ with $q_n\le\sqrt M<q_{n+1}$. The four convergents of ranks $n-3,n-2,n-1,n$ are distinct, resolved, and alternate on the two sides of $y$. For $j=n-3,\ldots,n$, using $q_{n+1}>\sqrt M$ and iterating the denominator bound gives
+\[
+ q_j>\frac{\sqrt M}{D_0^{n+1-j}},\qquad q_{j+1}>\frac{\sqrt M}{D_0^{n-j}},\qquad
+ \left|y-\frac{p_j}{q_j}\right|<\frac1{q_jq_{j+1}}<\frac{D_0^7}{M}.
+\]
+The exponent is at most $2(n-j)+1=7$. At a fixed centre $y$ and budget $b=D_0^7$, all four vertices lie in the window. The two convergents on each side enclose at least one complete cell, because any intervening resolved vertices also lie in that closed half. Thus a crossing exists. The fixed-centre windows are nested, and their widths tend to zero. The initial coarse levels are irrelevant to the eventual assertion, and $b=D_0^7$ is a sufficient bound, not a claim of optimality.
+\end{proof}
+
+On a uniform grid of mesh $1/M$ for integer $M$, every fixed interior point is eventually accessible with $b=2$: at large enough $M$, its two nearest grid vertices on each side lie within $2/M$ of the point. This remains true for rational points and for numbers with unbounded partial quotients. Thus the classification in Theorem~\ref{thm:line} survives removal of the triangles but not replacement of rational spacings by uniform spacings. The following control removes the confounding effect of total vertex count as well.
+
+\subsection{Matched-cardinality and persistent controls}
+For integer $M=200\,2^t$ and $Q=\lfloor\sqrt M\rfloor$, the Farey sequence of order $Q$ contains $S(Q)+1$ vertices, where
+\[
+ S(Q)=\sum_{q=1}^Q\eulertot(q),\qquad \eulertot(1)=1.
+\]
+Here $S(Q)$ is a totient sum, not the disk shared-edge count $S$. Use four terrains at each level: the Farey line, the uniform grid $\{j/M:0\le j\le M\}$, the uniform equal-count grid $\{j/S(Q):0\le j\le S(Q)\}$, and a persistent equal-count grid. The last begins at each level with a base grid of $n_t=45\,2^t=(9/40)M$ intervals. If $s_t=S(Q)-n_t$, bisect base interval $i$ for $0\le i<n_t$ exactly when
+\[
+ \left\lfloor\frac{(i+1)s_t}{n_t}\right\rfloor-
+ \left\lfloor\frac{i s_t}{n_t}\right\rfloor=1.
+\]
+The bounds $n_t<S(Q)<2n_t$ for $t\ge1$ ensure that this construction is well-defined; it adds exactly $s_t$ midpoints by telescoping. Every base vertex and every inserted midpoint belongs to the base mesh of the next level, so the terrain itself is nested. Its largest gap is at most $1/n_t$. The equal-count uniform grid needs at most $b=2M/S(Q)$ for centres sufficiently far from the endpoints, and the persistent control needs at most $2M/n_t=80/9$. Both are below 10 on the experimental clock. Appendix A gives the cardinality certificate and the per-axis verification table.
+Indeed, the number of coprime pairs in $[1,Q]^2$ is $2S(Q)-1$. By the union bound the number of noncoprime pairs is at most $Q^2\sum_{p\text{ prime}}p^{-2}<Q^2/2$: the prime 2 contributes $1/4$, and all odd terms are bounded by $\sum_{k\ge1}1/(2k+1)^2<\sum_{k\ge1}1/[4k(k+1)]=1/4$. Thus $S(Q)>Q^2/4$. Counting pairs that are both even also gives $S(Q)\le(Q^2-\lfloor Q/2\rfloor^2+1)/2\le(3Q^2+2Q+3)/8$. For $Q\ge20$, using $Q^2\le M<(Q+1)^2$, these bounds imply $9M/40<S(Q)<9M/20$ and $2M/S(Q)<8(1+1/Q)^2<10$. The equal-count upper bound follows from the uniform spacing: a radius twice the largest gap contains two vertices in each half provided the centre is at least that radius from the domain endpoints. For the persistent grid the same argument applies with largest gap $1/n_t$. At the smaller budget $b=2$ the minimum cell length of the persistent grid is $1/(2n_t)>2/M$, so no half-window can contain a complete cell. These statements require no assumptions about limiting density.
+
+We replay identical centres and windows on the four terrains, with no terrain-specific reoptimization. The six fixed centres are $1/\varphi$, $\sqrt2-1$, the slope $[0;\underbrace{1,\ldots,1}_{8},59,1,1,\ldots]$, $[0;1,2,3,\ldots]$, the rational $1/2$, and the Liouville number $\sum_{n\ge1}10^{-n!}$. At $b=10$ we add a seventh, moving sequence: from $c_0=5/8$, choose the nearest of 65 equispaced admissible next centres to the known target $1/\varphi$, with displacement at most $r_t/2$. The same recorded rational centre at each level is used on every terrain. All measurements are on $t=1,\ldots,36$. For each of the 468 distinct windows, each terrain is checked by $V-E=\mathbf 1_{\{V>0\}}$, giving 1872 Euler checks. The Farey enumeration was independently repeated by a denominator sweep of 164,545,914 denominators in total, confirming all 468 verdicts and vertex/edge counts. The independent small-level direct enumeration covered 65 windows. All four terrains use the same closed-boundary crossing rule.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Matched-window intervention on the Farey line. Counts of open windows on four terrains. The budget $b=Mh$ is in the real coordinate. At $b=2$ six fixed axes give 216 windows; at $b=10$ these six and the same additional guided trajectory give 252. The final two terrains have exactly the Farey vertex count at every level, and the persistent one preserves all earlier vertices.}\label{tab:line}
+ \begin{tabular}{@{}lrrrr@{}}\toprule
+ Budget & Farey & Mesh $1/M$ & Equal count & Persistent equal count\\\midrule
+ $b=2$ & 0/216 &216/216&0/216&0/216\\
+ $b=10$ &189/252&252/252&252/252&252/252\\\bottomrule
+ \end{tabular}
+\end{table}
+
+Table~\ref{tab:line} isolates two effects. At $b=2$, the denser uniform grid opens all 216 windows; the two cardinality-matched controls close them all, as does Farey. Cardinality matters at this budget. At $b=10$, by contrast, equalizing the total number of vertices does not remove the difference: all 63 closed Farey windows open on each equal-count control, with no changes to the observer's centres, widths, clock, or crossing rule. The persistent control also rules out replacement of old vertices from one level to the next as an explanation of the difference in this experiment. Rational spacing, rather than total count alone, accounts for the changed verdicts on these matched windows.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.96\linewidth,height=.70\textheight,keepaspectratio]{fig4_matched.pdf}
+ \caption{A matched window at $t=14$ and $b=10$ for the fixed slope with eight digits 1, one digit 59, and then only 1. Here $M=3\,276\,800$, $Q=1810$, and both Farey and the uniform equal-count grid have $996\,023$ vertices on $[0,1]$. The three Farey vertices in the window, $1105/1789$, $1084/1755$, and $1063/1721$, all lie to the right of the centre. The uniform grid has six vertices in the same window, with indices $615202$--$615207$ over denominator $996022$, three on either side. Use the same horizontal scale and the same closed boundaries in the two panels. Both nonempty induced complexes have Euler characteristic one; only the uniform grid has a crossing.}
+ \label{fig:matched}
+\end{figure}
+
+A final distinction concerns finite horizons. The slope with a single digit 59 and otherwise only ones belongs to $\Bad$, but at $b=10$ its Farey windows close on all six consecutive levels $t=9,\ldots,14$, giving 30/36 openings. The slope with digits $1,2,3,\ldots$ is outside $\Bad$, yet its longest observed closed block at the same budget and horizon has length two (28/36 openings). Thus the finite longest-blackout statistic orders these two examples oppositely to the question of existence of some finite budget for eventual permanent opening. In particular, small digits in a finite prefix and absence of long finite blackouts cannot serve as certificates of indefinite viability. The theorem and the matched control identify the arithmetic mechanism without attributing an intrinsic dynamics to the tessellation.
+
+
+\section{Active Lamp: Local Selection vs. Asymptotic Limits}\label{sec:lamp}
+\subsection{Local selection and concentration at a rational vertex}
+The nominal clock has $M_t=200\,2^t$, $h_t=\ell_t=(\pi/12)2^{-t}$ and budget $B_0$. An active lamp evaluates the complex at the next resolution and half-width for each of the seven equispaced centres in $[\theta_t-\ell_t/2,\theta_t+\ell_t/2]$. It selects a lexicographic maximizer of the score specified in Section~\ref{sec:model}. The passive policy instead chooses one uniform displacement. For the refreshed-probe control the seven candidates are independent uniform displacements and the combined score is unchanged. The local rule observes the crossing bit, face counts and incidence counts; no partial quotient enters the score. These experiments start with 150 uniform initial centres per arm and use 22 scored levels, including the initial state. The arms are separately sampled, as in Table~\ref{tab:registry}.
+
+The reason for including a degree penalty is visible in a fixed-resolution example. At $M=3200$, $h=0.9375^\circ$ and $\theta_c=\theta(3/1)\simeq38.21321^\circ$, the local scan in Figure~\ref{fig:lamp}(a) gives the following recorded values at five representative offsets:
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrl@{}}\toprule
+$(\theta-\theta_c)/h$ & $V$ & $F$ & $D$ & $F/D$ & $\openbit$ & Maximal-incidence vertex\\\midrule
+$-16/15$ &18&3&2&1.50&0&$28/9$\\
+$-4/5$ &16&13&12&1.08&1&$3/1$\\
+$0$ &14&11&11&1.00&0&$3/1$\\
+$4/5$ &16&14&12&1.17&1&$3/1$\\
+$16/15$ &17&3&2&1.50&0&$26/9$\\\bottomrule
+\end{tabular}
+\end{center}
+At the cusp, all eleven intact faces are incident to it; at the positive offset $4h/5$, twelve of fourteen faces are incident to it. Thus the raw number of faces rewards including a large fan. The inverse ratio $F/D$ discounts concentration at a single vertex, whereas the crossing bit prevents a preference for a large ratio from being interpreted as connectivity. Neither statistic alone is a test of the arithmetic type of the axis.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Local-policy ablation, 150 trajectories and 3300 scored states per arm at $B_0$, seven probes for active policies. Panel (a) reports the opening and well counts, mean intact-face count, and mean terminal prefix length excluding $a_0$. Panels (b) and (c) give pooled digit counts, respectively from $a_1$ and $a_3$. $N_d$ is the actual number of readable digits, $G$ their geometric mean. The last row uses independently refreshed uniform probes, not the equispaced grid. The counts in the digit panels were certified at the recorded terminal intervals; state counts in (a) use the simulator's classifications.}\label{tab:local}
+\textit{(a) States and terminal length}\par\smallskip
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Policy & Open/3300 & Wells/3300 & Mean $F$ & Mean length\\\midrule
+Passive &1065&58&11.32&5.06\\
+Maximize $F$ &1381&0&12.36&2.50\\
+Crossing only &2442&11&11.94&4.32\\
+Ratio only &1319&0&13.10&6.69\\
+Crossing then ratio &3147&0&13.65&10.08\\
+Minimize $F$ &295&58&7.32&2.91\\
+Combined, refreshed &2918&0&13.35&8.07\\\bottomrule
+\end{tabular}\par\medskip
+\textit{(b) All readable digits, $a_1+$}\par\smallskip
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Policy & $N_d$ & $a=1$ & $a\le2$ & $a\ge5$ & $G$\\\midrule
+Passive &759&361&498&140&2.144\\
+Maximize $F$ &375&169&202&135&4.252\\
+Crossing only &648&337&431&179&2.423\\
+Ratio only &1004&538&656&141&1.792\\
+Crossing then ratio &1512&1173&1431&14&1.209\\
+Minimize $F$ &436&186&221&200&4.141\\
+Combined, refreshed &1210&782&1009&75&1.467\\\bottomrule
+\end{tabular}\par\medskip
+\textit{(c) Deep readable digits, $a_3+$}\par\smallskip
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Policy & $N_d$ & $a=1$ & $a\le2$ & $a\ge5$ & $G$\\\midrule
+Passive &461&216&302&81&2.112\\
+Maximize $F$ &96&51&69&15&2.205\\
+Crossing only &353&194&241&90&2.202\\
+Ratio only &704&356&446&106&1.865\\
+Crossing then ratio &1212&919&1138&12&1.228\\
+Minimize $F$ &162&70&83&67&4.108\\
+Combined, refreshed &910&581&755&61&1.488\\\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:local} shows that the combined policy opens 3147/3300 states (95.4\%) on the grid, and 2918/3300 (88.4\%) with refreshed probes. No wells are observed in either arm. On the grid, 1173/1512 readable digits are ones (77.6\%) and 1431/1512 are at most two (94.6\%). With refreshed probes the corresponding counts are 782/1210 and 1009/1210. The number of terminal prefixes whose entire noninteger part lies in $\{1,2\}$ is 86/150 on the grid and 23/150 with refreshed probes. The raw maximum-$F$ policy raises the pooled geometric mean from 2.144 to 4.252 relative to passive motion, and yields much shorter prefixes. The cusp scan explains a local incentive for this effect, not a proof of attraction to every rational cusp.
+
+\subsection{Readable digits and freezing the centre}
+A prefix's readable length is not fixed by the angular resolution alone. For a finite continued-fraction word ending in the convergent $v_n$, all slopes with this prefix lie between the fractions represented by $v_n$ and $v_n+v_{n-1}$. These endpoints have determinant of absolute value one, so the cylinder length in slope coordinates is $1/[q_n(q_n+q_{n-1})]$. The recurrence for $q_n$ gives minimal asymptotic exponential growth when every partial quotient equals one. Nevertheless, proximity to a cylinder boundary can prevent the corresponding digit from being read, and a long readable prefix need not predict the eventual tail.
+
+Pooling gives more weight to longer readable prefixes. For the maximum-$F$ policy, $G=4.252$ over 375 digits from $a_1$, but $G=2.205$ over 96 digits from $a_3$ (67 contributing trajectories), compared with $2.112$ over 461 digits from $a_3$ for the passive policy (140 trajectories). The large difference is concentrated in early digits. At the single rank $a_3$, the combined grid rule has 118 ones among 150 readable digits and 133 digits at most two; the passive rule has 64 ones among 140 readable digits, and the refreshed combined rule has 82 among 150. This fixed-rank comparison addresses part of the readable-length bias without claiming that the conditional law is stationary. In particular, even a density of ones equal to one, or a limiting geometric mean equal to one, is insufficient for $\Bad$: the sequence with digit $j$ at index $2^j$ for $j\ge1$ and digit one elsewhere has both properties, while its digits are unbounded. Indeed, the exceptional log sum through $n$ is at most $O(\log n\log\log n)=o(n)$.
+
+To test the persistence of the selected centres, we freeze each recorded centre at $t=21$ and halve the width while continuing to double $M$ for the next sixteen levels. This is a static continuation of a previously selected numerical centre, not a continuation of its active path. At $t=21$ the combined grid rule has 150/150 crossings; at $t=22$ it has 64/150. The next eight-level blocks $22$--29 and $30$--37 contain 454/1200 and 389/1200 openings, respectively. No one of the 150 centres remains open at all of the first eight future levels. The passive frozen centres have 369/1200 in each block. All future bits in this comparison were computed at the fixed recorded axes with outward interval decisions; a direct triangulation checks each retained centre at the freeze level. Figure~\ref{fig:lamp}(b) separates the first post-freeze reading from the average over the subsequent levels.
+
+\subsection{Depth profile and budget dependence}
+In a separate experiment the combined grid policy runs for 38 levels on 40 trajectories, with $M_{37}=27\,487\,790\,694\,400$. It opens 1477/1520 states. The terminal prefixes have mean length 19.025 (range 15--23), excluding $a_0$. Table~\ref{tab:depth}(a) reports the distribution in five-digit bins, whose denominators decrease when some trajectories fail to reach the given rank. Rank 16 is readable on 38 trajectories, rank 20 on 17. In 28 of the 38 trajectories reaching rank 16 there is at least one non-one digit within the readable part of ranks 16--20. The four displayed bins contain 754 digits, with another seven beyond rank 20. The observed preference for ones therefore persists over the readable depths without a demonstrated stationary law or a demonstrated convergence to an all-one tail.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Depth and budget experiments for the combined crossing/ratio lamp. Panel (a): 40 trajectories over $t=0,\ldots,37$ at $M_0=200$ and $B_0$, with digit counts from $a_1$ in the recorded terminal windows. Panel (b): nine settings over $t=0,\ldots,29$, 40 common starts and shared tie draws per setting, $K=7$, $\ell_0=\pi/12$ fixed, $M_0$ rounded to an integer. The budget is the realized $M_0\pi/(12\sqrt3)$, rounded only for display. In this sweep the ratio in the score is compared as a rational number, and the last column uses the recorded finite prefix pools.}\label{tab:depth}
+\textit{(a) Depth profile}\par\smallskip
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Ranks & $N_d$ & $a=1$ & $a=2$ & $a\ge3$ & $G$\\\midrule
+1--5 &200&156&30&14&1.219\\
+6--10 &200&144&42&14&1.272\\
+11--15 &200&142&49&9&1.260\\
+16--20 &154&123&26&5&1.165\\
+All (1--23) &761&570&149&42&1.232\\\bottomrule
+\end{tabular}\par\medskip
+\textit{(b) Budget sweep}\par\smallskip
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+$M_0$ & $B$ & Open/1200 & $N_d$ & $a=1$ & $a=2$ & $G$\\\midrule
+79&11.94085&615&466&252&124&1.539\\
+99&14.96384&843&412&182&108&1.766\\
+132&19.95179&977&395&224&58&1.718\\
+165&24.93974&1054&476&334&74&1.434\\
+198&29.92769&1158&599&468&100&1.201\\
+232&35.06679&1158&521&341&135&1.347\\
+265&40.05474&1173&496&297&125&1.441\\
+298&45.04268&1176&448&228&123&1.628\\
+364&55.01858&1177&420&196&103&1.769\\\bottomrule
+\end{tabular}
+\end{table}
+
+The budget sweep in Table~\ref{tab:depth}(b) fixes the nominal half-width clock and changes the resolution clock. The starting centres and tie draws are shared across the nine settings. Maximizing $(\openbit,F/D,F)$ with a rational comparison of $F/D$ eliminates the six-decimal rounding of that ratio from this comparison. The other numerical conventions are unchanged. Among the nine settings, the largest proportion of ones, $468/599=78.13\%$, and smallest $G=1.201$ occur at $M_0=198$, i.e., $B\simeq29.92769$. At $B\simeq14.96384$ the proportion is $182/412=44.17\%$ and $G=1.766$, while at $B\simeq55.01858$ it is $196/420=46.67\%$ and $G=1.769$. The latter setting opens 1177/1200 states, more than the setting giving the most ones. In particular, the data do not establish a unique global optimum as a function of $B$: they rank these nine settings, and the fraction of ones at the lowest tested budget is already higher than at the second. The trade-off is between the observed opening rate and the selected finite digit statistics.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.96\linewidth,height=.70\textheight,keepaspectratio]{fig5_lamp.pdf}
+ \caption{Local steering and its finite-horizon controls. (a) At $M=3200$ and $h=0.9375^\circ$, plot $F$, $D$, $F/D$ and the crossing bit at the eleven prescribed offsets around $3/1$. (b) Opening counts of the 150 combined-rule and 150 passive centres after freezing at $t=21$, through $t=37$. The combined rule drops from 150 to 64 open states at the first new level. (c) Fraction of ones and pooled geometric mean on the nine realized budgets of Table~\ref{tab:depth}(b), with the readable-digit counts indicated. The apparent optimum concerns the recorded finite sample; do not interpolate a universal curve or a limiting law.}
+ \label{fig:lamp}
+\end{figure}
+
+\subsection{Refreshed probes and porosity}
+The finite selection results do not imply that the limit of the lamp is badly approximable. The following result uses porosity, a property of the fixed Diophantine-constant sets, rather than nullity of the distribution of any finite-time centre. For the general setting of porosity and conformal continued-fraction systems see \cite{urbanski}; we give the required quantitative argument for the sets $D_j$ of \eqref{eq:bad} directly.
+
+\begin{proposition}[Refreshed uniform probes]\label{prop:refresh}
+Let the initial closed angular interval be a compact subset of $(0,\pi/3)$. Let the half-widths satisfy $h_{t+1}=h_t/2$. At each step sample $m$ independent uniform displacements on $[-h_t/2,h_t/2]$, for a fixed integer $1\le m<\infty$, independently of the past. Any adapted controller that chooses one of the sampled displacements (possibly using additional randomization) produces a nested sequence with limiting slope $x_\infty=x(\theta_\infty)$. Then
+\[
+ \Pr(x_\infty\in\Bad)=0.
+\]
+\end{proposition}
+\begin{proof}
+The permitted displacements imply inclusion of consecutive closed windows, and their diameters tend to zero. Their intersection is the singleton $\{\theta_\infty\}$. All windows are contained in the initial interval. Fix $j\ge1$ and a compact interior angular interval $J$ containing the initial interval in its interior. On its inverse image and a slightly larger compact slope interval in $(2,\infty)$, both $\theta$ and $x(\theta)$ are Lipschitz, with constants independent of the current window. Put $A_j=\theta(D_j\cap(2,\infty))$.
+
+We first establish a uniform hole: for every sufficiently small window $[\theta-h,\theta+h]$ in the initial interval there is a centre $z$ with $|z-\theta|\le h/4$ such that $[z-\epsilon h,z+\epsilon h]$ is disjoint from $A_j$, for a constant $0<\epsilon\le1/8$ depending only on $j$ and the compacts. This is a local form of porosity. If $[\theta-h/8,\theta+h/8]$ has no point of $A_j$, take $z=\theta$ and any $\epsilon<1/8$. Otherwise choose a slope $y\in D_j$ with angle in this central interval. For each of its convergents $p_n/q_n$, the defining inequality of $D_j$ and the upper bound in \eqref{eq:conv} give $q_{n+1}<j q_n$. If $D_j$ is empty the assertion is immediate. Choose $L$ large enough that the angular Lipschitz constant divided by $L^2$ is less than $1/8$, and take the first convergent with $q_n\ge L/\sqrt h$. For small enough $h$ this convergent is in the enlarged compact and
+\[
+ \frac L{\sqrt h}\le q_n\le\frac{jL}{\sqrt h},\qquad
+ |\theta(p_n/q_n)-\theta(y)|<h/8.
+\]
+In slope coordinates the open interval of radius $1/(j q_n^2)$ about $p_n/q_n$ excludes $D_j$. If $L_2$ is a Lipschitz constant for the inverse angular map on the enlarged compact, an angular closed interval of radius $\epsilon h$ about $z=\theta(p_n/q_n)$ is strictly contained in this hole as soon as $\epsilon<1/(L_2 j^3 L^2)$. Reduce $\epsilon$ if necessary to keep it at most $1/8$. The centre lies within $h/4$ of $\theta$, and the claimed hole follows in both cases. The constants can be chosen uniformly since the compacts are fixed.
+
+Starting from any such window, force every one of the $m$ first probes to land within $\epsilon h/4$ of $z$. This interval of length $\epsilon h/2$ lies inside the allowed interval of length $h$, so the event has conditional probability $(\epsilon/2)^m$. The selected centre is then within $\epsilon h/4$ of $z$, regardless of the policy. At each subsequent step in the same block, with current half-width $h2^{-s}$, require every sampled displacement to have magnitude at most $(\epsilon/4)h2^{-s}$. Each such event again has conditional probability $(\epsilon/2)^m$. The total subsequent displacement is at most $\epsilon h/4$, by summation of the geometric series starting at $s=1$. Choose a fixed integer $L_j$ with $2^{-L_j}<\epsilon/2$. After $L_j$ moves the centre is within $\epsilon h/2$ of $z$ and the radius is less than $\epsilon h/2$. The full window is therefore disjoint from $A_j$.
+
+This event has conditional probability at least $p_j=(\epsilon/2)^{mL_j}>0$, uniformly in the history and in the choice rule. For sufficiently large $t$ all half-widths are small enough for the hole construction. Partition the remaining moves into disjoint blocks of length $L_j$. Because of nesting, once a window avoids $A_j$, all later windows and their limit avoid it. Iterating conditional probabilities, the probability of avoiding no such hole after $b$ blocks is at most $(1-p_j)^b$. This tends to zero. Thus $\Pr(x_\infty\in D_j)=0$ for every $j$, and the countable union in \eqref{eq:bad} proves the assertion. For uniform starts in $[15^\circ,45^\circ]$ and $h_0=15^\circ$, the initial interval is compactly interior almost surely, so conditioning on it gives the same conclusion.
+\end{proof}
+
+The proof is specific to refreshed independent probes with finite $m$ and the requirement to choose one of them. A deterministic equispaced grid cannot be forced to place all probes in the same small hole, even if its tie-breaking rule is randomized. The conclusion for the grid therefore remains open; it does not follow from the finite-time absolute continuity remark of Section~2 or from the finite prefixes.
+
+\subsection{Forced wells for nested trajectories}
+\begin{proposition}[Forced blocks of wells]\label{prop:wells}
+Let $M_t=M_0 2^t$ and $h_t=\sqrt3 B/M_t$ for fixed $B>0$. Consider any nested sequence of windows with these half-widths and an interior limiting slope $x_\infty$. If $x_\infty$ is irrational and has unbounded partial quotients, there are arbitrarily long consecutive blocks of wells. More precisely, for a sufficiently deep convergent followed by a large digit $a$, a forced block has length at least $2\log_2 a-O_B(1)$ along the subsequence of large digits. If the limit is a rational boundary vertex, a well is permanent from a finite level onward.
+\end{proposition}
+\begin{proof}
+Write $\theta_\infty$ for the limiting angle. For any primitive rational vertex $v$ with $N=N(v)$ and any other vertex $w'$ with $N(w')\le M_t$, the identity
+\begin{equation}\label{eq:well-separation}
+ 2\sin\frac{|\theta(w')-\theta(v)|}{2}
+ =\frac{\sqrt3\,|\det(v,w')|}{\sqrt{N(v)N(w')}}
+\end{equation}
+follows by taking the imaginary part of $\overline{z_v}z_{w'}$, using \eqref{eq:height}. Distinct primitive vectors have determinant of magnitude at least one, and $2\sin(s/2)\le s$ for $s\ge0$. Therefore every such $w'$ has angular distance at least $\sqrt3/\sqrt{NM_t}$ from $v$. Since the limit belongs to the window, every visible point is at most $2h_t$ from it. Let $d=|\theta(v)-\theta_\infty|$. If
+\[
+ d+2h_t<\frac{\sqrt3}{\sqrt{NM_t}},
+\]
+no vertex other than $v$ can be visible: the triangle inequality would contradict the preceding separation. This implies $V\le1$ and $F=0$, whether or not $v$ is itself visible. With $\delta=Nd/\sqrt3$ and $y=\sqrt{M_t/N}$ the sufficient condition is
+\begin{equation}\label{eq:well-condition}
+ \delta y+\frac{2B}{y}<1.
+\end{equation}
+In particular for $\delta>0$ the interval
+\[
+ 8B\le y\le \frac1{2\delta}
+\]
+is sufficient whenever nonempty, since the sum is then at most $3/4$. The successive $y$ are multiplied by $\sqrt2$, so the number of consecutive levels in this interval is at least $2\log_2(1/(16B\delta))-1$ once the left endpoint is reached at positive time. This slightly conservative constant avoids equality at the boundary of the sufficient condition.
+
+For $v=v_n$ a convergent of $x_\infty$ followed by $a=a_{n+1}$, the determinant of consecutive convergents gives the exact identity
+\[
+ q_n^2\left|x_\infty-\frac{p_n}{q_n}\right|=\frac1{\tau+r},
+ \qquad \tau=[a_{n+1};a_{n+2},\ldots],\quad r=q_{n-1}/q_n.
+\]
+By \eqref{eq:angle} and the mean-value theorem, $d=\sqrt3\,|x_\infty-p_n/q_n|/g(\xi_n)$ for a slope $\xi_n$ between them. Since $N(v_n)=q_n^2g(p_n/q_n)$ and both arguments of $g$ tend to $x_\infty$, we have
+\[
+ \delta=\frac{g(p_n/q_n)}{g(\xi_n)}\frac1{\tau+r}\sim \frac1a
+\]
+along $n\to\infty$, $a\to\infty$. Substitution gives the stated $2\log_2 a-O_B(1)$ lower bound. The entire guaranteed block is eventually at positive times, since $N(v_n)\to\infty$. Arbitrarily large digits thus force arbitrarily long blocks, independently of the chosen movements. If the limit is a rational vertex, take that fixed vertex for $v$ so that $\delta=0$. Then \eqref{eq:well-condition} holds for all sufficiently large $y$, giving a permanent well. The same separation argument applies at the sector endpoints represented by $(1,0)$ and $(2,1)$ if those limits are allowed.
+\end{proof}
+
+Together the two propositions show that renewed uniform probing produces either a rational limit with an eventual permanent well or an irrational limit with arbitrarily long well blocks, almost surely. They make no assertion about the waiting time to the first such block, or about the asymptotic density of open states. Conversely, for a nested grid trajectory with interior limit, a uniform bound on the lengths of its well blocks at sufficiently late levels would imply membership of the limiting slope in $\Bad$. Observing no wells for 22 or 38 levels is not such a bound.
+
+\section{Lookahead Laser, Continuum Bounds, and Coupled Nested Mobility}\label{sec:laser}
+\subsection{The crossing oracle and the matched lookahead experiment}
+The minimum required half-width at a prescribed centre can be obtained without enumerating the entire resolved complex. The underlying ordering is the same one used in Section~2 for the inverse threshold problem. Here we retain a fixed height cutoff and find the deepest usable seam interval.
+
+\begin{lemma}[Minimum-width oracle]\label{lem:oracle}
+At fixed $M\ge3$ and an interior axis $\theta$, follow the sequence of bracketing Farey pairs, beginning with $(1,0),(2,1)$. For every resolved seam triangle, record the pure-child branch on either side if its root mediant is resolved; at exact equality of the axis with the seam mediant, test both pure-child branches and stop the seam. Let $j_L,j_R$ be the last seam indices at which a resolved pure root was recorded on the respective sides. If either is absent, $\hmin(M,\theta)=+\infty$. Otherwise, with $(A,B')$ the pair just before the insertion at index $\min(j_L,j_R)$, ordered by angle, one has
+\begin{equation}\label{eq:oracle}
+ \hmin(M,\theta)=\max\{\theta-\theta(A),\theta(B')-\theta\}.
+\end{equation}
+The pair and the witnesses can be found in $O(\log M)$ arithmetic blocks, using exact slope comparisons, quotients and integer square roots. This is a count of arithmetic blocks, not a bound on binary complexity.
+\end{lemma}
+\begin{proof}
+At an interior centre that is not the current mediant, the bracket has one mixed child and one pure child. The latter is a subtree with root triangle on the pure side of the current seam triangle. Every triangle off the seam lies in one of these subtrees. In a subtree the first triangle has the smallest required height, and the unique path from any of its descendants to the seam passes through that triangle. If the centre coincides with the mediant, there is no further mixed child: both of the child subtrees lie in the closed half-windows. A path connecting opposite pure sides must use the seam attachments of its endpoint branches, including the terminal seam triangle if its two children are used. This is a consequence of the dual being a tree. The argument includes pure witnesses sharing the rational axis as a vertex; the crossing still uses full edges of their connecting path.
+
+The seam brackets are nested. At a fixed $M$, a seam triangle exists if its mediant is resolved; a pure-child root exists if its own mediant is resolved, since each ancestor has smaller height. The branch root at a recorded seam index has every vertex inside the angular bracket at that index. If a window contains the bracket at $j=\min(j_L,j_R)$, it contains all triangles between the two recorded witnesses and both witnesses themselves. Thus the right side of \eqref{eq:oracle} suffices. Conversely, for a crossing, at least one root on each side must be connected by the corresponding seam triangles. If these roots attach at $i_L,i_R$, then $i_L\le j_L$ and $i_R\le j_R$. The earlier attachment has index $\min(i_L,i_R)\le j$; its triangle contains both bracket endpoints at that index. The earlier bracket contains the bracket at $j$, so any window supporting the crossing contains both endpoints at $j$. This proves necessity, as well as impossibility when one of the recorded sides is missing. For a rational centre the same argument applies after the terminal double test. At any finite cutoff the sequence terminates either at such an equality or when the next seam mediant is not resolved.
+
+To batch the construction, fix a same-side run with moving endpoint $v$ and stationary endpoint $w'$. Its consecutive mediants are $v+i w'$ for $i\ge1$, and the $i$th pure-child mediant is $2v+(2i-1)w'$. For any $y$ in the cone, put
+\[
+ \Gamma(y,w')=2\operatorname{Re}(\overline{z_y}z_{w'}),\qquad
+ L(y,w';M)=\max\{j\in\mathbb Z_{\ge0}:N(y+jw')\le M\},
+\]
+with $L=-1$ if $N(y)>M$. The norm inequality is
+\[
+ N(y+jw')=N(w')j^2+\Gamma(y,w')j+N(y)\le M.
+\]
+Its left-hand side is strictly increasing on nonnegative $j$. If $N(y)\le M$, the integer maximum is
+\begin{equation}\label{eq:quadratic-run}
+ L(y,w';M)=
+ \left\lfloor\frac{\sqrt{\Gamma(y,w')^2+4N(w')(M-N(y))}-\Gamma(y,w')}{2N(w')}\right\rfloor .
+\end{equation}
+Because the coefficients are integers and the denominator is a positive integer, replacing the square root by its integer floor leaves the final floor unchanged. This computes $L$ using an integer square root and division.
+
+Let $x=x(\theta)$, and for a bracket $A,B'$ with angles in increasing order define $\lambda_A=p_A-xq_A>0$ and $\lambda_{B'}=xq_{B'}-p_{B'}>0$. These signs apply until an exact rational contact is reached. The sign of the first mediant is determined by $\lambda_A-\lambda_{B'}$. In a run with moving endpoint $v$ the nonzero difference decreases by the fixed magnitude of the other endpoint at each step. If those two magnitudes are $d_v,d_{w'}>0$, the number of strict same-side mediants before the sign changes or vanishes is
+\[
+ n_{\rm side}=\left\lceil d_v/d_{w'}\right\rceil-1.
+\]
+This formula is used on the side where the first strict comparison points; if the next comparison is equality, the double test is done separately. The number of resolved mediants in that strict run is $n=\min(n_{\rm side},L(v,w';M))$. For $1\le i\le n$, the root test is precisely $2i-1\le L(2v,w';M)$. Hence the last usable pure branch in this block is at
+\[
+ i_*=\min\{n,\lfloor (L(2v,w';M)+1)/2\rfloor\},
+\]
+if $i_*\ge1$. Record the corresponding bracket $(v+(i_*-1)w',w')$ in the correct angular order. Update the moving endpoint to $v+n w'$, and its magnitude by subtracting $n d_{w'}$. If the height cutoff stops the run, there are no further resolved triangles. If a contact remains, the single equality insertion (when resolved) tests both root mediants before stopping. Otherwise the roles exchange at a sign change. These updates reproduce exactly every strict single-mediant test and the final equality case; in particular a later root record replaces the earlier record on its side.
+
+Each completed nonterminal block changes the moving endpoint. Apart from the initial endpoint of denominator zero, the endpoint denominators are positive. At each change, the new denominator is at least the sum of the two previous endpoint denominators, and the endpoints alternate their roles at successive blocks. Thus the denominators at block boundaries dominate a Fibonacci sequence. Since $N(p,q)\ge3q^2$ in the sector, a resolved denominator is at most $\sqrt{M/3}$. There can be only $O(\log M)$ such blocks, plus a bounded number of initial and terminal operations. The calculation counts a quotient and a square root on integers of size growing with $M$ as individual arithmetic operations; it presupposes the necessary comparisons and quotients involving the slope. For a computable real centre these require a representation or an interval oracle and may depend on its proximity to rational boundaries. The lemma does not claim uniform bit complexity for arbitrary real input.
+\end{proof}
+
+An unbatched mediant scan need not have logarithmic running time. For example, take $x=2+\sqrt2/M$ at large integer $M$. The path includes $(2k+1,k)$ for successive $k$ with $3k^2+3k+1\le M$, since their slopes $2+1/k$ remain above $x$ for those $k$. This gives order $\sqrt M$ mediant insertions in a single run. The numerical block implementation for the matched experiment was checked on 182 cost comparisons and 1000 integer-slope bracket comparisons against the corresponding single-mediant simulator. Those latter comparisons share the simulator's one-sided treatment of equality. The closed-axis case of the lemma is handled separately by the double test, and the exact contacts in Section~\ref{subsec:coupled} use symbolic equality rather than a truncated real slope.
+
+For the matched experiment, the control displacement is nominal, $|\theta_{t+1}-\theta_t|\le\ell_t/2$, and the active policies use $K=9$ equispaced candidates. Given a candidate $\theta'$, the held-candidate minimax rule of horizon $W$ minimizes the ordered pair
+\[
+ \left(\max_{1\le s\le W}u(2^s M_t,\theta'),\quad
+ W^{-1}\sum_{s=1}^W u(2^s M_t,\theta')\right).
+\]
+The axis is held fixed within this forecast, not between actual moves. The hybrid first prefers candidates whose three-step maximum is at most $40.5$, then those with a crossing at the next resolution at reduced budget $30$, then a larger $F/D$ (rounded to six decimal places in the simulator) at that budget, and finally a smaller three-step maximum. The first condition is a ranking priority, not an unconditional hard constraint: when no candidate satisfies it the controller still makes a move. At the next level each policy replans. The passive arm uses the prescribed random displacements. The 30 initial angles are common to all five arms, and the active arms share tie permutations. In particular this comparison is paired by initial angle; see the distinct random streams in Section~1.4.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Matched lookahead only. Panel (a): pooled costs $u$, upper median of trajectory maxima (``peak''), and opening counts over the common deep block $t=12,\ldots,35$ (720 states per arm). The final column uses all $t=0,\ldots,35$ (1080 states). Panel (b): terminal prefixes of nominal windows; length is measured from $a_1$, while counts and geometric means pool only readable digits from $a_4$. Each arm has the same 30 initial centres. The budgets 30 and 40.5 are reduced.}\label{tab:matchedlaser}
+\textit{(a) Reduced costs and openings}\par\smallskip
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+ & & & & \multicolumn{2}{c}{Deep open/720}&All/1080\\
+Policy & Median & $p_{95}$ & Median peak &30&40.5&40.5\\\midrule
+Passive &56.48&19291.43&1881.17&250&297&454\\
+$W=1$ &17.94&881.89&1194.61&433&462&714\\
+$W=2$ &23.64&769.73&1075.59&401&444&707\\
+$W=3$ &15.95&38.95&44.65&599&691&1009\\
+Hybrid &17.23&34.38&37.36&644&720&1058\\\bottomrule
+\end{tabular}\par\medskip
+\textit{(b) Readable continued-fraction digits}\par\smallskip
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Policy & Mean length & $N_d$ ($a_4+$) & $a=1$ & $a=2$ & $G$\\\midrule
+Passive &8.833&175&85&30&2.123\\
+$W=1$ &6.733&112&62&20&2.560\\
+$W=2$ &6.700&112&63&19&2.819\\
+$W=3$ &15.600&378&221&103&1.432\\
+Hybrid &16.067&392&253&87&1.375\\\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:matchedlaser}, every one of the thirty deep trajectory maxima decreases between $W=2$ and $W=3$. Between $W=1$ and $W=2$, thirteen decrease, two are equal, and fifteen increase. The deep $95$th percentile falls from $769.73$ to $38.95$ on moving from two to three anticipated levels. The passive/hybrid $95$th-percentile ratio is $561.16$ on this matched cohort; it is sensitive to the tail of the passive costs and should not be read as a universal compression factor. The hybrid opens 720/720 deep states at $40.5$, but 1058/1080 over all levels, with 338/360 early openings. Both the quantile and the opening fraction have fixed sample denominators; neither certifies an infinite-horizon guarantee. In particular the deep hybrid maximum is $40.38724$ whereas the static noble asymptotic ceiling is $40.12461\ldots$; its median deep peak of $37.36$ lies below that ceiling. The median peak and worst peak answer different questions.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.96\linewidth,height=.70\textheight,keepaspectratio]{fig6_lookahead.pdf}
+ \caption{Common-start comparison of held-candidate horizons. For each of the 30 initial angles, connect the maximum reduced cost $u$ on levels $12$--35 for $W=1,2,3$ (and hybrid, if displayed) with a thin line. Use a logarithmic cost scale and retain the trajectory pairing. All 30 maxima decrease from $W=2$ to $W=3$; between $W=1$ and $W=2$ the counts are 13 decreases, two ties and 15 increases. Indicate the reduced budget $40.5$ and the hybrid's 720/720 deep openings, distinct from its full-run 1058/1080.}
+ \label{fig:lookahead}
+\end{figure}
+
+\subsection{A sharp uniform bound and the fixed-mobility sample}
+We now ask for all scored states to be open. It is important to distinguish a worst-case bound on a continuum of prescribed starts, including the initial state, from optimization on finitely many starts with the first move performed before scoring. The former admits a seed-independent sharp result. Its proof uses a finite exhaustive certificate of angular intervals, not a sampling of their centres.
+
+\begin{theorem}[Uniform budget on the initial continuum]\label{thm:uniform}
+Let $M_t=200\,2^t$, with nominal mobility $|\Delta\theta_t|\le\ell_t/2$ and an endpoint-inclusive equispaced grid of any $K\ge7$ probes. For each initial $\theta_0\in[15^\circ,45^\circ]$, require a crossing at every level $t=0,\ldots,35$ with actual radius $h_t(B)=\sqrt3 B/M_t$. The smallest uniform reduced budget permitting a strategy for all these starts is
+\begin{equation}\label{eq:uniform}
+ B_{\rm unif}=\frac{400}{\sqrt3}\arctan\frac{2\sqrt3}{9}.
+\end{equation}
+The strategy may use three preassigned angular targets; no arithmetic property of a sampled start is assumed.
+\end{theorem}
+\begin{proof}
+At fixed $M$, the set of resolved vertices is finite. Partition any compact angular range $[l,r]$ by its resolved interior vertices, including $l,r$ as the endpoints of the partition. On each open cell, all comparisons of the centre with resolved vertices are constant. Consequently the bracket in Lemma~\ref{lem:oracle}, or the absence of one, is constant throughout the open cell. With bracket angles $\alpha\le\beta$ the supremum of its required reduced cost on a cell $(l_i,r_i)$ is
+\begin{equation}\label{eq:cell-sup}
+ Q_i=\frac{M}{\sqrt3}\max\{r_i-\alpha,\beta-l_i\}.
+\end{equation}
+This follows by taking the endpoint suprema of the two affine functions in \eqref{eq:oracle}. At a rational partition point, a witness pair valid on a neighbouring cell remains valid at the boundary, with radius equal to its one-sided limit. The constituent face and path inequalities are closed, including the pure-half inequalities at the centre. Thus the exact contact can lower the cost but cannot raise it above the neighbouring one-sided supremum. The same applies at $l,r$ using the single adjacent cell. Formula~\eqref{eq:cell-sup} consequently gives the supremum over the entire interval, including all its partition points. This reduces a continuum problem to finite arithmetic.
+
+For $M=200$ and $[l,r]=[15^\circ,45^\circ]$, the mediant construction with cutoff $N\le200$ gives exactly 20 cells. Panel (b) of Table~\ref{tab:A3} gives their ordered endpoints, usable brackets and certified upper bounds for \eqref{eq:cell-sup}. The largest supremum is approached as the centre tends to $\theta(11/4)$ from smaller angles, in the cell with endpoints $\theta(14/5)$ and $\theta(11/4)$. Its bracket is the full sector. Since $\theta(11/4)=2\arctan(2\sqrt3/9)>\pi/6$, its limiting radius is $\theta(11/4)$, the distance to the endpoint $(1,0)$. Multiplication by $200/\sqrt3$ gives \eqref{eq:uniform}. All other cell bounds are strictly smaller than this exact value (the outward-rounded separation is recorded in Table~\ref{tab:A3}). Hence any smaller budget fails at some initial angle in that open cell before any choice of displacement. The claim is a supremum statement; it does not require the contact centre itself to have this same cost.
+
+For sufficiency, use the three target angles, given as exact decimal degrees,
+\begin{equation}\label{eq:targets}
+ \zeta_1=19.41006796361501^\circ,\quad
+ \zeta_2=33.450849871720294^\circ,\quad
+ \zeta_3=44.477512185929925^\circ.
+\end{equation}
+The three closed intervals of radius $7.5^\circ=\ell_0/2$ about these targets cover $[15^\circ,45^\circ]$: the first extends to the left of $15^\circ$, the last extends beyond $45^\circ$, and both successive separations are less than $15^\circ$. Fix a target within this radius of a given start. At the first move the target belongs to the allowed centre interval. The distance from any point of that interval to its nearest equispaced probe is at most half the grid spacing, $\ell_0/[2(K-1)]$. Thus the next centre lies within $\ell_1/(K-1)\le\ell_1/6$ of the target. If at level $t\ge1$ it lies within $\ell_t/6$ of the target, the target again belongs to its next allowed displacement interval, and nearest-probe selection gives distance at most
+\[
+ \frac{\ell_t}{2(K-1)}=\frac{\ell_{t+1}}{K-1}\le\frac{\ell_{t+1}}6.
+\]
+This proves invariance of the tubes $J_{i,t}=[\zeta_i-\ell_t/6,\zeta_i+\ell_t/6]$ for all $K\ge7$. The reachable centres and their nominal intervals stay inside the sector, so the endpoint-inclusive grid is available. The upper bound on nearest-probe error is monotone in $K$ even if the grids are not nested as sets.
+
+It remains to show that every point of the three tubes is open at every scored level $1\le t\le35$ at $B_{\rm unif}$. Apply the same partition and \eqref{eq:cell-sup} at $M=200\,2^t$ on each tube. This is a finite exhaustive check, with exact inputs \eqref{eq:targets} and $\ell_t/6$. The initial partition and the 105 tube partitions are generated by the mediant recursion, retaining a rational vertex precisely when its integer height is at most $M$. The interval enclosure procedure is described in Appendix~A.3; its loop considers every intersecting bracket, then compares each cell endpoint with the resolved bracket of its interior. Table~\ref{tab:A3}(c) records the cell counts and outward upper bounds at all 35 levels. Across the three tubes the respective maximum upper endpoints are less than $83.273818083202$, $83.581021132556$ and $84.359734061288$. Each is strictly below the lower endpoint $84.85245421536299$ of the enclosure for \eqref{eq:uniform}. Every one of the 105 tube maxima is therefore below $B_{\rm unif}$. The closed-boundary argument above covers partition points without an untested exception. These calculations are certified comparisons of intervals, with the exact finite algorithm and input data specified, not a fit to a trajectory. The initial bound and tube invariance now prove the upper bound simultaneously for every start and every $K\ge7$. Together with the lower bound this proves equality.
+\end{proof}
+
+For comparison, if the same 30 common starts as Table~\ref{tab:matchedlaser} are scored at $t=0,\ldots,35$, their seventh start, $41.765387031145366^\circ$, already requires $84.1711471600972358\ldots$ at $M=200$. Its bracket is the full sector, and its radius is the distance to angle zero. This supplies a lower bound for every control on those starts. The held-candidate policy with $K=9,W=3$ attains it on the recorded sample. Panel (a) of Table~\ref{tab:A3} gives the policy-dependent values for other $(K,W)$ on that clock. This is distinct from the universal theorem: the blind held-candidate minimax rule has not been proved to attain the continuum guarantee, and the longer forecast can make a worse initial choice.
+
+\paragraph{Post-pointing optimization with fixed mobility.}
+Next leave the initial state unscored and execute one allowed move before scoring $t=1,\ldots,36$, still with the budget-independent nominal clock and with $K=65$. Table~\ref{tab:thresholds} records the thresholds. For the held-candidate $W=3$ policy, the trajectory is independent of the test budget. Its threshold is the maximum required reduced cost at its recorded centres, so the success predicate on these centres is monotone in $B$. The binding state is start 23, level 24, and the certified lower and upper endpoints are given in Table~\ref{tab:A3}. The last decision uses the additional tie permutation stream with seed 713. This is a threshold for the specified policy, not a lower bound for all controllers.
+
+For the recentering forecast, the smaller value in Table~\ref{tab:thresholds} is optimal over all admissible trajectories on the given lattice. We give the exact recurrence establishing its lower bound. Let $\theta_{0,i}$ denote the $i$th common start. Use signed integers $j\in\{-32,\ldots,32\}$ for probes and $n_t\in\mathbb Z$ for the lattice coordinate, so that
+\begin{equation}\label{eq:fixed-lattice}
+ n_0=0,\qquad n_{t+1}=2n_t+j,\qquad
+ \theta_{i,t}(n)=\theta_{0,i}+\frac{\ell_0 n}{32\,2^t}.
+\end{equation}
+Indeed this changes the angle by $j\ell_t/64$, the permitted displacement grid. (The archived fixed-mobility implementation uses the equivalent even coordinate $2n_t$.) For a given start let $P_0(0)=0$ and $P_0(n)=+\infty$ otherwise. The smallest path maximum of $u$ through level $t$ at lattice position $n$ obeys
+\begin{equation}\label{eq:minimax-dp}
+ P_t(n)=\max\left\{u(M_t,\theta_{i,t}(n)),\ \min_{\substack{n'\in\mathbb Z\\|n-2n'|\le32}}P_{t-1}(n')\right\}.
+\end{equation}
+Only finitely many reachable $n$ enter the minimum. The identity follows by conditioning on the penultimate state: the future admissible moves depend only on the current state, and adjoining a fixed cost to a path takes the maximum of it and the preceding maximum. The nonnegative maximum and finite minimum commute in the stated way. By induction the recurrence enumerates the optimum over every path, not merely over paths proposed by a search heuristic. The distinct coordinates after one, two and three moves are all integers in $[-32(2^t-1),32(2^t-1)]$, by overlap of the consecutive translates $2n'+[-32,32]$. Their counts are 65, 193 and 449.
+
+For start 19, $39.2829137003348^\circ$, the interval computation of \eqref{eq:minimax-dp} on those first three levels gives the minima recorded in Table~\ref{tab:A3}(d). At the third level the minimum over $n$ is the exact cost
+\begin{equation}\label{eq:fixed-opt}
+ B_{\rm rec}=\frac{400}{\sqrt3}\left(\theta_{0,19}-\frac{17\ell_0}{64}-\theta(7/2)\right)
+ =12.4721326237902516\ldots .
+\end{equation}
+Here the binding state is at level one, with $n_1=-17$ and centre $35.2985387003348^\circ$; its bracket is $(7/2,3/1)$, and the limiting angular distance is to $7/2$. All angle expressions in \eqref{eq:fixed-opt} are in radians. To verify the recurrence numerically one computes the interval cost at each distinct coordinate once, then compares the upper and lower endpoints of candidate maxima and minima. If two inherited costs are the same state expression they are compared symbolically; all other decisive comparisons in the three-level certificate are separated. The exact centre expression of the last minimizing cost is the state just given. Every full path must pass these first three levels, so no $B<B_{\rm rec}$ can succeed for this start, regardless of controller.
+
+For the upper bound, a finite-horizon feasibility search permits recentering at each of the $W$ predicted levels, chooses a first probe admitting an open continuation through that horizon, and replans after its execution. The ordering of candidates uses their maximum and sum of held-axis costs on up to three future levels (with a final index tie-break), but only viable candidates are eligible. The recorded $W=3$ trajectories give 36 open states for each of the 30 starts at $B_{\rm rec}$; the $W=4,5,6$ trajectories agree with them. A route certificate is given in Table~\ref{tab:A3} and its accompanying verification data: at every state other than the binding one the outward upper endpoint of its required cost is strictly below the lower endpoint for \eqref{eq:fixed-opt}; at the binding state equality is the same symbolic expression. Thus the upper bound does not rely on the heuristic completeness of any path search. Independent triangulations give 1080/1080 openings at the upper endpoint of the bisection bracket for $B_{\rm rec}$ and a closure at the binding state at its lower endpoint. This proves sample optimality of \eqref{eq:fixed-opt}. The nominal mobility is essential here. Relative to the actual test radius, its maximum displacement divided by radius is $B_0/(2B_{\rm rec})>1/2$. The actual windows need not be nested.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Budgets for 36 scored levels after preliminary pointing, $t=1,\ldots,36$. All mobile rows use the same 30 initial angles, $K=65$, and require 1080 open states. The held-candidate row is policy-specific; the two other mobile rows have proved sample minima for their respective admissible lattices. The last two rows concern a fixed noble centre, not the mobile sample. Values are reduced and rounded for display; isolated contacts use exact formulas.}\label{tab:thresholds}
+ \begin{tabularx}{\textwidth}{@{}Xllr@{}}\toprule
+ Forecast or reference & Mobility & Horizon & $B$\\\midrule
+ Held candidate & nominal &3&30.600456\\
+ Recenter within forecast & nominal &3--6&12.472133\\
+ Recenter within forecast & coupled &4--6&17.648346\\
+ Fixed noble, same clock & none &--&39.829264\\
+ Fixed noble, asymptotic ceiling & none &--&40.124612\\\bottomrule
+ \end{tabularx}\par\medskip
+ \textit{Three-move lower certificate for start 19 (nominal mobility)}\par\smallskip
+ \begin{tabular}{@{}rrr@{}}\toprule
+ Moves & Distinct reachable positions & Minimum path maximum\\\midrule
+ 1 &65&10.924425\\
+ 2 &193&12.401978\\
+ 3 &449&12.472133\\\bottomrule
+ \end{tabular}
+\end{table}
+
+\subsection{Coupled nested mobility and a disconnected feasible set}\label{subsec:coupled}
+Coupling the admissible displacement to the actual budget changes the problem qualitatively. At every level impose $|\Delta\theta_t|\le h_t(B)/2$. The closed windows are then nested. For the 65-probe grid write $H=h_0(B)=\sqrt3 B/200$ and use the exact positions
+\begin{equation}\label{eq:coupled-lattice}
+ n_0=0,\quad n_{t+1}=2n_t+j,\quad j\in\{-32,\ldots,32\},\qquad
+ \theta_{i,t}(n;B)=\theta_{0,i}+\frac{H n}{32\,2^t}.
+\end{equation}
+Define $\mathcal F$ to be the set of positive $B$ for which, for every one of the specified 30 starts, there is an admissible sequence of 36 moves, with all levels $t=1,\ldots,36$ open. This is feasibility of paths, not success of a particular heuristic. Although the crossing predicate at a fixed centre is monotone in width, the centre lattice in \eqref{eq:coupled-lattice} depends on $B$.
+
+\begin{theorem}[An isolated minimum under coupled mobility]\label{thm:isolated}
+For these 30 initial angles, the 65-probe grid, and the closed-half-window convention, let $s=\theta_{0,20}=15.19496279034183^\circ$ (converted to radians). Define
+\begin{align}
+ B_*&=\frac{12800}{9\sqrt3}\left(2\arctan\frac{\sqrt3}{12}-s\right)
+      =17.648346465850421989\ldots,\label{eq:isolated}\\
+ B_+&=\frac{400}{\sqrt3}\left(\theta(11/2)-s\right)
+      =17.968289903584214\ldots .\label{eq:plus}
+\end{align}
+Then $B_*,B_+\in\mathcal F$, $\mathcal F\cap(0,B_*)=\varnothing$, and $\mathcal F\cap(B_*,B_+)=\varnothing$. In particular $B_*$ is an isolated minimum and $\mathcal F$ is disconnected. A monotone bisection of the feasibility predicate need not find its minimum.
+\end{theorem}
+\begin{proof}
+The first move from start 20 has angle $s+jH/64$ and radius $H/2$ at $M=400$. Write $H_+=\sqrt3 B_+/200=2(\theta(11/2)-s)$. For $H<H_+$ the centre is strictly below $\theta(11/2)$ and the entire first window is contained in the common envelope $[s-H_+,s+H_+]$. The induced envelope complex at $M=400$ has $V=24$, $E=34$ and $F=11$. Its full-edge dual has six components. For any one of these components $\mathcal C$, define the angular bounds
+\[
+ L_{\mathcal C}=\min_{f\in\mathcal C}\ \max_{v\in f}\theta(v),\qquad
+ R_{\mathcal C}=\max_{f\in\mathcal C}\ \min_{v\in f}\theta(v).
+\]
+The set of centres at which that component contains a pure-left and a pure-right face, and hence a path between them in the envelope, is exactly $[L_{\mathcal C},R_{\mathcal C}]$ if $L_{\mathcal C}\le R_{\mathcal C}$, and empty otherwise. This follows directly by selecting the faces achieving the minimum and maximum, using closed halves; they are connected by the definition of component. Any crossing in a subwindow must also give such a pair in the envelope, although the converse need not hold for the subwindow.
+
+Panel (e) of Table~\ref{tab:A3} gives the six component counts and endpoints, obtained by enumerating the mediant triangulation and joining faces only along shared full edges. Exactly two components have nonempty centre sets: the singleton $\{\theta(13/2)\}$, and the interval $[\theta(11/2),\theta(16/3)]$. The remaining four have $L_{\mathcal C}>R_{\mathcal C}$. Since all first centres with $H<H_+$ are strictly below $\theta(11/2)$, the necessary condition for opening is
+\[
+ s+\frac{jH}{64}=\theta(13/2).
+\]
+The exact angle of $13/2$ is $2\arctan(\sqrt3/12)$, so $j$ must be a positive integer, and the candidate budgets are $9B_*/j$. The bounds in the same interval computation give
+\[
+ \frac{64(\theta(13/2)-s)}8>H_+,
+ \qquad \frac{64(\theta(13/2)-s)}9<H_+.
+\]
+Thus for $0<B<B_+$ there are only 24 possible budgets, with $j=9,10,\ldots,32$. At $j=9$ the centre is exactly the rational vertex $13/2$ and the actual induced complex has $(V,E,F)=(12,16,5)$, with one three-face component admitting the singleton crossing centre. Its Euler characteristic is $12-16+5=1$. Both half-windows include the rational axis and the witnesses on its two sides are connected through full edges. This equality is tested symbolically; replacing $B_*$ by a rounded decimal is not the same experiment.
+
+To eliminate the other 23 budgets, use the seventh start, $\theta_{0,7}=41.765387031145366^\circ$. For each of the exact values $B=9B_*/j$ with $10\le j\le32$, define $A_0(B)=\{0\}$ and the finite sets
+\begin{equation}\label{eq:viability-sets}
+ A_t(B)=\{2n+i:n\in A_{t-1}(B),\ i\in\{-32,\ldots,32\},\
+ \openbit(M_t,\theta_{7,t}(2n+i;B),h_t(B))=1\}.
+\end{equation}
+Deduplication is valid because the next controls depend only on the current lattice state. By induction this recurrence gives exactly the states attainable by all-open paths through level $t$. To compute the bits for these three small meshes, enumerate the resolved vertices and faces at $M=400,800,1600$. Sort vertices by angle with outward interval comparisons. For a tested window, retain the contiguous range of vertex indices inside its endpoints and every edge and face whose vertices are retained. For each dual component compute the two bounds as above. Its crossing bit is one precisely when the centre belongs to one of the nonempty component intervals. This is an exact exhaustive test of the desired predicate, not a search restricted to a chosen horizon. In the elimination calculation all centre and boundary comparisons with rational vertices are separated by the rational enclosures; there is no unresolved equality. The tested and viable counts at each level are given for every $j$ in Table~\ref{tab:A3}(f), with the recurrence and interval arithmetic of Appendix~A.3. The viable set becomes empty by level 3 for each of the 23 budgets. These budgets cannot therefore belong to $\mathcal F$. Since the preceding envelope argument lists all candidates below $B_+$, this proves both lower exclusions in the theorem.
+
+It remains to show feasibility at the two asserted values. At $B_*$ and $B_+$ the exact symbolic widths in \eqref{eq:isolated}--\eqref{eq:plus} are used throughout \eqref{eq:coupled-lattice}. For each start a 36-move witness is supplied in the route certificate of Table~\ref{tab:A3}; each symbol is a signed grid probe and determines the exact centre by the recurrence. The verification constructs the induced complex independently at each level, with outward interval tests for all angular inequalities. It uses the equality $\theta_{20,t}=\theta(13/2)$ exactly when $n/(32\,2^t)=9/64$ at $B_*$, and the corresponding equality with $11/2$ at $B_+$ when the coefficient equals $1/2$. This gives 1080 openings and 1080 Euler checks at each of the two values. In particular the first move for start 20 at $B_+$ is $j=32$. The full finite certificate is specified in Appendix~A.3. Every path respects \eqref{eq:coupled-lattice}, so the closed windows are nested, and these upper witnesses prove membership of both values in $\mathcal F$.
+
+For the stated lookahead policies the upper witnesses can also be generated by a receding-horizon viability test: retain only probes that admit an open continuation through the next $\min(W,36-t)$ levels and then choose the first such candidate according to the held-axis peak/sum priority on at most three levels, followed by the signed probe index. The coupled verifier ranks by the outward upper endpoints of the corresponding unscaled angular cost $M\hmin$; multiplication by a fixed positive normalization has no role in the viability test. At $B_*$, $W=4,5,6$ produce the same recorded routes. The $W=3$ variant, at the first move only, first prefers the candidate with the largest number of distinct viable terminal coordinates within the three-level forecast. It also supplies 1080 openings; without this additional first-move priority only 27 of the 30 recorded paths finish. The alternative first-move rule changes the search, not the set of allowable paths. The verified routes, rather than a presumption of success of this heuristic at arbitrary budgets, establish the upper bounds.
+
+The two attained budgets and the empty intervening interval separate $\mathcal F$ into nonempty subsets on opposite sides of any point of $(B_*,B_+)$. The minimum is isolated. This proves the claimed disconnectedness and shows why a bisection assuming that larger budgets always remain feasible is not justified for the coupled lattice.
+\end{proof}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.96\linewidth,height=.70\textheight,keepaspectratio]{fig7_isolated.pdf}
+ \caption{Mechanism of the isolated budget in the coupled 65-probe lattice. Plot the first-pointing angles $s+j\sqrt3 B/(12800)$ for signed probes $j=-32,\ldots,32$ against $B$, and the fixed rational contact $\theta(13/2)$. The angle $\theta(11/2)$ bounds the next envelope component of possible crossing centres; below $B_+$ it is not reachable at the first move. Mark the intersection for $j=9$ at $B_*$, the smaller intersections $9B_*/j$ for $j=10,\ldots,32$ eliminated by start 7, and the feasible contact at $B_+$. An inset on the budget axis shows the isolated point and the open infeasible interval $(B_*,B_+)$. These are exact boundary statements for the prescribed starts and closed halves, not interpolated success rates.}
+ \label{fig:isolated}
+\end{figure}
+
+\subsection{Necessary Diophantine condition and the scope of finite prefixes}\label{subsec:limit}
+Suppose that a trajectory of nested disk windows, with an interior limiting angle $\theta_\infty$ and radii $h_t=\sqrt3 B/M_t$, is open at every sufficiently large dyadic level, with $B<\infty$. We now show directly that $x_\infty=x(\theta_\infty)$ must lie in $\Bad$. This necessity is independent of the grid and the rule used to select a move. For any primitive rational vertex $v$, an intact face supplies a visible vertex $w'\ne v$ with $N(w')\le M_t$. By \eqref{eq:well-separation} and the fact that both the limit and $w'$ belong to the same window,
+\begin{equation}\label{eq:disk-necessary}
+ |\theta_\infty-\theta(v)|\ge
+ \frac{\sqrt3}{\sqrt{M_tN(v)}}-\frac{2\sqrt3 B}{M_t}.
+\end{equation}
+For $N=N(v)$ sufficiently large, a scored dyadic $M_t$ lies in $[16B^2N,32B^2N]$. Multiplying \eqref{eq:disk-necessary} by $N/\sqrt3$ and writing $y=\sqrt{M_t/N}$ gives
+\[
+ \frac{N}{\sqrt3}|\theta_\infty-\theta(v)|
+ \ge\frac1y-\frac{2B}{y^2}\ge\frac1{2y}\ge\frac{1}{8\sqrt2 B}.
+\]
+For a rational limiting angle, taking that fixed vertex for $v$ in \eqref{eq:disk-necessary} would give $0$ at least a strictly positive quantity for all sufficiently large $M_t$, a contradiction. Thus the interior limiting slope is irrational. On a compact slope neighbourhood of $x_\infty$ the map $\theta$ is Lipschitz and $g$ is bounded above. Hence for $v=(p,q)$ in that neighbourhood,
+\[
+ \frac{N(v)}{\sqrt3}|\theta_\infty-\theta(v)|
+ \le \frac{\sup g}{\sqrt3}\operatorname{Lip}(\theta) q^2 |x_\infty-p/q|.
+\]
+The preceding positive lower bound yields a uniform positive lower bound on $q^2|x_\infty-p/q|$ for large heights in this neighbourhood. For rationals outside it the distance from $x_\infty$ is bounded below by a positive constant, and only finitely many primitive vertices in the sector have smaller height. Since none equals $x_\infty$, reducing the constant handles all these exceptions. Rationals outside the sector are also separated from this interior slope. Nonprimitive representations only increase $q^2|x_\infty-p/q|$ relative to a reduced representation. This proves $x_\infty\in\Bad$ by \eqref{eq:bad}. The argument is consistent with Proposition~\ref{prop:wells}; in fact eventual uninterrupted crossing is stronger than the absence of arbitrarily long well blocks. Conversely, if only existence of an eventual nested trajectory to a given interior badly approximable slope is required, with an arbitrary finite budget and no prescribed start, Theorem~\ref{thm:static} already supplies a fixed-centre trajectory. This observation does not address feasibility at a particular prescribed $B$ and initial state.
+
+At the isolated finite optimum, the recorded $W=4$ paths yield 676 certified terminal digits excluding $a_0$: 665 ones and 11 twos, of which all 586 readable digits from $a_4$ are ones. The $W=5,6$ paths have the same records. Despite these long strings, 21 of the 30 final windows exclude the unique slope obtained by continuing their respective readable prefix with ones forever. The exclusion follows by comparing that explicit quadratic irrational with both endpoints of the window, not by inspecting the last digit. An alternative offline path for start 15, with all other recorded paths kept at the same $B_*$, has $a_{16}=2$ and $a_{17}=3$ and still gives 1080/1080 openings. Thus even the finite optimum does not enforce a unique type of readable prefix. There is also a separate initial angle $44.93682676844487^\circ$ for which $K=65$, $W=4$ and $B=76/5=15.2$ give 36/36 openings under the same coupled mobility, below the static noble floor $15.32624\ldots$. The common-start lower bound in Theorem~\ref{thm:isolated} is not a bound for every individual start. No finite prefix, nor the comparison with the noble band, decides whether the particular controlled trajectories at $B_*$ can continue indefinitely.
+
+\section{Numerical Certification, Open Problems, and Conclusion}\label{sec:conclusion}
+\subsection{Certificates and simulation conventions}
+The results distinguish three types of evidence. Integer heights, mediant recurrences, and face and edge incidences are exact combinatorial objects. The angular comparisons in the certified computations use rational outward-rounded intervals; a strict sign is accepted only when the two enclosures are separated, and the designed rational contacts are resolved by symbolic identities. Finally, the simulated selection rules use recorded floating-point or Decimal comparisons, truncated slopes, score rounding, and tie permutations. A certificate of the crossing or prefix at a recorded centre does not in itself certify every score comparison used to select that centre from other candidates.
+
+As proved in \eqref{eq:euler}, the angular complex induced by a contiguous arc of the height-truncated outerplanar triangulation is contractible when nonempty, hence $V-E+F=\mathbf{1}_{\{V>0\}}$. Retained edges not incident to an intact face must be counted. On the line, the ordered visible vertices form a path, or the complex is empty, giving $V-E=\mathbf{1}_{\{V>0\}}$. These are useful independent consistency conditions, but they do not prove a crossing: the disk verifier tests full-edge face adjacency, and the line verifier tests for a complete cell in each closed half-window.
+
+The interval machinery uses integer endpoints at a fixed decimal scale, with outward rounding for every product, division and transcendental remainder (Appendix~A.3). The integer norm cutoff is never rounded. In the static study the two pure witness branches and the least required height are computed along the seam, and an independent triangulation checks both $M_{\rm req}-1$ and $M_{\rm req}$ at the first three scored levels of each seam. The resulting 360 threshold readings and 36 triangulations are distinct from the numerical steering experiments. In the matched laser study the outward verification applies to 5400 recorded centres and 7200 deep-block triangulations at the two test budgets; the 150 terminal prefix checks concern those same five arms. The deep lamp contributes 40 additional terminal prefix checks. For the 22-level local selection, the endpoint slope enclosures recover all 1050 recorded prefixes and the first differing endpoint digit; expanding each terminal interval by $10^{-12}$ degree at both ends leaves those prefixes unchanged. The nine-budget sweep uses a rational ratio in the score but its terminal digits are those extracted by the Decimal simulator, with pooled statistics recomputed from its records. It is not assigned the certification count of a different cohort.
+
+For the threshold experiments the finite certificates reconstruct the centres from exact start strings and probe indices, and use the exact symbolic widths when required. The continuum certificate enumerates every resolved partition point intersecting each interval, rather than a finite set of sample centres. For the isolated minimum it is essential that the lower certificate exhausts all smaller candidate budgets and all their reachable states on the first three levels for start 7; a failed heuristic search would not be a lower bound. Conversely, a full trajectory checked state by state is a sufficient upper witness, independent of how it was found. The audit by retained cohort in Table~\ref{tab:A2}, the finite certificates in Table~\ref{tab:A3}, and the companion code and data repository specify the scope of each claim. No result from a differently sampled laser arm is used for the matched comparison.
+
+\subsection{Open problems}
+The proofs and finite certificates leave the following questions.
+\begin{enumerate}
+ \item For the deterministic seven-probe grid with the lexicographic combined crossing/ratio/face rule at $B_0$, the specified uniform initial angle and random tie law, what is the probability that the limiting slope belongs to $\Bad$? Proposition~\ref{prop:refresh} excludes the analogous event almost surely for finitely many refreshed uniform probes, but not for a fixed grid. By Proposition~\ref{prop:wells}, a bound on sufficiently late well-block lengths along the grid trajectories would suffice for the positive conclusion. A limiting law for their partial quotients is also unknown.
+ \item With the 30 specified starts and the 65-probe coupled lattice, does the exact budget $B_*$ of Theorem~\ref{thm:isolated} admit an infinite sequence of all-open levels after preliminary pointing for every start? The 36-level witnesses prove feasibility only on that horizon. If infinite paths exist, their interior limits must satisfy the necessary Diophantine condition of Section~\ref{subsec:limit}.
+ \item For general finite horizon, finite equispaced probe grid and finite prescribed initial-angle set, when does the coupled feasible-budget set have isolated points or open gaps, and how can its connected components and endpoints be certified efficiently? In a finite budget range the reachable centre and boundary angles on any fixed probe word are affine in $B$, and the relevant resolved vertices are finite at each level. This gives a finite arrangement of critical comparisons, but it does not by itself give a practically efficient enumeration across all probe words. Theorem~\ref{thm:isolated} provides a concrete nonmonotone case.
+\end{enumerate}
+
+\subsection{Conclusion}
+The static crossing threshold converts a geometric connectivity problem into a bounded-cost criterion for badly approximable slopes. Its largest excursions involve two successive denominator scales, not a single partial quotient alone. The normalization by $\sqrt3$ removes the local angular Jacobian from the leading ejection law, while the periodic bands retain the arithmetic of the continued fraction. The one-dimensional characterization and the matched-cardinality control separate the role of rational spacing from the triangular dual and from the total number of vertices. The same observer and the same finite windows can give different verdicts on different spacings.
+
+Local control changes which finite prefixes are read and lookahead can reduce the cost of observed paths. Neither observation alone establishes a law of the limiting slope. The sharp uniform finite-horizon bound in Theorem~\ref{thm:uniform} concerns target-informed control with fixed nominal mobility, and the much smaller post-pointing optima concern a specified finite sample. In particular, when the displacement is tied to the budget, the closed-axis convention and the moving lattice can produce exact isolated feasible budgets. This is a geometric and arithmetic obstruction to ordinary monotone threshold search. The distinction between fixed-axis bounds, recorded control performance, finite viability and infinite-horizon classification is the organizing principle of the results.
+
+\appendix
+\section{Matched Line Controls and Verification Certificates}\label{app:certs}
+\renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\theHtable}{appendix.\arabic{table}}
+\setcounter{table}{0}
+\subsection{Line controls and an independent Fibonacci reference}
+The cardinality bounds and persistent equal-count construction were proved in Section~3.2. The exact summatory totient values can be computed without using the asymptotic Farey density. The identity $\sum_{d\mid n}\eulertot(d)=n$, obtained by partitioning the residues $1,\ldots,n$ according to their greatest common divisor with $n$, gives
+\[
+ S(Q)=\frac{Q(Q+1)}2-\sum_{d=2}^Q S(\lfloor Q/d\rfloor),\qquad S(1)=1.
+\]
+All terms on the right involve smaller arguments. On the 36 levels with $Q=\lfloor\sqrt{200\,2^t}\rfloor$, the exact maximum of $2M_t/S(Q)$ is $1600/241$ at $t=4$. The elementary bounds of Section~3.2 give the same uniform sufficiency of $b=10$ without computing the exact maximum. The uniform equal-count control requires radius at most twice its mesh for an interior centre with enough space on both sides; the persistent control needs at most twice $1/(45\,2^t)$, hence $b=80/9$. Both have the Farey vertex count, and the latter additionally preserves every old vertex. At $b=2$ the two equal-count controls lack sufficiently short cells, since their minimum gaps exceed $2/M_t$. This explains the different roles of total count and spacing at the two test budgets.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Per-centre line verification. Each entry is the number of openings out of 36 levels $t=1,\ldots,36$. The same windows are replayed on Farey (F), the mesh-$1/M$ grid (U), the equal-count uniform grid (E), and the persistent equal-count grid (P). The guided trajectory is scored only at $b=10$.}\label{tab:A1}
+ \begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+ &\multicolumn{4}{c}{$b=2$}&\multicolumn{4}{c}{$b=10$}\\
+ Centre or guided path &F&U&E&P&F&U&E&P\\\midrule
+ $1/\varphi$&0&36&0&0&36&36&36&36\\
+ $\sqrt2-1$&0&36&0&0&36&36&36&36\\
+ Single digit 59&0&36&0&0&30&36&36&36\\
+ $[0;1,2,3,\ldots]$&0&36&0&0&28&36&36&36\\
+ $1/2$&0&36&0&0&0&36&36&36\\
+ $\sum_{n\ge1}10^{-n!}$&0&36&0&0&23&36&36&36\\
+ Guided from $5/8$&--&--&--&--&36&36&36&36\\\midrule
+ Total&0&216&0&0&189&252&252&252\\\bottomrule
+ \end{tabular}
+\end{table}
+
+For the main Farey enumeration, a mediant traversal retains a branch only if its angular (here real-coordinate) interval intersects the window and its next denominator is within the cutoff. The independent enumeration checks every denominator $1\le q\le Q$, computes the integer range of possible numerators from the enclosed window endpoints, keeps precisely the coprime pairs, and sorts the surviving reduced fractions. It agrees with the main calculation on the vertex and edge counts and the crossing bit for all 468 windows, with 164,545,914 denominator visits in total. The 65 independent small-level direct enumerations and the 1872 Euler checks across all four terrains are additional consistency checks; Table~\ref{tab:A1} reports the opening counts, not counts of all tested vertices.
+
+\paragraph{The fixed noble centre on the line.}
+For comparison with the disk bands, there is an exact independent one-dimensional benchmark. Put $x_\varphi=1/\varphi$, let $f_0=0,f_1=1,f_{n+1}=f_n+f_{n-1}$, and write $v_n=(f_{n-1},f_n)$. Let $Q=\lfloor\sqrt M\rfloor$ and take $n$ such that $f_n\le Q<f_{n+1}$. The nearest resolved neighbours of $x_\varphi$ on the two sides are $v_n$ and $v_{n-1}$: they bracket it, have determinant of magnitude one, and their denominator sum is $f_{n+1}>Q$. To justify the adjacency criterion, any primitive integer vector with slope strictly between two determinant-one vectors has positive integer coefficients in that unimodular basis. Its denominator is therefore at least their sum. The second resolved neighbours, one farther out on each side, are
+\[
+ w_n=v_{n-2}+k v_n,\quad k=\left\lfloor\frac{Q-f_{n-2}}{f_n}\right\rfloor,
+ \qquad
+ w_{n-1}=v_{n-3}+l v_{n-1},\quad l=\left\lfloor\frac{Q-f_{n-3}}{f_{n-1}}\right\rfloor.
+\]
+For each pair the determinant is again of magnitude one, the second vector lies farther from $x_\varphi$ on the same side, and the denominator of its sum with the nearer vector exceeds $Q$ by maximality of $k$ or $l$. The adjacency criterion proves the assertion. For all sufficiently large $n$, $k\in\{0,1\}$ and $l\in\{1,2\}$, by $f_n\le Q<f_{n+1}$ and the limiting denominator ratios. In fact the denominator threshold for $k=1$ is $Q=f_n+f_{n-2}$ and that for $l=2$ is $Q=f_{n-3}+2f_{n-1}$.
+
+At this irrational centre a crossing needs and suffices to have the two nearest vertices of each side. Thus the required half-width is the greater of the distances from $x_\varphi$ to $w_n$ and $w_{n-1}$. Set $y=Q/f_n$, so $1\le y<\varphi+o(1)$. Binet's formula gives
+\[
+ f_{n-1}-x_\varphi f_n=(-1)^n\varphi^{-n},\qquad f_n\varphi^{-n}\longrightarrow 1/\sqrt5.
+\]
+For $w_n$ the signed numerator error is $(-1)^n\varphi^{-n}(\varphi^2+k)$ and its denominator is $f_{n-2}+kf_n$. For $w_{n-1}$ the magnitude is $\varphi^{-n}(\varphi^3+l\varphi)$ with denominator $f_{n-3}+lf_{n-1}$. Dividing by the respective denominators, multiplying by $M$, and using $M/Q^2\to1$ gives, uniformly over these finitely many cases,
+\[
+ \sqrt5\,M\hmin=y^2\max\left\{\frac{\varphi^2+k}{\varphi^{-2}+k},
+ \frac{\varphi^3+l\varphi}{\varphi^{-3}+l\varphi^{-1}}\right\}+o(1).
+\]
+The first term decreases from $\varphi^4$ to $\varphi^2$ as $k$ increases from zero to one. The second equals $\varphi^4$ at $l=1$ and is smaller at $l=2$. The limiting threshold for $k=1$ is $1+\varphi^{-2}$, less than the threshold $\rho_\varphi=\varphi^{-3}+2\varphi^{-1}=4\varphi-5$ for $l=2$. When $l=2$, the second term is still greater than $\varphi^2$. Therefore, on the two open intervals of phase, the limiting cost functions are
+\[
+ M\hmin\ \longrightarrow\ \begin{cases}
+ y^2\varphi^4/\sqrt5,&1<y<\rho_\varphi,\\[2pt]
+ y^2(\varphi^3+2\varphi)/(\rho_\varphi\sqrt5),&\rho_\varphi<y<\varphi.
+ \end{cases}
+\]
+The limits at their endpoints give all possible extremes, including when finite-$n$ threshold equalities occur. Each branch increases with $y$. Its two endpoints on the first branch are $\varphi^4/\sqrt5$ and $\rho_\varphi^2\varphi^4/\sqrt5=(10+3\varphi)/\sqrt5$. On the second they are $\rho_\varphi(\varphi^3+2\varphi)/\sqrt5$ and $\varphi^2(\varphi^3+2\varphi)/(\rho_\varphi\sqrt5)$, respectively about 4.91935 and 5.94275. Both lie strictly between the two first-branch extrema, by the identity $\varphi^2=\varphi+1$ (or by rational enclosures $1.618<\varphi<1.619$).
+
+Along any dyadic clock, the logarithmic phase of $\sqrt5\sqrt{M_t}$ in base $\varphi$ advances by $\log_\varphi\sqrt2$. It is irrational: a rational value would imply $\varphi^{2p}=2^q$ for some positive integers $p,q$, and conjugation would give $\varphi^{-2p}=2^q$, a contradiction. Its phases are dense and visit every open interval infinitely often. Binet's asymptotic then gives subsequences approaching each interior phase $1<y<\varphi$, and hence the one-sided limits at the endpoints. It follows that even on the dyadic clock the exact reference band in ordinary line units is
+\[
+ \liminf_{t\to\infty}M_t\hmin=\frac{\varphi^4}{\sqrt5}=3.06524758\ldots,
+ \qquad
+ \limsup_{t\to\infty}M_t\hmin=\frac{10+3\varphi}{\sqrt5}=6.64295635\ldots .
+\]
+The peak over the measured 36 levels is 6.517148 (rounded). The comparison uses $b=Mh$, without the angular $\sqrt3$ normalization.
+
+\subsection{Audit by retained cohort}
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{.27\textwidth}L{.67\textwidth}@{}}
+\caption{Scope of the numerical verification. Each row refers to its own recorded cohort. Repeated witnesses or policies may share trajectories, so counts of checks are not counts of distinct geometrical states. Simulator-only quantities are identified explicitly.}\label{tab:A2}\\
+\toprule Cohort & Verification and scope\\\midrule\endfirsthead
+\multicolumn{2}{@{}l}{Table \thetable\ (continued)}\\\toprule Cohort & Verification and scope\\\midrule\endhead
+\midrule\multicolumn{2}{r@{}}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Static disk & 360 certified integer thresholds; 36 independent triangulations at $M_{\rm req}-1$ and $M_{\rm req}$; quadratic bands and crystalline recurrence checked separately.\\
+Line and three controls & 468 distinct windows; 1872 Euler checks on four terrains; 65 small-level direct enumerations; independent exhaustive Farey denominator enumeration for all 468 windows.\\
+Passive baseline & 16 settings, 3200 scored states per setting (51200 states in the two scans), integer Euler identities within the simulator; angular comparisons in floating point.\\
+Local selection & Seven arms, 3300 scored states per arm; state counts and Euler checks within the simulator. 1050 terminal prefixes certified at recorded binary-rational endpoints, unchanged by the stated interval expansion.\\
+Freeze & Two reported cohorts of 150 centres: 4800 future interval-checked bits, plus 300 freeze-level bits recouped by direct triangulation (the larger archive also checks other arms).\\
+Depth lamp & 1520 recorded states from 40 trajectories, integer Euler within Decimal simulation; 40 separate terminal prefix certificates.\\
+Budget sweep & Nine common-start settings, 1200 scored states per setting; exact rational $F/D$ comparison. Stored digit pools and summaries checked; no separate outward endpoint certificate claimed for these 360 prefixes.\\
+Matched laser & Five matched arms, 1080 centres each: 5400 outward cost checks, 7200 independent triangulations with Euler for the two deep test budgets, 150 terminal prefixes. Numerical block implementation: 182 cost and 1000 bracket comparisons against its single-step comparator.\\
+Initial-state threshold grid & 28 combinations of $K,W$ with 1080 recorded states each; centres reconstructed as rational multiples of $\pi$, interval costs and bisection enclosures in the archived certificate. No claim of global optimality for every held-candidate policy.\\
+Continuum & Exact initial-cell supremum over 20 cells and 105 full target tubes; the $K=7$ tube partitions comprise 466 cells. Every cost upper bound separated from the exact uniform threshold.\\
+Post-pointing, held candidate & 1080 cost checks and 1081 independent triangulations, 1080 open at the upper bracket and one closed at the lower witness.\\
+Post-pointing, recentering & All reachable positions through three moves for start 19; exact lower recurrence. 1080 route costs, 1081 independent triangulations at bisection endpoints; recorded horizons 3--6 agree.\\
+Coupled minimum and gap & Exact envelope components; 23 lower-budget exclusions by exhaustive reachability. At $B_*$ each of four recorded horizons has 1080 verified crossings and Euler checks; at $B_+$ another 1080. Terminal prefix certificates for those paths.\\
+Coupled additional controls & One alternative full sample (1080 verified crossings) at $B_*$; one separate 36-level witness at $B=15.2$; 30 terminal quadratic-continuation membership tests for the $W=4$ paths.\\
+\end{longtable}
+\endgroup
+
+\subsection{Finite threshold certificates and reproducible arithmetic}\label{subsec:cert}
+The following data and algorithms specify the finite proofs in Section~\ref{sec:laser}. All decimal start and target angles appearing as inputs are exact rationals in degrees; they are converted to radians by multiplication by $\pi/180$. A printed rounded budget is never substituted for a symbolic contact budget. The letter $S$ in the following description is not the shared-edge count of a disk complex: to avoid that conflict write $\mathcal Q=10^{80}$ for the rational interval scale. Represent an enclosure by two integers $L,U$ meaning $[L/\mathcal Q,U/\mathcal Q]$. Addition and subtraction use the extremal endpoint sums and differences. Multiplication encloses all four endpoint products by taking the integer floor and ceiling after rescaling by $\mathcal Q$; reciprocal of a positive interval uses $\lfloor\mathcal Q^2/U\rfloor$ and $\lceil\mathcal Q^2/L\rceil$. Positive integer division uses floor and ceiling at the respective endpoints. Enclose $\sqrt3$ by the consecutive integer square-root endpoints for $3\mathcal Q^2$ (a point interval if the integer is a perfect square). Use Machin's identity $\pi=16\arctan(1/5)-4\arctan(1/239)$, evaluating the alternating series for $\arctan$ and including the first omitted term as a symmetric remainder bound. For $0\le z\le1$, the sine and cosine series have decreasing term magnitudes; evaluate their recurrences with outward arithmetic and include the first omitted term as a symmetric remainder bound, then divide to enclose $\tan z$. In each series one can stop once the upper magnitude of the next term is at most $1/\mathcal Q$. For the resolved angular distances the tangent half-angle variables are nonnegative and at most $1/\sqrt3$ in the sector. If $T_v=\sqrt3 q/(2p-q)$ and $T=\tan(\theta/2)$, then
+\begin{equation}\label{eq:arctan-distance}
+ |\theta(v)-\theta|=2\arctan\left|\frac{T_v-T}{1+T_v T}\right|.
+\end{equation}
+Its arctangent argument is less than one, so the same alternating-series remainder rule applies. A strict order test succeeds only if its enclosures are disjoint in the required order. Exact rational-vertex contacts are compared using the defining equality instead. The decisive comparisons in the stated certificates either have separated intervals or use a specified symbolic identity. The proofs do not assume that a fixed precision would separate every conceivable input.
+
+For the continuum certificate, a complete finite algorithm for a cell partition and its upper bound is as follows. In these instructions endpoints and vertices may be compared in tangent half-angle coordinates, which preserve the order of the angles.
+\begin{enumerate}
+ \item Given $M,l,r$, begin a stack with the sector pair. Insert $l,r$ in the cut list. Pop a bracketing pair $A,B'$; discard it if its angular bracket is disjoint from $[l,r]$. Otherwise set $m=A+B'$. If $N(m)>M$, discard it and its descendants. Else insert $\theta(m)$ in the cut list when strictly inside $(l,r)$, and push the two child brackets. This generates every resolved interior cut by induction on the mediant tree; the height and interval pruning cannot omit an eligible descendant.
+ \item Sort the cut list; for each consecutive pair $l_i,r_i$ use the midpoint of their tangent half-angle values as a test point in the open cell. Traverse the seam at this point, using the pure-child rule of Lemma~\ref{lem:oracle}, until the norm cutoff stops the traversal. Compute $\alpha,\beta$ from the earlier of the two last recorded witness indices. No unresolved comparison is allowed. A missing witness gives an infinite bound. Since the cell contains no resolved vertex, this test gives the bracket throughout the open cell.
+ \item Enclose both endpoint products in \eqref{eq:cell-sup} using \eqref{eq:arctan-distance}. Compare their upper endpoints and take the maximum over all cells. For the initial partition the candidate realizing the supremum is identified symbolically by the bracket and the vertex $11/4$, and all other upper endpoints are separated below it. For each tube, checking its maximum upper endpoint against the uniform threshold's lower endpoint suffices. Boundary points are covered by the closed inequalities in Theorem~\ref{thm:uniform}.
+\end{enumerate}
+For the lower recurrence in the fixed-mobility certificate, compute every $P_t(n)$ in \eqref{eq:minimax-dp} for $t=1,2,3$ using the same seam oracle. The ordered comparisons of interval values (or equal state identities) choose the maximum and then minimum. For the coupled exclusions, the explicit three finite meshes and \eqref{eq:viability-sets} give a separate procedure using face incidence, not the numerical forecast. For upper witnesses at any stated budget, use the route indices with the corresponding lattice recurrence. At each level form the closed window, and enumerate the full induced complex by the same mediant recursion, retaining vertices, edges, and triangles with their respective endpoints inside. Mark a face pure left if its maximum vertex angle is at most the centre, pure right if its minimum is at least the centre. Join two intact faces precisely when they share an edge. A breadth-first search from all pure-left faces succeeds exactly if it reaches any pure-right face. Check Euler independently. The single contact equality at the symbolic budget is resolved before this search, not by a tolerance on the crossing bit. This supplies a direct way to check the route witnesses below without reproducing the controller's heuristic or tie choices.
+
+\begin{table}[htbp]
+ \centering\small
+ \caption{Finite threshold certificate, with continuation panels below. Panel (a) reports the held-candidate policy thresholds with the initial level scored. Each entry is the maximum of the required reduced costs for its own recorded 30 paths, rounded to two decimals. Panels (b)--(c) certify the continuum bound, (d) the fixed-mobility lower recurrence, (e)--(f) the coupled exclusion, (g)--(h) full route witnesses, and (i) the secondary passive baseline.}\label{tab:A3}
+ \textit{(a) Held-candidate policy thresholds, $t=0,\ldots,35$}\par\smallskip
+ \begin{tabular}{@{}rrrrr@{}}\toprule
+ $K$ & $W=3$ & $W=4$ & $W=5$ & $W=6$\\\midrule
+3 & 264.56 & 142.06 & 127.35 & 190.58\\
+5 & 423.89 & 142.06 & 140.28 & 159.99\\
+7 & 93.71 & 93.71 & 108.14 & 108.47\\
+9 & 84.17 & 84.17 & 110.96 & 107.46\\
+17 & 84.17 & 84.17 & 87.32 & 84.17\\
+33 & 84.17 & 84.17 & 84.17 & 84.17\\
+65 & 84.17 & 84.17 & 84.17 & 84.17\\
+\bottomrule
+ \end{tabular}
+\end{table}
+
+\noindent The exact initial-state cost for start 7 has interval enclosure
+\[ [84.171147160097235802,84.171147160097235803]. \]
+ The nine-probe $W=3$ policy attains this sample bound. The entries in Table~\ref{tab:A3}(a) are specific to their recorded policies, not minima over every possible path. The endpoint-inclusive grids are not necessarily nested as probe sets when $K$ changes.
+
+\begin{center}\small
+\textit{Table A3 (continued), (b) Initial angular cells for the continuum theorem, $M=200$}\par\smallskip
+\begin{tabular}{@{}rllllr@{}}\toprule
+Cell & Left cut & Right cut & Bracket left & Bracket right & $Q_i$ upper bound\\\midrule
+1 & $15^\circ$ & $7/1$ & $1/0$ & $6/1$ & 30.589079230986\\
+2 & $7/1$ & $13/2$ & $1/0$ & $5/1$ & 33.104702998077\\
+3 & $13/2$ & $6/1$ & $1/0$ & $5/1$ & 36.067503400252\\
+4 & $6/1$ & $11/2$ & $1/0$ & $4/1$ & 39.607049228109\\
+5 & $11/2$ & $5/1$ & $1/0$ & $4/1$ & 43.907627308770\\
+6 & $5/1$ & $14/3$ & $1/0$ & $4/1$ & 47.326181012185\\
+7 & $14/3$ & $9/2$ & $1/0$ & $4/1$ & 49.240012797247\\
+8 & $9/2$ & $13/3$ & $1/0$ & $3/1$ & 51.312496019918\\
+9 & $13/3$ & $4/1$ & $1/0$ & $3/1$ & 56.017727201883\\
+10 & $4/1$ & $15/4$ & $1/0$ & $3/1$ & 60.141000352842\\
+11 & $15/4$ & $11/3$ & $1/0$ & $3/1$ & 61.650412821404\\
+12 & $11/3$ & $7/2$ & $4/1$ & $3/1$ & 15.361917485443\\
+13 & $7/2$ & $10/3$ & $4/1$ & $3/1$ & 12.487814381622\\
+14 & $10/3$ & $13/4$ & $1/0$ & $2/1$ & 70.456714667718\\
+15 & $13/4$ & $3/1$ & $1/0$ & $2/1$ & 77.012330306846\\
+16 & $3/1$ & $14/5$ & $1/0$ & $2/1$ & 83.164720549278\\
+17 & $14/5$ & $11/4$ & $1/0$ & $2/1$ & 84.852454215363\\
+18 & $11/4$ & $8/3$ & $3/1$ & $5/2$ & 10.802924310693\\
+19 & $8/3$ & $13/5$ & $3/1$ & $2/1$ & 33.104702998077\\
+20 & $13/5$ & $45^\circ$ & $3/1$ & $2/1$ & 30.589079230986\\
+\bottomrule
+\end{tabular}\par\smallskip
+\begin{minipage}{0.94\textwidth}\footnotesize
+Rational labels denote their angular positions, in increasing angular order. The upper endpoint for cell 17 encloses the exact value in \eqref{eq:uniform}; all other cells are strictly below its lower endpoint. The exact limiting radius is measured to $1/0$ as the centre approaches $11/4$ from the left in angle. Endpoint contact values are covered by the closed inequalities.
+\end{minipage}
+\end{center}
+
+\begin{center}\small
+\textit{Table A3 (continued), (c) Three invariant continuum tubes}\par\smallskip
+\begin{tabular}{@{}lrrr@{}}\toprule
+Target angle (exact degrees)&Worst $t$ & Cells summed & Upper bound\\\midrule
+19.41006796361501 & 1 & 157 & 83.27381808320142\\
+33.450849871720294 & 30 & 155 & 83.58102113255599\\
+44.477512185929925 & 32 & 154 & 84.35973406128776\\
+\bottomrule
+\end{tabular}\par\smallskip
+\begin{minipage}{0.94\textwidth}\footnotesize
+The tube at level $t$ is the target plus or minus $15^\circ/(6\,2^t)$. Below, each pair $(n_i,U_i^+)$ lists the number of cells in that tube and an outward-rounded upper bound for its reduced required cost. The exact uniform budget has enclosure $[84.85245421536299,84.85245421536300]$. Each displayed upper bound is below its lower endpoint.
+\end{minipage}
+\end{center}
+\begingroup\small
+\begin{longtable}{@{}rrrrrrr@{}}
+\toprule &\multicolumn{2}{c}{Tube 1}&\multicolumn{2}{c}{Tube 2}&\multicolumn{2}{c}{Tube 3}\\
+$t$ & $n_1$ & $U_1^+$ & $n_2$ & $U_2^+$ & $n_3$ & $U_3^+$\\\midrule\endfirsthead
+\multicolumn{7}{@{}l}{Table A3(c) (continued)}\\\toprule
+$t$ & $n_1$ & $U_1^+$ & $n_2$ & $U_2^+$ & $n_3$ & $U_3^+$\\\midrule\endhead
+\midrule\multicolumn{7}{r@{}}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+1 & 4 & 83.273819 & 4 & 24.975629 & 5 & 61.178159\\
+2 & 4 & 22.217938 & 5 & 43.429297 & 4 & 49.437284\\
+3 & 4 & 40.499841 & 5 & 75.548414 & 3 & 39.993752\\
+4 & 5 & 75.639552 & 4 & 39.262326 & 5 & 71.499455\\
+5 & 5 & 22.614771 & 5 & 75.513596 & 5 & 57.056816\\
+6 & 4 & 36.353914 & 5 & 66.064077 & 4 & 43.463373\\
+7 & 5 & 67.669496 & 4 & 49.596338 & 5 & 83.865459\\
+8 & 4 & 19.857821 & 3 & 41.659880 & 5 & 64.140282\\
+9 & 5 & 34.677310 & 5 & 74.567622 & 4 & 50.764271\\
+10 & 5 & 64.316287 & 5 & 58.589615 & 3 & 41.838611\\
+11 & 4 & 24.884175 & 5 & 44.886852 & 5 & 74.843543\\
+12 & 5 & 44.730017 & 3 & 36.949168 & 5 & 59.257116\\
+13 & 5 & 78.139979 & 5 & 66.094499 & 5 & 45.269465\\
+14 & 4 & 39.300928 & 4 & 52.355782 & 3 & 37.303765\\
+15 & 5 & 75.569560 & 4 & 39.989871 & 5 & 66.730986\\
+16 & 5 & 66.765572 & 5 & 77.165065 & 4 & 52.837516\\
+17 & 4 & 49.921240 & 5 & 61.102813 & 4 & 40.364218\\
+18 & 3 & 41.992491 & 4 & 46.677308 & 5 & 77.887526\\
+19 & 5 & 75.166294 & 3 & 38.464553 & 5 & 61.671068\\
+20 & 5 & 59.026001 & 5 & 68.807502 & 4 & 47.112495\\
+21 & 5 & 45.230843 & 5 & 54.481319 & 3 & 38.822834\\
+22 & 3 & 37.229347 & 4 & 41.620079 & 5 & 69.448396\\
+23 & 5 & 66.595518 & 5 & 80.310859 & 5 & 54.988966\\
+24 & 4 & 52.754343 & 5 & 63.589790 & 4 & 42.007832\\
+25 & 4 & 40.293816 & 4 & 48.578286 & 5 & 81.059074\\
+26 & 5 & 77.751553 & 3 & 40.030707 & 6 & 61.923622\\
+27 & 5 & 61.567508 & 5 & 71.609104 & 4 & 49.030881\\
+28 & 4 & 47.032213 & 5 & 56.699809 & 3 & 40.403668\\
+29 & 3 & 38.757038 & 4 & 43.314799 & 5 & 72.276278\\
+30 & 5 & 69.330717 & 5 & 83.581022 & 5 & 57.228073\\
+31 & 5 & 54.895584 & 5 & 63.850219 & 4 & 43.718357\\
+32 & 4 & 41.936553 & 4 & 50.556353 & 5 & 84.359735\\
+33 & 5 & 80.921534 & 3 & 41.660726 & 5 & 64.445103\\
+34 & 6 & 61.818517 & 5 & 74.524971 & 4 & 51.027379\\
+35 & 4 & 48.947669 & 5 & 59.008579 & 3 & 42.048873\\
+\end{longtable}
+\endgroup
+
+\noindent\textit{Table A3 (continued), (d) Post-pointing fixed-mobility thresholds.} The held-candidate policy with $K=65,W=3$ has binding start 23 at level 24, and the certified decimal enclosure
+\[
+ [30.600455583700750,\;30.600455583701660].
+\]
+The unrounded bisection endpoints in the certificate are $30.60045558370075013954\ldots$ (infeasible for this path) and $30.60045558370165963424\ldots$ (feasible); 1080 upper-endpoint and one lower-endpoint triangulations verify the claims. These endpoints concern the recorded rule, not arbitrary paths. For the recentering optimum, start 19 gives the following exhaustive three-move recurrence, with interval enclosures displayed outwards at twelve decimal places:
+\begin{center}\small
+\begin{tabular}{@{}rrrrl@{}}\toprule
+$t$ & Positions & Binding level & Binding $n$ & Enclosure of $\min_nP_t(n)$\\\midrule
+1 & 65 & 1 & 7 & $[10.924424890490,\,10.924424890491]$\\
+2 & 193 & 2 & 4 & $[12.401978092261,\,12.401978092262]$\\
+3 & 449 & 1 & -17 & $[12.472132623790,\,12.472132623791]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fixed recentering bisection has 47 steps on $[0,128]$, with infeasible and feasible endpoints respectively enclosed by the displayed decimals $12.47213262378954$ and $12.47213262379046$ (the exact endpoints are $13713254843021/2^{40}$ and $6856627421511/2^{39}$). There are 1080 upper-endpoint triangulations and one lower-endpoint closure. The exact optimum is \eqref{eq:fixed-opt}, rather than either printed decimal endpoint.
+
+\begin{center}\small
+\textit{Table A3 (continued), (e) Start 20: common envelope at $M=400$}\par\smallskip
+\begin{tabular}{@{}rrll@{}}\toprule
+Component & Faces & $L_{\mathcal C}$ & $R_{\mathcal C}$\\\midrule
+1 & 1 & $9/1$ & $10/1$\\
+2 & 1 & $8/1$ & $9/1$\\
+3 & 1 & $7/1$ & $8/1$\\
+4 & 3 & $13/2$ & $13/2$\\
+5 & 4 & $11/2$ & $16/3$\\
+6 & 1 & $14/3$ & $5/1$\\
+\bottomrule
+\end{tabular}\par\smallskip
+\begin{minipage}{0.94\textwidth}\footnotesize
+The full envelope contains 24 vertices, 34 edges and 11 faces. Labels $L_{\mathcal C},R_{\mathcal C}$ denote angles, not numerical order of slopes. Only components 4 and 5 have nonempty intervals. At $B_*$ the actual first window has 12 vertices, 16 edges and five faces, in components of sizes 1, 3 and 1; the middle component admits exactly the $13/2$ contact. At $B_+$ the first centre can reach $11/2$. Both exact widths are defined by \eqref{eq:isolated}--\eqref{eq:plus}.
+\end{minipage}
+\end{center}
+
+\begin{center}\small
+\textit{Table A3 (continued), (f) Exhaustive smaller-budget exclusion by start 7}\par\smallskip
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+ &\multicolumn{2}{c}{$t=1$}&\multicolumn{2}{c}{$t=2$}&\multicolumn{2}{c}{$t=3$}\\
+$j$ & Tested & Viable & Tested & Viable & Tested & Viable\\\midrule
+10 & 65 & 11 & 85 & 8 & 79 & 0\\
+11 & 65 & 10 & 83 & 6 & 75 & 0\\
+12 & 65 & 8 & 79 & 3 & 69 & 0\\
+13 & 65 & 5 & 73 & 0 & -- & --\\
+14 & 65 & 3 & 69 & 0 & -- & --\\
+15 & 65 & 0 & -- & -- & -- & --\\
+16 & 65 & 0 & -- & -- & -- & --\\
+17 & 65 & 0 & -- & -- & -- & --\\
+18 & 65 & 0 & -- & -- & -- & --\\
+19 & 65 & 0 & -- & -- & -- & --\\
+20 & 65 & 0 & -- & -- & -- & --\\
+21 & 65 & 0 & -- & -- & -- & --\\
+22 & 65 & 0 & -- & -- & -- & --\\
+23 & 65 & 0 & -- & -- & -- & --\\
+24 & 65 & 0 & -- & -- & -- & --\\
+25 & 65 & 0 & -- & -- & -- & --\\
+26 & 65 & 0 & -- & -- & -- & --\\
+27 & 65 & 0 & -- & -- & -- & --\\
+28 & 65 & 0 & -- & -- & -- & --\\
+29 & 65 & 0 & -- & -- & -- & --\\
+30 & 65 & 0 & -- & -- & -- & --\\
+31 & 65 & 0 & -- & -- & -- & --\\
+32 & 65 & 0 & -- & -- & -- & --\\
+\bottomrule
+\end{tabular}\par\smallskip
+\begin{minipage}{0.94\textwidth}\footnotesize
+For each $j$ the budget is $9B_*/j$ exactly. A tested count is the size of the deduplicated candidate set generated by the previous viable set and all 65 probes. A dash denotes an already empty viable set. The integer recurrence is \eqref{eq:viability-sets}; all comparisons for these candidates are strictly separated by the 80-decimal outward enclosures.
+\end{minipage}
+\end{center}
+
+\noindent\textit{Route encoding for Table A3(g)--(h).} These panels give explicit upper witnesses, as well as the exact common-start inputs for the sample theorems. Use the 65-character alphabet (in this order)
+\begin{center}\ttfamily\small
+0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+/-
+\end{center}
+with zero-based index $k$ representing signed probe $j=k-32$. Read each word left to right, one character per move, starting at $n_0=0$ and applying $n_{t+1}=2n_t+j$. Every word has length 36. For panel (g) use \eqref{eq:fixed-lattice}; for panel (h) use \eqref{eq:coupled-lattice} with the indicated symbolic budget. Use the initial angles of panel (g) as exact degree strings in both panels. The finite witnesses can then be checked directly by the algorithms above, without reconstructing the random number streams or the candidate ranking. The held-candidate words have their certified upper budget at the upper bisection endpoint; the recentering words attain the exact $B_{\rm rec}$. The coupled words use the exact contacts and not rounded decimal budgets.
+
+\begingroup
+\fontsize{7}{9}\selectfont\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}rl>{\ttfamily}l>{\ttfamily}l@{}}
+\multicolumn{4}{@{}l}{\normalsize\itshape Table A3 (continued), (g) Common starts and fixed-mobility witnesses}\\[3pt]
+\toprule No. & Start angle (degrees) & \normalfont Held candidate & \normalfont Recentered forecast\\\midrule\endfirsthead
+\multicolumn{4}{@{}l}{Table A3(g) (continued)}\\\toprule No. & Start angle (degrees) & \normalfont Held candidate & \normalfont Recentered forecast\\\midrule\endhead
+\midrule\multicolumn{4}{r@{}}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+1 & 34.18280395373651 & RW4WEVWRWX8KsSWY7yVndK/V5XFN3W3XWDWr & Ewuhc2lb0n5JSyIR-Fxja4kb1kJSuJv5Hjc2\\
+2 & 15.750322656680009 & pwWXWVYtWXVDVnXlXUv4WFVHWWyWqWZWV3WB & pwj780Gob3j67IR+0Jwsib4kc0mKTxFR-Hic\\
+3 & 23.250879551073577 & dIWXWVYtWjYW/V4WCcFVYyWrWYWIUW9eCWnX & Jwj780Gob0m770Fob2j65JR-Iwv/m17LQ+HQ\\
+4 & 21.69632214446468 & Q1WVv-WV2HWYxWpXZWW3WFN3GWXyWrXYWW2W & Q1Fpb3k67IR/Jwu-mEA1mJSyKuvzm29wkKA+\\
+5 & 37.09413642492037 & FVu4XUjVDleCWmYmWV4WFNTWX7MXY0WVt6WV & 2vuib3kb0nJR/Evt+m182Bb4jc3i882z/FR-\\
+6 & 35.30098462268734 & MW5W9WTWmXW/Vu+WW9xWmYWngYXFVGWWWDVn & 9wvhb4kb0kJSyJvuib3j89KQ+HQ-Gkb3i87M\\
+7 & 41.765387031145366 & zWqWEWEWXWCWrWYWV5WAW2W1XWVTWW9xWlXl & zvic1j77KR-Gvuzk69x+lc0lJSyJuv+lGSxG\\
+8 & 17.608164978882485 & /IWYxVmeK/Wt4WHUHVYxWqWZWVXqWCVUWXyV & /Ij87JR-Gvu/mFTvKut/mEA1mKTuKtu+--6i\\
+9 & 27.657654590558113 & tWtiBYWW3WAWTWlYlXUu/WX808HWYLrSXW8y & 02Goa2m75KP-0Iwuha4kc0kJSwFR-Hic0o67\\
+10 & 15.89391658314211 & oxWWyVmfYWV5WBWTWYyWsWHVfVu5WGUWEM2V & oxi88JR-Gwujb2zmxv6KR/Ftu+--7kb3j6cz\\
+11 & 21.559139244108103 & Q2WIVEWX7MWaWVufWTWY7yWmYmWV5WBW4GWY & Q2Gob2j77IQ-Ixujc1j87JR-Evuhc0nc0mJR\\
+12 & 30.160658643100874 & iWujAcPVWpWHN5HWYwVnXV/Vv3WVjVDqVCWm & E9j781F-vib2kc1kKQzJuv+l281Ac4ylb0j6\\
+13 & 15.796079090515908 & pwVYwWrWZWV4WFNUWX6MXY0WWuhBcPWtjyWW & pwi870Fpb3j670Foc2k660Foa3j660F-vic3\\
+14 & 20.965129520599454 & T1WWv-WVSWrWZWU4WFVDVmXlXU6WBWj1X8yW & T1G-vhc2lb0nJTvJuujb1nb0mJR/Evvic3j7\\
+15 & 34.4965331333857 & QVujAcPVWpXBWUVY81WHVHWWyWnXoWUvgVUV & Dvuja3lc0mIRzJuujb3zlb0mJQ-Evv/m08KR\\
+16 & 31.3482444180965 & dWuiBYXU4WENTWmYW/Vv3XFVHWXwWnfYXU4W & 99i97JR-Gvvjb2i98JR/ER-Gic3j771Gns-G\\
+17 & 21.613218661220902 & kIWXxWqXZWV5WBWTWWzWnYoWHVHVYwWmdzkW & Qwj780F-vib3kb0lJR/Fut+m29KUtJR+IxQ2\\
+18 & 32.67797051627726 & YVtjAZWUu+WXA1XXV6WWwzXW91WXyWZIYmWW & 37o781Fpc2j67IQ-Iwu/nDA1nJQ/Evt+m18O\\
+19 & 39.2829137003348 & 5W5WEMUVm3CVsXZWHzrXEMnRWX8xWn2VTVmX & FCvhc2kc0mIRzJuuib3i98ykKTxFR/Gkb3i7\\
+20 & 15.19496279034183 & rxWWWVYsXW8VVTVYyWtWZWGUHWY72VJxpWGU & rxi880G/vjb2lb1kKQyKuvzm191Ac4jb3i79\\
+21 & 39.17457755498424 & 6Vv-WV0HWYVVYNXAwWm3WSWX71WVu5WHzWcP & FDvhb3kb1kJSyKtujb3i98KRzHR-Hjb5i86M\\
+22 & 35.94418184964681 & KV4WEM2V1l3WSXW81WV5W1XxWqWZXU5WEWEW & 6xuhc2kb0nJSxKuujb1n89LRzHQ-Ija4j78M\\
+23 & 25.207515495539756 & B1WVv4XCVTWXyWmfZWV4WFNlTWWxWnXpWHUI & B1Fpc2j76IQ-Ixujc1k681H+u/rRxKRyKuwf\\
+24 & 19.664384994353448 & YxVYwWnXW/W4WGNmVvWkfzlWViUWFUXWNXwW & Yxi870Foc1m671F-vjb1ob0lKQ/Evvjb2j69\\
+25 & 43.716392166203434 & q4WAVTWmYlWVWpWHUW1XxVnXWW8WHNUWWzVs & qw/mFA0nKR/Evu+m18KUtJR+Jwwkb0n581Go\\
+26 & 25.097836353378803 & VW5WxWrWZWV4WFNUWXyWsWHVfVtYWYXUu5WF & VG-jc1nb0mISyJvu/lFB0nJRyJvuhc0na1mK\\
+27 & 17.782375301404436 & gxVYxVndZXU5XFN4GWXWDWrXYWV4WBWTVYzW & gxi871F-vja3la1mJQ/Evtjb3i89210wIQ/I\\
+28 & 17.90149130500392 & gwVYxVqWZXUufW6WHUHWX7NWxWlXmWVvj9wV & gwi87JR+Kuv+mFSvKut/m18LSyIR-Fxvjd0j\\
+29 & 40.42483099042379 & 1Vt5WF+sDleCWmYlWVu/XW9wWmXW/WtWWaWV & ADtic2kc0nJRyKuu+m29wkKTwES/Gjc1o77M\\
+30 & 33.11178094100673 & WVu4XGUHWX82WVs6WUiBaXUv+XW91WXZXUjU & 1Ai970F-whb3kb0mIR/Evt/m19wkKTwFS-Fi\\
+\end{longtable}\endgroup
+\begingroup
+\fontsize{7}{9}\selectfont\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}r>{\ttfamily}l>{\ttfamily}l>{\ttfamily}l@{}}
+\multicolumn{4}{@{}l}{\normalsize\itshape Table A3 (continued), (h) Coupled-mobility witnesses}\\[3pt]
+\toprule No. & \normalfont $B_*$, $W=4,5,6$ & \normalfont $B_*$, $W=3$ variant & \normalfont $B_+$, $W=4$\\\midrule\endfirsthead
+\multicolumn{4}{@{}l}{Table A3(h) (continued)}\\\toprule No. & \normalfont $B_*$, $W=4,5,6$ & \normalfont $B_*$, $W=3$ variant & \normalfont $B_+$, $W=4$\\\midrule\endhead
+\midrule\multicolumn{4}{r@{}}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+1 & YAZ/8tT6sU5h8Y/9X-DvV0tU0s0WwLuT5rhd & YAZ/8tT6sU5h8Y/9X-DvV0tU0s0WwLuT5rhd & YBX-8sT6sU0u8ZzAYxLuV1uU2m0Z/8tT6sfe\\
+2 & -V0x0WxKuT4tU5h8Y+9Y-B-X0v8ZxAZwLuee & -V0x0WxKuT4tU5h8Y+9Y-B-X0v8ZxAZwLuee & -BY-6YwLtS6rV5h7Y+AX-B-U0uAZxAYwLtfd\\
+3 & AAZ-4YwLvS6sT5i7X/8Z-B-V0u9YxAYxLuee & i8sU5i8awAXyLuV1uT0s0Y-8sU6rU0u9YyAM & i8rV0u8ZxAZxKuT2tU3m0X-8tT7sU6h9awCK\\
+4 & LBY-6XxMtT6sT5i7Y+9Y-A-W0tAYwBYyKued & LBY-6XxMtT6sT5i7Y+9Y-A-W0tAYwBYyKued & MT0w0WwLuT5tT6h7Y+AX-B-U0tAZvBZwLted\\
+5 & DAY/8sT7rU5h9X/9ZxLuU1vT0r0X-8uT5rge & DAY/8sT7rU5h9X/9ZxLuU1vT0r0X-8uT5rge & DBY/7tU5sU0u9Yz9YyLuU2tU0u0X-9sU5sfe\\
+6 & QAY-7uS6sU5h7Y/9X-DvV1tT0t0X-8tS6tfe & QAY-7uS6sU5h7Y/9X-DvV1tT0t0X-8tS6tfe & QBX-7tT7rV5i8XzAYyKvV1sU0u0XwMtT5sfe\\
+7 & c-A-Y5h9ZwAXxLvU2tU3i7Y/8tU0-U6h8Y-2 & c-A-Y5h9ZwAXxLvU2tU3i7Y/8tU0-U6h8Y-2 & c-9-W6gAYxAZwKuV2sV4h8X/9tS1-X6h8Z-0\\
+8 & pU0x0U-8uT5sT5i6Z+9Y-9-W0u8ZxAZwLtfe & pU0x0U-8uT5sT5i6Z+9Y-9-W0u8ZxAZwLtfe & pU0v0VwMtS6rU5i8X/9ZyG-U0uAYwBXxLted\\
+9 & C8rU6h9ZxAYxLvU0uU0t0Y-8tT7sT6g9ZxBM & C8rU6h9ZxAYxLvU0uU0t0Y-8tT7sT6g9ZxBM & C9rU0tAYxAZwLuU1sV3m0X-8tT7sT6h9ZxCL\\
+10 & -T0x0UxMtT6sU4h8X-8Y-A-X0uAZwBZwLtfd & -T0x0UxMtT6sU4h8X-8Y-A-X0uAZwBZwLtfd & /BY-5ZwLtS6sV5h7Y/9YzG-V0tAZwAY-8tee\\
+11 & MBY-6Y-8uT4tU4i8X/9Z-A-X0t9ZxAZwKvee & MBY-6Y-8uT4tU4i8X/9Z-A-X0t9ZxAZwKvee & NT0w0W-7uT6rV5h7Y+8ZyG-W1uAZvBZ-8ted\\
+12 & 1T8rU0-V0u8Zx9YyLuU2tT0t0VwLuS7sT6fC & /BY-8uT5rU6h8Y+9ZyKvU0tU0r0WxKuT5she & 2S8tS1-V5h9awAZxKvU2tT4m0X-7tU6rT0tC\\
+13 & -BZ-4XxLuU4sU5i8Y/8Z-A-V0v8avBYwKufe & -BZ-4XxLuU4sU5i8Y/8Z-A-V0v8avBYwKufe & -U0v0VxLtS5tT6h8Y/AY-9-T1uAavBYwLted\\
+14 & RT0w0WxMtT6sU4i6Y-8Y-A-V6g9awAZwLuee & z8rT0u9ax9YwLvV1tU0r0X-7uS7rU5h8YyAL & RAZ-3YwLuS6sU5h8Z+9Y-9-U0v9YwBYxKued\\
+15 & WAY/7uS7rU5h9X+AYzJwU1uU0q0UxKuT6rgf & WAY/7uS7rU5h9X+AYzJwU1uU0q0UxKuT6rgf & WAY-8sT6sT0u8Y+9ZxKuV0uU0s0X-8tT6rgf\\
+16 & tAY/8sT6rV4i7ZzAYzKvU0tU0q0W-9sT6tff & tAY/8sT6rV4i7ZzAYzKvU0tU0q0W-9sT6tff & sBZ/7tT7rU6h9X+AZxKvV0uT0t0Y-7tS7rfe\\
+17 & MAZ-3ZwLvS6sT5h7X/9Y-C-V6h8awAYyKued & u8sU5h8ZyAXyLuU1uT0u0V-8sT6rU5g9ZyAL & MU0x0VwMtS6sV4i8Z+9Y-9-U0t9ZvAYxKuee\\
+18 & jAZ/8tT6rV5h8X/9YyKuV0tU0r0WxKuT5sge & jAZ/8tT6rV5h8X/9YyKuV0tU0r0WxKuT5sge & jAZ+9sS7sT6h8Yz9ZxKvT2sU0u0WwMsU6rge\\
+19 & u-B-W6g9ZxAYxKvU1sU4j6Y-9rU0-Y0u9a-0 & 30U/8sU5sU5h7Y/9Y-BvU0uV0q0VwMtT6sff & u-8-X6h9YxAYwLtU3tT4i8X-8sT0-X0v8a-0\\
+20 & fZhAY-7vS5sU4h7Y/8Y-B-W6gAYwBYxMtT0- & fZhAY-7vS5sU4h7Y/8Y-B-W6gAYwBYxMtT0- & -JY-6XxLtT6sU4i7Z+9Y-B-V0tAZwAY-8uee\\
+21 & 40T-6uS6tT5i8Y/9ZyJwT1uT0t0U-9sU5sge & 40T-6uS6tT5i8Y/9ZyJwT1uT0t0U-9sU5sge & u+F-X0v8ZxAYxLuV2tU3j6Z+9tS2-U0v8a-0\\
+22 & LBX-8tT6tT5i7Y+8ZyLuV0uU0r0VxKuT6sfe & LBX-8tT6tT5i7Y+8ZyLuV0uU0r0VxKuT6sfe & LBZ/7tU6rV5i8Y+9YxKuU1tU0t0V-9sU5sge\\
+23 & U8rT0u9ZxAYyLuU0uU0r0Y-7sU5sV5h9ZxAM & U8rT0u9ZxAYyLuU0uU0r0Y-7sU5sV5h9ZxAM & U8rV6g9aw9YyKvU1sU5l0Y-8rU6rV6gAYxCK\\
+24 & aU0w0XwLtT4tU4i7Y/8X-C-V6h9ZvBYwLtfe & /NrT0v8ZwAYyJwT2sV2n0V-8sT6rV5i8YxCK & aU0x0V-8uT5sV5g9X+9Z-9-V0tAZwBYwMtee\\
+25 & N-D-X0uAYxBXyKuU1uT0p7Y-8tT1-X6h8Z-1 & N-D-X0uAYxBXyKuU1uT0p7Y-8tT1-X6h8Z-1 & O-9-W6g9ZwBZwLtU2tU4j6Y-8sT0-X6h9Z-0\\
+26 & V7sU5i8awAZyKuV1sU0u0W-9tT5sV5h9ZxBL & V7sU5i8awAZyKuV1sU0u0W-9tT5sV5h9ZxBL & V8qV0tAYxAZwLuV1tU0v0W-8sT6rU6h8ZwBK\\
+27 & oAZ-3ZwLuT5sU5h8Y/9Y-C-U6gAYxAYwLved & oAZ-3ZwLuT5sU5h8Y/9Y-C-U6gAYxAYwLved & oT0x0VwMsU5sU5h8Z+8ZzG-U1u9avBXwLufd\\
+28 & nBX-5ZwMtT5tU5i8Y/8Y-C-U0v9awAYxLved & nBX-5ZwMtT5tU5i8Y/8Y-C-U0v9awAYxLved & nAZ-3Y-8uS5tU4i8Y/9YzG-V0u9YwAYxKued\\
+29 & l-D-Y0u9ZwAYxLuV2sU0r8X-8tS1-X0v8Z-0 & l-D-Y0u9ZwAYxLuV2sU0r8X-8tS1-X0v8Z-0 & l+F-Y6g9awAYxLuT3sU5h8X/8tT1-U0v9Z-0\\
+30 & gAY-7uS6sU4i8X+9YzKvT1uU0q0W-8tT6rge & gAY-7uS6sU4i8X+9YzKvT1uU0q0W-8tT6rge & gAY-7sT6sV5h9Yz9ZxLvT2tU0u0Y-8tT6rgf\\
+\end{longtable}\endgroup
+
+\noindent The separate witness for $B=15.2$ at $44.93682676844487^\circ$ has word
+\begin{center}\ttfamily\small
++a-6zT08-a0v4Z-u0R-7yT0A-b0x4X-t0U-6
+\end{center}
+using the coupled recurrence. The alternate start-15 route at $B_*$, replacing only that row in the first column of (h), has word
+\begin{center}\ttfamily\small
+TGU/NrTA/Z0zHS-QX//0S/5S/T-0--HW-FX/
+\end{center}
+Its terminal prefix has $a_{16}=2,a_{17}=3$. Both additional witnesses are verified at all recorded states with independent triangulations and Euler checks.
+
+\begin{center}\small
+\textit{Table A3 (continued), (i) Passive 16-level reference}\par\smallskip
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Scan & Parameter & Open/3200 & Wells/3200 & Mean $V$ & $\operatorname{Corr}_1(V)$\\\midrule
+$\kappa$ & 0.00 & 1079 & 41 & 18.434 & 0.561\\
+ & 0.25 & 1117 & 46 & 18.431 & 0.533\\
+ & 0.50 & 1021 & 43 & 18.500 & 0.542\\
+ & 0.75 & 1094 & 34 & 18.505 & 0.548\\
+ & 1.00 & 1060 & 30 & 18.520 & 0.400\\
+ & 1.50 & 1017 & 33 & 18.550 & 0.321\\
+ & 2.50 & 1029 & 26 & 18.535 & 0.101\\
+ & 5.00 & 975 & 43 & 18.565 & 0.095\\
+\midrule
+$\alpha$ & 0.00 & 1065 & 35 & 18.491 & -0.016\\
+ & 0.25 & 1058 & 37 & 18.447 & -0.012\\
+ & 0.50 & 1048 & 43 & 18.448 & 0.021\\
+ & 0.75 & 1068 & 48 & 18.399 & 0.311\\
+ & 1.00 & 1021 & 43 & 18.500 & 0.542\\
+ & 1.25 & 1055 & 37 & 18.498 & 0.546\\
+ & 1.50 & 1106 & 45 & 18.479 & 0.557\\
+ & 2.00 & 1091 & 24 & 18.539 & 0.510\\
+\bottomrule
+\end{tabular}\par\smallskip
+\begin{minipage}{0.94\textwidth}\footnotesize
+Each setting has 200 trajectories and $t=0,\ldots,15$ at $M_0=200$ and $B_0$. The two speed laws and reflection convention are in Section~1.4. The lag-one correlation pools consecutive recorded vertex counts, with the two coordinate means computed over the corresponding paired samples. The range of observed opening rates is 30.47--34.91\%; the range of well fractions is 0.75--1.50\%. The admissible interval of centres expands with the clock, so a uniform distribution on the initial range is not a uniform distribution on every later admissible interval. The table is a finite reference, not an invariant or an asymptotic law.
+\end{minipage}
+\end{center}
+
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{bailey} D. H. Bailey, J. M. Borwein, and R. E. Crandall, On the Khintchine constant, \emph{Math. Comp.} \textbf{66} (1997), 417--431. \href{https://doi.org/10.1090/S0025-5718-97-00800-4}{doi:10.1090/S0025-5718-97-00800-4}.
+\bibitem{beresnevich} V. Beresnevich, Badly approximable points on manifolds, \emph{Invent. Math.} \textbf{202} (2015), 1199--1240. \href{https://doi.org/10.1007/s00222-015-0586-8}{doi:10.1007/s00222-015-0586-8}.
+\bibitem{jarnik} V. Jarn\'ik, Zur metrischen Theorie der diophantischen Approximationen, \emph{Prace Mat.-Fiz.} \textbf{36} (1928--1929), 91--106. \href{https://dml.cz/handle/10338.dmlcz/500717}{DML-CZ: 10338.dmlcz/500717}.
+\bibitem{khintchine} A. Khintchine, Metrische Kettenbruchprobleme, \emph{Compos. Math.} \textbf{1} (1935), 361--382. \href{https://www.numdam.org/item/CM_1935__1__361_0/}{Numdam: CM\_1935\_\_1\_\_361\_0}.
+\bibitem{schmidt1965} W. M. Schmidt, On badly approximable numbers, \emph{Mathematika} \textbf{12} (1965), 10--20. \href{https://doi.org/10.1112/S002557930000509X}{doi:10.1112/S002557930000509X}.
+\bibitem{schmidt1966} W. M. Schmidt, On badly approximable numbers and certain games, \emph{Trans. Amer. Math. Soc.} \textbf{123} (1966), 178--199. \href{https://doi.org/10.1090/S0002-9947-1966-0195595-4}{doi:10.1090/S0002-9947-1966-0195595-4}.
+\bibitem{series} C. Series, The modular surface and continued fractions, \emph{J. London Math. Soc.} (2) \textbf{31} (1985), 69--80. \href{https://doi.org/10.1112/jlms/s2-31.1.69}{doi:10.1112/jlms/s2-31.1.69}.
+\bibitem{urbanski} M. Urba\'nski, Porosity in conformal infinite iterated function systems, \emph{J. Number Theory} \textbf{88} (2001), 283--312. \href{https://doi.org/10.1006/jnth.2000.2645}{doi:10.1006/jnth.2000.2645}.
+\end{thebibliography}
+\end{document}

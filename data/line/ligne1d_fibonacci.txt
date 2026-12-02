@@ -1,0 +1,59 @@
+ANNEXE — Enveloppe du nombre d’or immobile sur la droite de Farey
+
+Soit x=1/φ, avec φ=(1+√5)/2. À la résolution M, on ordonne sur [0,1] les
+fractions irréductibles de dénominateur q≤Q=⌊√M⌋. Deux sommets consécutifs
+portent une arête. Pour que le faisceau centré sur x contienne une arête
+entière de chaque côté, il suffit et il faut qu’il contienne les deux
+sommets les plus proches de x sur chacune des deux rives. On note h_req
+le rayon minimal. Les limites suivantes portent sur les grands niveaux M.
+
+Sur toute suite M_t=M_0·2^t (M_0>0), les budgets réduits à la convention
+1D ordinaire vérifient
+  liminf M_t h_req = φ⁴/√5 = 3,06524758424985…
+  limsup M_t h_req = (10+3φ)/√5 = 6,64295634824952…
+
+Preuve. Soient F_0=0, F_1=1, F_{n+1}=F_n+F_{n−1} et
+v_n=(F_{n−1},F_n). Choisissons n tel que F_n≤Q<F_{n+1}. Les deux voisins
+immédiats de x sont v_n et v_{n−1}. En effet, ils encadrent x, leur
+déterminant a pour valeur absolue 1 et leur somme des dénominateurs est
+F_{n+1}>Q. Les seconds voisins, situés vers l’extérieur de chaque côté, sont
+  w_n = v_{n−2} + k v_n,      k = ⌊(Q−F_{n−2})/F_n⌋,
+  w_{n−1} = v_{n−3} + ℓ v_{n−1},  ℓ = ⌊(Q−F_{n−3})/F_{n−1}⌋.
+Chacune de ces fractions est du même côté de x que le convergent auquel
+elle s’ajoute. Elle est plus éloignée de x, a déterminant ±1 avec ce
+convergent, et l’addition de leurs dénominateurs dépasserait Q.
+Cela prouve la consécutivité. Pour n assez grand, k vaut 0 ou 1 et ℓ vaut
+1 ou 2. Les sigles v et w désignent ici les vecteurs (numérateur,
+dénominateur) ainsi que leur fraction lorsqu’on compare les positions.
+
+Posons y=Q/F_n. Par la formule de Binet, 1≤y<φ+o(1),
+F_{n−1}−x F_n=(−1)^n φ^{-n}, et F_n φ^{-n}→1/√5. À o(1) près,
+uniformément pour ces quatre choix possibles de k,ℓ,
+  √5 M h_req = y² max{ (φ²+k)/(φ^{-2}+k),
+                         (φ³+ℓ φ)/(φ^{-3}+ℓ φ^{-1}) }.
+L’arrondi Q=⌊√M⌋ n’affecte pas la formule limite car M/Q²→1.
+
+L’activation de k=1 à y→1+φ^{-2} ne change pas le maximum. En effet,
+pour k=0 le premier terme vaut φ⁴, pour k=1 il vaut φ², et pour ℓ=1
+le deuxième terme vaut φ⁴. À y→r=φ^{-3}+2φ^{-1}=4φ−5, l’indice ℓ passe
+de 1 à 2. Après ce saut, le second terme est encore le plus grand.
+La fonction limite sur chacune des deux marches est donc
+  y² φ⁴/√5                         si 1<y<r,
+  y² (φ³+2φ)/(r√5)                 si r<y<φ.
+Aux seuils, les limites latérales donnent toutes les possibilités.
+
+Les deux marches sont croissantes. La première a pour limites extrêmes
+φ⁴/√5 et r² φ⁴/√5=(10+3φ)/√5. La seconde a pour limites extrêmes
+  r(φ³+2φ)/√5 = 4,91934955049953…,
+  φ²(φ³+2φ)/(r√5) = 5,94274538811336….
+Ces deux nombres sont strictement entre φ⁴/√5 et (10+3φ)/√5. Les
+inégalités se vérifient directement dans Q(√5), ou avec 1,618<φ<1,619.
+
+Les pas dyadiques visitent les deux marches. Les phases de
+log_φ(√5 √M_t) sont celles d’une rotation de pas log_φ(√2), irrationnel.
+Si ce pas valait p/q avec p,q entiers positifs, on aurait φ^{2p}=2^q;
+le conjugué algébrique donnerait φ^{-2p}=2^q, impossible. La rotation
+est dense et visite tout intervalle ouvert une infinité de fois. Grâce
+à F_n∼φ^n/√5, tout intervalle fermé inclus dans (1,φ) peut ainsi être
+approché par Q/F_n, de part et d’autre de r. Les extrêmes annoncés sont
+donc des liminf et limsup exactes, même après échantillonnage dyadique.

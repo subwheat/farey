@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+paper/build/*
+!paper/build/.gitkeep
+!paper/build/main.log
+!paper/build/main.pdf
+paper/journal/
+paper/submission.tar.gz

@@ -1,0 +1,270 @@
+{
+  "scope": "Finite replay, not machine verification of analytic proofs",
+  "full_controller_replay": true,
+  "groups": [
+    {
+      "group": "line",
+      "seconds": 7.481,
+      "checks": [
+        {
+          "check": "fixed-line-costs",
+          "seconds": 1.083,
+          "status": "PASS",
+          "log": "line-fixed-line-costs.log"
+        },
+        {
+          "check": "guided",
+          "seconds": 0.685,
+          "status": "PASS",
+          "log": "line-guided.log"
+        },
+        {
+          "check": "three-terrains",
+          "seconds": 1.098,
+          "status": "PASS",
+          "log": "line-three-terrains.log"
+        },
+        {
+          "check": "persistent",
+          "seconds": 0.867,
+          "status": "PASS",
+          "log": "line-persistent.log"
+        },
+        {
+          "check": "independent-denominators",
+          "seconds": 1.524,
+          "status": "PASS",
+          "log": "line-independent-denominators.log"
+        },
+        {
+          "check": "totient-sieve",
+          "seconds": 2.216,
+          "status": "PASS",
+          "log": "line-totient-sieve.log"
+        }
+      ]
+    },
+    {
+      "group": "static",
+      "seconds": 9.797,
+      "checks": [
+        {
+          "check": "360-thresholds-36-triangulations",
+          "seconds": 0.889,
+          "status": "PASS",
+          "log": "static-360-thresholds-36-triangulations.log"
+        },
+        {
+          "check": "lag-19",
+          "seconds": 1.113,
+          "status": "PASS",
+          "log": "static-lag-19.log"
+        },
+        {
+          "check": "passive-baseline",
+          "seconds": 7.789,
+          "status": "PASS",
+          "log": "static-passive-baseline.log"
+        }
+      ]
+    },
+    {
+      "group": "lamp",
+      "seconds": 19.637,
+      "checks": [
+        {
+          "check": "local-simulation",
+          "seconds": 8.507,
+          "status": "PASS",
+          "log": "lamp-local-simulation.log"
+        },
+        {
+          "check": "1050-prefixes",
+          "seconds": 1.324,
+          "status": "PASS",
+          "log": "lamp-1050-prefixes.log"
+        },
+        {
+          "check": "freeze",
+          "seconds": 0.856,
+          "status": "PASS",
+          "log": "lamp-freeze.log"
+        },
+        {
+          "check": "full-window-replay",
+          "seconds": 8.938,
+          "status": "PASS",
+          "log": "lamp-full-window-replay.log"
+        }
+      ]
+    },
+    {
+      "group": "coupled",
+      "seconds": 12.091,
+      "checks": [
+        {
+          "check": "23-exclusions",
+          "seconds": 0.771,
+          "status": "PASS",
+          "log": "coupled-23-exclusions.log"
+        },
+        {
+          "check": "isolated-routes",
+          "seconds": 1.311,
+          "status": "PASS",
+          "log": "coupled-isolated-routes.log"
+        },
+        {
+          "check": "next-feasible",
+          "seconds": 1.264,
+          "status": "PASS",
+          "log": "coupled-next-feasible.log"
+        },
+        {
+          "check": "noble-continuations",
+          "seconds": 0.73,
+          "status": "PASS",
+          "log": "coupled-noble-continuations.log"
+        },
+        {
+          "check": "mixed-route",
+          "seconds": 1.167,
+          "status": "PASS",
+          "log": "coupled-mixed-route.log"
+        },
+        {
+          "check": "15p2",
+          "seconds": 0.791,
+          "status": "PASS",
+          "log": "coupled-15p2.log"
+        },
+        {
+          "check": "coupled-controller",
+          "seconds": 4.423,
+          "status": "PASS",
+          "log": "coupled-coupled-controller.log"
+        },
+        {
+          "check": "mixed-route-search",
+          "seconds": 1.629,
+          "status": "PASS",
+          "log": "coupled-mixed-route-search.log"
+        }
+      ]
+    },
+    {
+      "group": "laser",
+      "seconds": 26.522,
+      "checks": [
+        {
+          "check": "periodic-bands",
+          "seconds": 0.717,
+          "status": "PASS",
+          "log": "laser-periodic-bands.log"
+        },
+        {
+          "check": "block-and-matched-certificates",
+          "seconds": 5.327,
+          "status": "PASS",
+          "log": "laser-block-and-matched-certificates.log"
+        },
+        {
+          "check": "matched-controller",
+          "seconds": 9.756,
+          "status": "PASS",
+          "log": "laser-matched-controller.log"
+        },
+        {
+          "check": "nine-budget-controller",
+          "seconds": 8.751,
+          "status": "PASS",
+          "log": "laser-nine-budget-controller.log"
+        },
+        {
+          "check": "deep-lamp-controller",
+          "seconds": 1.968,
+          "status": "PASS",
+          "log": "laser-deep-lamp-controller.log"
+        }
+      ]
+    },
+    {
+      "group": "fixed",
+      "seconds": 107.486,
+      "checks": [
+        {
+          "check": "continuum",
+          "seconds": 0.746,
+          "status": "PASS",
+          "log": "fixed-continuum.log"
+        },
+        {
+          "check": "28-initial-policy-thresholds",
+          "seconds": 5.056,
+          "status": "PASS",
+          "log": "fixed-28-initial-policy-thresholds.log"
+        },
+        {
+          "check": "held-post-pointing",
+          "seconds": 1.854,
+          "status": "PASS",
+          "log": "fixed-held-post-pointing.log"
+        },
+        {
+          "check": "recentered-post-pointing",
+          "seconds": 1.986,
+          "status": "PASS",
+          "log": "fixed-recentered-post-pointing.log"
+        },
+        {
+          "check": "initial-grid-controller",
+          "seconds": 25.661,
+          "status": "PASS",
+          "log": "fixed-initial-grid-controller.log"
+        },
+        {
+          "check": "dense-grid-controller",
+          "seconds": 53.381,
+          "status": "PASS",
+          "log": "fixed-dense-grid-controller.log"
+        },
+        {
+          "check": "recentered-controller",
+          "seconds": 18.792,
+          "status": "PASS",
+          "log": "fixed-recentered-controller.log"
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "table_checks": {
+    "2": 6,
+    "3": 4,
+    "4": 2,
+    "A1": 8,
+    "5a": 7,
+    "5b": 7,
+    "5c": 7,
+    "6a": 5,
+    "6b": 9,
+    "7a": 5,
+    "7b": 5,
+    "8": 8,
+    "A3d": 4,
+    "A3a": 7,
+    "2-ejection": 3,
+    "A3b": 20,
+    "A3c": 38,
+    "A3e": 6,
+    "A3f": 23,
+    "A3g": 30,
+    "A3h": 30,
+    "A3i": 16,
+    "A2": 10,
+    "A3h-extra": 2,
+    "A1-extra": 2
+  },
+  "seconds": 117.517,
+  "status": "PASS"
+}

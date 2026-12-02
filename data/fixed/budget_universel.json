@@ -1,0 +1,1758 @@
+{
+  "niveaux": 36,
+  "K_min_certifie_par_ce_temoin": 7,
+  "centre_initial_degres": [
+    15,
+    45
+  ],
+  "formule_seuil": "(400/sqrt(3)) atan(2 sqrt(3)/9)",
+  "seuil_normalise_encadrement": [
+    "84.85245421536299",
+    "84.85245421536300"
+  ],
+  "cellule_limite_t0": {
+    "left": [
+      14,
+      5
+    ],
+    "right": [
+      11,
+      4
+    ],
+    "at": [
+      11,
+      4
+    ],
+    "vertex": [
+      1,
+      0
+    ],
+    "bracket": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ]
+    ]
+  },
+  "nombre_cellules_t0": 20,
+  "cibles_par_K": {
+    "7": [
+      {
+        "cible_en_degrés": "19.41006796361501",
+        "niveaux": [
+          {
+            "niveau": 1,
+            "coût_pire_encadrement": [
+              "83.27381808320141",
+              "83.27381808320142"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 2,
+            "coût_pire_encadrement": [
+              "22.21793701594118",
+              "22.21793701594119"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 3,
+            "coût_pire_encadrement": [
+              "40.49984062642559",
+              "40.49984062642560"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 4,
+            "coût_pire_encadrement": [
+              "75.63955100931583",
+              "75.63955100931584"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 5,
+            "coût_pire_encadrement": [
+              "22.61477039695238",
+              "22.61477039695239"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 6,
+            "coût_pire_encadrement": [
+              "36.35391365795832",
+              "36.35391365795833"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 7,
+            "coût_pire_encadrement": [
+              "67.66949574859937",
+              "67.66949574859938"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 8,
+            "coût_pire_encadrement": [
+              "19.85782040023051",
+              "19.85782040023052"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 9,
+            "coût_pire_encadrement": [
+              "34.67730923314376",
+              "34.67730923314377"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 10,
+            "coût_pire_encadrement": [
+              "64.31628689897025",
+              "64.31628689897026"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 11,
+            "coût_pire_encadrement": [
+              "24.88417400713282",
+              "24.88417400713283"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 12,
+            "coût_pire_encadrement": [
+              "44.73001644694838",
+              "44.73001644694839"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 13,
+            "coût_pire_encadrement": [
+              "78.13997849377943",
+              "78.13997849377944"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 14,
+            "coût_pire_encadrement": [
+              "39.30092771061012",
+              "39.30092771061013"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 15,
+            "coût_pire_encadrement": [
+              "75.56955931150882",
+              "75.56955931150883"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 16,
+            "coût_pire_encadrement": [
+              "66.76557145488083",
+              "66.76557145488084"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 17,
+            "coût_pire_encadrement": [
+              "49.92123949948039",
+              "49.92123949948040"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 18,
+            "coût_pire_encadrement": [
+              "41.99249035663724",
+              "41.99249035663725"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 19,
+            "coût_pire_encadrement": [
+              "75.16629381939965",
+              "75.16629381939966"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 20,
+            "coût_pire_encadrement": [
+              "59.02600084671802",
+              "59.02600084671803"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 21,
+            "coût_pire_encadrement": [
+              "45.23084201361713",
+              "45.23084201361714"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 22,
+            "coût_pire_encadrement": [
+              "37.22934677705895",
+              "37.22934677705896"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 23,
+            "coût_pire_encadrement": [
+              "66.59551711798220",
+              "66.59551711798221"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 24,
+            "coût_pire_encadrement": [
+              "52.75434251407806",
+              "52.75434251407807"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 25,
+            "coût_pire_encadrement": [
+              "40.29381535473951",
+              "40.29381535473952"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 26,
+            "coût_pire_encadrement": [
+              "77.75155214749887",
+              "77.75155214749888"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 27,
+            "coût_pire_encadrement": [
+              "61.56750754725913",
+              "61.56750754725914"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 28,
+            "coût_pire_encadrement": [
+              "47.03221287456076",
+              "47.03221287456077"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 29,
+            "coût_pire_encadrement": [
+              "38.75703778390823",
+              "38.75703778390824"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 30,
+            "coût_pire_encadrement": [
+              "69.33071687449713",
+              "69.33071687449714"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 31,
+            "coût_pire_encadrement": [
+              "54.89558353811537",
+              "54.89558353811538"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 32,
+            "coût_pire_encadrement": [
+              "41.93655267706303",
+              "41.93655267706304"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 33,
+            "coût_pire_encadrement": [
+              "80.92153329604952",
+              "80.92153329604953"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 34,
+            "coût_pire_encadrement": [
+              "61.81851653435357",
+              "61.81851653435358"
+            ],
+            "cellules": 6
+          },
+          {
+            "niveau": 35,
+            "coût_pire_encadrement": [
+              "48.94766849890907",
+              "48.94766849890908"
+            ],
+            "cellules": 4
+          }
+        ]
+      },
+      {
+        "cible_en_degrés": "33.450849871720294",
+        "niveaux": [
+          {
+            "niveau": 1,
+            "coût_pire_encadrement": [
+              "24.97562876324227",
+              "24.97562876324228"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 2,
+            "coût_pire_encadrement": [
+              "43.42929621505238",
+              "43.42929621505239"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 3,
+            "coût_pire_encadrement": [
+              "75.54841388388000",
+              "75.54841388388001"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 4,
+            "coût_pire_encadrement": [
+              "39.26232597599283",
+              "39.26232597599284"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 5,
+            "coût_pire_encadrement": [
+              "75.51359589654391",
+              "75.51359589654392"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 6,
+            "coût_pire_encadrement": [
+              "66.06407616250278",
+              "66.06407616250279"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 7,
+            "coût_pire_encadrement": [
+              "49.59633705885147",
+              "49.59633705885148"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 8,
+            "coût_pire_encadrement": [
+              "41.65987919093270",
+              "41.65987919093271"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 9,
+            "coût_pire_encadrement": [
+              "74.56762164571253",
+              "74.56762164571254"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 10,
+            "coût_pire_encadrement": [
+              "58.58961402078101",
+              "58.58961402078102"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 11,
+            "coût_pire_encadrement": [
+              "44.88685124694479",
+              "44.88685124694480"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 12,
+            "coût_pire_encadrement": [
+              "36.94916781306037",
+              "36.94916781306038"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 13,
+            "coût_pire_encadrement": [
+              "66.09449848553970",
+              "66.09449848553971"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 14,
+            "coût_pire_encadrement": [
+              "52.35578113389915",
+              "52.35578113389916"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 15,
+            "coût_pire_encadrement": [
+              "39.98987072939285",
+              "39.98987072939286"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 16,
+            "coût_pire_encadrement": [
+              "77.16506460429107",
+              "77.16506460429108"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 17,
+            "coût_pire_encadrement": [
+              "61.10281272050149",
+              "61.10281272050150"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 18,
+            "coût_pire_encadrement": [
+              "46.67730771803721",
+              "46.67730771803722"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 19,
+            "coût_pire_encadrement": [
+              "38.46455208276651",
+              "38.46455208276652"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 20,
+            "coût_pire_encadrement": [
+              "68.80750101608200",
+              "68.80750101608201"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 21,
+            "coût_pire_encadrement": [
+              "54.48131899663156",
+              "54.48131899663157"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 22,
+            "coût_pire_encadrement": [
+              "41.62007825095811",
+              "41.62007825095812"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 23,
+            "coût_pire_encadrement": [
+              "80.31085842607459",
+              "80.31085842607460"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 24,
+            "coût_pire_encadrement": [
+              "63.58978957159259",
+              "63.58978957159260"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 25,
+            "coût_pire_encadrement": [
+              "48.57828576049499",
+              "48.57828576049500"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 26,
+            "coût_pire_encadrement": [
+              "40.03070611734183",
+              "40.03070611734184"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 27,
+            "coût_pire_encadrement": [
+              "71.60910389625750",
+              "71.60910389625751"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 28,
+            "coût_pire_encadrement": [
+              "56.69980846767109",
+              "56.69980846767110"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 29,
+            "coût_pire_encadrement": [
+              "43.31479890080078",
+              "43.31479890080079"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 30,
+            "coût_pire_encadrement": [
+              "83.58102113255598",
+              "83.58102113255599"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 31,
+            "coût_pire_encadrement": [
+              "63.85021878258415",
+              "63.85021878258416"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 32,
+            "coût_pire_encadrement": [
+              "50.55635206133432",
+              "50.55635206133433"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 33,
+            "coût_pire_encadrement": [
+              "41.66072525214666",
+              "41.66072525214667"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 34,
+            "coût_pire_encadrement": [
+              "74.52497092591615",
+              "74.52497092591616"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 35,
+            "coût_pire_encadrement": [
+              "59.00857889615511",
+              "59.00857889615512"
+            ],
+            "cellules": 5
+          }
+        ]
+      },
+      {
+        "cible_en_degrés": "44.477512185929925",
+        "niveaux": [
+          {
+            "niveau": 1,
+            "coût_pire_encadrement": [
+              "61.17815846197045",
+              "61.17815846197046"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 2,
+            "coût_pire_encadrement": [
+              "49.43728392067201",
+              "49.43728392067202"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 3,
+            "coût_pire_encadrement": [
+              "39.99375175722416",
+              "39.99375175722417"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 4,
+            "coût_pire_encadrement": [
+              "71.49945478413428",
+              "71.49945478413429"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 5,
+            "coût_pire_encadrement": [
+              "57.05681574114513",
+              "57.05681574114514"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 6,
+            "coût_pire_encadrement": [
+              "43.46337217040206",
+              "43.46337217040207"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 7,
+            "coût_pire_encadrement": [
+              "83.86545885100063",
+              "83.86545885100064"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 8,
+            "coût_pire_encadrement": [
+              "64.14028175662541",
+              "64.14028175662542"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 9,
+            "coût_pire_encadrement": [
+              "50.76427020167008",
+              "50.76427020167009"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 10,
+            "coût_pire_encadrement": [
+              "41.83861039084711",
+              "41.83861039084712"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 11,
+            "coût_pire_encadrement": [
+              "74.84354238382561",
+              "74.84354238382562"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 12,
+            "coût_pire_encadrement": [
+              "59.25711591221411",
+              "59.25711591221412"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 13,
+            "coût_pire_encadrement": [
+              "45.26946437822082",
+              "45.26946437822083"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 14,
+            "coût_pire_encadrement": [
+              "37.30376475556780",
+              "37.30376475556781"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 15,
+            "coût_pire_encadrement": [
+              "66.73098511423445",
+              "66.73098511423446"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 16,
+            "coût_pire_encadrement": [
+              "52.83751579698192",
+              "52.83751579698193"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 17,
+            "coût_pire_encadrement": [
+              "40.36421783778103",
+              "40.36421783778104"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 18,
+            "coût_pire_encadrement": [
+              "77.88752549169549",
+              "77.88752549169550"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 19,
+            "coût_pire_encadrement": [
+              "61.67106775944063",
+              "61.67106775944064"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 20,
+            "coût_pire_encadrement": [
+              "47.11249458827739",
+              "47.11249458827740"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 21,
+            "coût_pire_encadrement": [
+              "38.82283335419029",
+              "38.82283335419030"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 22,
+            "coût_pire_encadrement": [
+              "69.44839571904179",
+              "69.44839571904180"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 23,
+            "coût_pire_encadrement": [
+              "54.98896506590485",
+              "54.98896506590486"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 24,
+            "coût_pire_encadrement": [
+              "42.00783174196669",
+              "42.00783174196670"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 25,
+            "coût_pire_encadrement": [
+              "81.05907362725060",
+              "81.05907362725061"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 26,
+            "coût_pire_encadrement": [
+              "61.92362179964535",
+              "61.92362179964536"
+            ],
+            "cellules": 6
+          },
+          {
+            "niveau": 27,
+            "coût_pire_encadrement": [
+              "49.03088030380523",
+              "49.03088030380524"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 28,
+            "coût_pire_encadrement": [
+              "40.40366734480472",
+              "40.40366734480473"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 29,
+            "coût_pire_encadrement": [
+              "72.27627737733338",
+              "72.27627737733339"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 30,
+            "coût_pire_encadrement": [
+              "57.22807221414628",
+              "57.22807221414629"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 31,
+            "coût_pire_encadrement": [
+              "43.71835694658406",
+              "43.71835694658407"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 32,
+            "coût_pire_encadrement": [
+              "84.35973406128775",
+              "84.35973406128776"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 33,
+            "coût_pire_encadrement": [
+              "64.44510226120605",
+              "64.44510226120606"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 34,
+            "coût_pire_encadrement": [
+              "51.02737853944361",
+              "51.02737853944362"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 35,
+            "coût_pire_encadrement": [
+              "42.04887239244132",
+              "42.04887239244133"
+            ],
+            "cellules": 3
+          }
+        ]
+      }
+    ],
+    "9": [
+      {
+        "cible_en_degrés": "19.2081571116495",
+        "niveaux": [
+          {
+            "niveau": 1,
+            "coût_pire_encadrement": [
+              "79.21409845621667",
+              "79.21409845621668"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 2,
+            "coût_pire_encadrement": [
+              "22.21793701594118",
+              "22.21793701594119"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 3,
+            "coût_pire_encadrement": [
+              "40.49984062642559",
+              "40.49984062642560"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 4,
+            "coût_pire_encadrement": [
+              "44.44230128342889",
+              "44.44230128342890"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 5,
+            "coût_pire_encadrement": [
+              "30.33158323349106",
+              "30.33158323349107"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 6,
+            "coût_pire_encadrement": [
+              "56.09907319076691",
+              "56.09907319076692"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 7,
+            "coût_pire_encadrement": [
+              "44.82050840160146",
+              "44.82050840160147"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 8,
+            "coût_pire_encadrement": [
+              "36.31205217141384",
+              "36.31205217141385"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 9,
+            "coût_pire_encadrement": [
+              "27.90951161032678",
+              "27.90951161032679"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 10,
+            "coût_pire_encadrement": [
+              "51.75420041199932",
+              "51.75420041199933"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 11,
+            "coût_pire_encadrement": [
+              "39.43707165467504",
+              "39.43707165467505"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 12,
+            "coût_pire_encadrement": [
+              "32.52858956786414",
+              "32.52858956786415"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 13,
+            "coût_pire_encadrement": [
+              "60.31253257339163",
+              "60.31253257339164"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 14,
+            "coût_pire_encadrement": [
+              "46.05772676891941",
+              "46.05772676891942"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 15,
+            "coût_pire_encadrement": [
+              "37.95887633909664",
+              "37.95887633909665"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 16,
+            "coût_pire_encadrement": [
+              "28.99656214461991",
+              "28.99656214461992"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 17,
+            "coût_pire_encadrement": [
+              "53.76252274332024",
+              "53.76252274332025"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 18,
+            "coût_pire_encadrement": [
+              "41.07175474725326",
+              "41.07175474725327"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 19,
+            "coût_pire_encadrement": [
+              "33.84472770605774",
+              "33.84472770605775"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 20,
+            "coût_pire_encadrement": [
+              "62.75156594503466",
+              "62.75156594503467"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 21,
+            "coût_pire_encadrement": [
+              "47.93807407488102",
+              "47.93807407488103"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 22,
+            "coût_pire_encadrement": [
+              "39.50310131966488",
+              "39.50310131966489"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 23,
+            "coût_pire_encadrement": [
+              "30.17769626249267",
+              "30.17769626249268"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 24,
+            "coût_pire_encadrement": [
+              "55.95252648609631",
+              "55.95252648609632"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 25,
+            "coût_pire_encadrement": [
+              "42.74391959760010",
+              "42.74391959760011"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 26,
+            "coût_pire_encadrement": [
+              "35.22292902749119",
+              "35.22292902749120"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 27,
+            "coût_pire_encadrement": [
+              "63.00869105870489",
+              "63.00869105870490"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 28,
+            "coût_pire_encadrement": [
+              "49.89003255573483",
+              "49.89003255573484"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 29,
+            "coût_pire_encadrement": [
+              "41.11164813297977",
+              "41.11164813297978"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 30,
+            "coût_pire_encadrement": [
+              "31.40650440351187",
+              "31.40650440351188"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 31,
+            "coût_pire_encadrement": [
+              "58.23086156327439",
+              "58.23086156327440"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 32,
+            "coût_pire_encadrement": [
+              "44.48441990625083",
+              "44.48441990625084"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 33,
+            "coût_pire_encadrement": [
+              "36.65717794393305",
+              "36.65717794393306"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 34,
+            "coût_pire_encadrement": [
+              "28.00359209097854",
+              "28.00359209097855"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 35,
+            "coût_pire_encadrement": [
+              "51.92151515815142",
+              "51.92151515815143"
+            ],
+            "cellules": 4
+          }
+        ]
+      },
+      {
+        "cible_en_degrés": "31.044975628140154",
+        "niveaux": [
+          {
+            "niveau": 1,
+            "coût_pire_encadrement": [
+              "30.72383497088490",
+              "30.72383497088491"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 2,
+            "coût_pire_encadrement": [
+              "56.40040155645604",
+              "56.40040155645605"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 3,
+            "coût_pire_encadrement": [
+              "51.32369189398882",
+              "51.32369189398883"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 4,
+            "coût_pire_encadrement": [
+              "39.50466760160620",
+              "39.50466760160621"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 5,
+            "coût_pire_encadrement": [
+              "30.91769400948854",
+              "30.91769400948855"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 6,
+            "coût_pire_encadrement": [
+              "57.35594808613440",
+              "57.35594808613441"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 7,
+            "coût_pire_encadrement": [
+              "43.37754582019526",
+              "43.37754582019527"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 8,
+            "coût_pire_encadrement": [
+              "35.87946300923629",
+              "35.87946300923630"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 9,
+            "coût_pire_encadrement": [
+              "27.37235984249824",
+              "27.37235984249825"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 10,
+            "coût_pire_encadrement": [
+              "50.74959654467916",
+              "50.74959654467917"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 11,
+            "coût_pire_encadrement": [
+              "41.84288476160792",
+              "41.84288476160793"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 12,
+            "coût_pire_encadrement": [
+              "31.95880309321203",
+              "31.95880309321204"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 13,
+            "coût_pire_encadrement": [
+              "59.25461568517057",
+              "59.25461568517058"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 14,
+            "coût_pire_encadrement": [
+              "45.27019403466704",
+              "45.27019403466705"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 15,
+            "coût_pire_encadrement": [
+              "37.30355242081997",
+              "37.30355242081998"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 16,
+            "coût_pire_encadrement": [
+              "28.49769208522110",
+              "28.49769208522111"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 17,
+            "coût_pire_encadrement": [
+              "52.83764004607660",
+              "52.83764004607661"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 18,
+            "coût_pire_encadrement": [
+              "40.36418158266081",
+              "40.36418158266082"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 19,
+            "coût_pire_encadrement": [
+              "33.26197145926754",
+              "33.26197145926755"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 20,
+            "coût_pire_encadrement": [
+              "61.67108891770539",
+              "61.67108891770540"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 21,
+            "coût_pire_encadrement": [
+              "47.11248841438582",
+              "47.11248841438583"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 22,
+            "coût_pire_encadrement": [
+              "38.82283515092762",
+              "38.82283515092763"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 23,
+            "coût_pire_encadrement": [
+              "29.65800432042811",
+              "29.65800432042812"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 24,
+            "coût_pire_encadrement": [
+              "54.98896401455326",
+              "54.98896401455327"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 25,
+            "coût_pire_encadrement": [
+              "42.00783204874697",
+              "42.00783204874698"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 26,
+            "coût_pire_encadrement": [
+              "34.61635685418421",
+              "34.61635685418422"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 27,
+            "coût_pire_encadrement": [
+              "61.92362162108590",
+              "61.92362162108591"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 28,
+            "coût_pire_encadrement": [
+              "49.03088035604681",
+              "49.03088035604682"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 29,
+            "coût_pire_encadrement": [
+              "40.40366732960129",
+              "40.40366732960130"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 30,
+            "coût_pire_encadrement": [
+              "30.86565532199895",
+              "30.86565532199896"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 31,
+            "coût_pire_encadrement": [
+              "57.22807222304250",
+              "57.22807222304251"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 32,
+            "coût_pire_encadrement": [
+              "43.71835694398818",
+              "43.71835694398819"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 33,
+            "coût_pire_encadrement": [
+              "36.02590736896532",
+              "36.02590736896533"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 34,
+            "coût_pire_encadrement": [
+              "27.52134427766232",
+              "27.52134427766233"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 35,
+            "coût_pire_encadrement": [
+              "51.02737853900156",
+              "51.02737853900157"
+            ],
+            "cellules": 4
+          }
+        ]
+      },
+      {
+        "cible_en_degrés": "44.477512185929925",
+        "niveaux": [
+          {
+            "niveau": 1,
+            "coût_pire_encadrement": [
+              "61.17815846197045",
+              "61.17815846197046"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 2,
+            "coût_pire_encadrement": [
+              "49.43728392067201",
+              "49.43728392067202"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 3,
+            "coût_pire_encadrement": [
+              "39.99375175722416",
+              "39.99375175722417"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 4,
+            "coût_pire_encadrement": [
+              "30.76851960173174",
+              "30.76851960173175"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 5,
+            "coût_pire_encadrement": [
+              "57.05681574114513",
+              "57.05681574114514"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 6,
+            "coût_pire_encadrement": [
+              "43.46337217040206",
+              "43.46337217040207"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 7,
+            "coût_pire_encadrement": [
+              "35.85432415401940",
+              "35.85432415401941"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 8,
+            "coût_pire_encadrement": [
+              "27.37967718696019",
+              "27.37967718696020"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 9,
+            "coût_pire_encadrement": [
+              "50.76427020167008",
+              "50.76427020167009"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 10,
+            "coût_pire_encadrement": [
+              "41.83861039084711",
+              "41.83861039084712"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 11,
+            "coût_pire_encadrement": [
+              "31.96004988893255",
+              "31.96004988893256"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 12,
+            "coût_pire_encadrement": [
+              "59.25711591221411",
+              "59.25711591221412"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 13,
+            "coût_pire_encadrement": [
+              "45.26946437822082",
+              "45.26946437822083"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 14,
+            "coût_pire_encadrement": [
+              "37.30376475556780",
+              "37.30376475556781"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 15,
+            "coût_pire_encadrement": [
+              "28.49763012553385",
+              "28.49763012553386"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 16,
+            "coût_pire_encadrement": [
+              "52.83751579698192",
+              "52.83751579698193"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 17,
+            "coût_pire_encadrement": [
+              "40.36421783778103",
+              "40.36421783778104"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 18,
+            "coût_pire_encadrement": [
+              "33.26196090820917",
+              "33.26196090820918"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 19,
+            "coût_pire_encadrement": [
+              "61.67106775944063",
+              "61.67106775944064"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 20,
+            "coût_pire_encadrement": [
+              "47.11249458827739",
+              "47.11249458827740"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 21,
+            "coût_pire_encadrement": [
+              "38.82283335419029",
+              "38.82283335419030"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 22,
+            "coût_pire_encadrement": [
+              "29.65800484470891",
+              "29.65800484470892"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 23,
+            "coût_pire_encadrement": [
+              "54.98896506590485",
+              "54.98896506590486"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 24,
+            "coût_pire_encadrement": [
+              "42.00783174196669",
+              "42.00783174196670"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 25,
+            "coût_pire_encadrement": [
+              "34.61635694346393",
+              "34.61635694346394"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 26,
+            "coût_pire_encadrement": [
+              "61.92362179964535",
+              "61.92362179964536"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 27,
+            "coût_pire_encadrement": [
+              "49.03088030380523",
+              "49.03088030380524"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 28,
+            "coût_pire_encadrement": [
+              "40.40366734480472",
+              "40.40366734480473"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 29,
+            "coût_pire_encadrement": [
+              "30.86565531756265",
+              "30.86565531756266"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 30,
+            "coût_pire_encadrement": [
+              "57.22807221414628",
+              "57.22807221414629"
+            ],
+            "cellules": 5
+          },
+          {
+            "niveau": 31,
+            "coût_pire_encadrement": [
+              "43.71835694658406",
+              "43.71835694658407"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 32,
+            "coût_pire_encadrement": [
+              "36.02590736820986",
+              "36.02590736820987"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 33,
+            "coût_pire_encadrement": [
+              "27.52134427788276",
+              "27.52134427788277"
+            ],
+            "cellules": 3
+          },
+          {
+            "niveau": 34,
+            "coût_pire_encadrement": [
+              "51.02737853944361",
+              "51.02737853944362"
+            ],
+            "cellules": 4
+          },
+          {
+            "niveau": 35,
+            "coût_pire_encadrement": [
+              "42.04887239244132",
+              "42.04887239244133"
+            ],
+            "cellules": 3
+          }
+        ]
+      }
+    ]
+  }
+}

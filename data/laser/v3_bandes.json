@@ -1,0 +1,131 @@
+{
+  "normalisation": "h M_req / sqrt(3) ou M h_min / sqrt(3)",
+  "coefficients": "valeur = a + b sqrt(radicande)",
+  "resultats": {
+    "Noble": {
+      "periode": [
+        1
+      ],
+      "radicande": 5,
+      "liminf_coefs_a_b": [
+        "15/2",
+        "7/2"
+      ],
+      "limsup_coefs_a_b": [
+        "20",
+        "9"
+      ],
+      "liminf": 15.326237921249264,
+      "limsup": 40.124611797498105,
+      "taux_dyadiques_par_budget_normalise": {
+        "15": 0.0,
+        "30": 0.6978539285931955,
+        "40.5": 1.0,
+        "55": 1.0
+      },
+      "phases_actives_coins": [
+        [
+          15.326237921249264,
+          40.124611797498105
+        ]
+      ],
+      "verification_chaine": "Extrema aux périodes 42 à 45 vérifiés à 10^-14 près des limites."
+    },
+    "Argent": {
+      "periode": [
+        2
+      ],
+      "radicande": 2,
+      "liminf_coefs_a_b": [
+        "3",
+        "11/4"
+      ],
+      "limsup_coefs_a_b": [
+        "20",
+        "57/4"
+      ],
+      "liminf": 6.889087296526012,
+      "limsup": 40.152543263816604,
+      "taux_dyadiques_par_budget_normalise": {
+        "15": 0.4414198497431339,
+        "30": 0.8346397004218313,
+        "40.5": 1.0,
+        "55": 1.0
+      },
+      "phases_actives_coins": [
+        [
+          6.889087296526012,
+          40.152543263816604
+        ]
+      ],
+      "verification_chaine": "Extrema aux périodes 42 à 45 vérifiés à 10^-14 près des limites."
+    },
+    "Cristal": {
+      "periode": [
+        1,
+        2
+      ],
+      "radicande": 3,
+      "liminf_coefs_a_b": [
+        "3",
+        "2"
+      ],
+      "limsup_coefs_a_b": [
+        "45",
+        "26"
+      ],
+      "liminf": 6.464101615137754,
+      "limsup": 90.0333209967908,
+      "taux_dyadiques_par_budget_normalise": {
+        "15": 0.31959493990239346,
+        "30": 0.5827571800083565,
+        "40.5": 0.6966957475020866,
+        "55": 0.8128844319826538
+      },
+      "phases_actives_coins": [
+        [
+          24.124355652982143,
+          90.0333209967908
+        ],
+        [
+          6.464101615137754,
+          24.124355652982143
+        ]
+      ],
+      "verification_chaine": "Extrema aux périodes 42 à 45 vérifiés à 10^-14 près des limites."
+    },
+    "Bronze": {
+      "periode": [
+        3
+      ],
+      "radicande": 13,
+      "liminf_coefs_a_b": [
+        "4",
+        "17/13"
+      ],
+      "limsup_coefs_a_b": [
+        "85/2",
+        "307/26"
+      ],
+      "liminf": 8.714951667914448,
+      "limsup": 85.07324006028634,
+      "taux_dyadiques_par_budget_normalise": {
+        "15": 0.26258595063185025,
+        "30": 0.5637984428589817,
+        "40.5": 0.6893901032432758,
+        "55": 0.8174620118407248
+      },
+      "phases_actives_coins": [
+        [
+          13.78531918489044,
+          85.07324006028634
+        ],
+        [
+          8.714951667914448,
+          15.404477796209514
+        ]
+      ],
+      "verification_chaine": "Extrema aux périodes 42 à 45 vérifiés à 10^-14 près des limites."
+    }
+  }
+}

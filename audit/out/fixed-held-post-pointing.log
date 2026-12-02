@@ -1,0 +1,3 @@
+{'maximum_reduit': 30.60045558370093, 'trajet_critique_base_1': 23, 'niveau_critique': 24, 'centres_au_dessus_du_plafond_noble': 0, 'dichotomie': {'borne_fermee_non_suffisante': '30.600455583700750139541923999786376953125', 'borne_suffisante': '30.6004555837016596342436969280242919921875', 'iterations_apres_encadrement': 45}} {'maximum': 39.82926360569519, 'niveau_critique': 36}
+Réduction vs Noble sur ces 36 niveaux : 0.2317092305134818
+Réduction vs Noble asymptotique : 0.23736444509080667

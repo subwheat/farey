@@ -1,0 +1,18 @@
+V3 — pourquoi les témoins à effectif apparié passent
+
+On pose M=200·2^t, t≥1, Q=⌊√M⌋ et S=Σ_{q=1}^Q φ(q), avec φ(1)=1. La suite de Farey d'ordre Q sur [0,1] contient exactement S+1 sommets. Le budget rectiligne est b=Mh. Dans tout ce texte, le centre et les frontières de la fenêtre sont traités comme dans le calcul de Farey.
+
+1. Maille uniforme à effectif apparié
+La grille j/S, 0≤j≤S, a le même nombre de sommets que Farey. Un rayon de 2/S garantit une cellule entière de chaque côté pour tout centre compris entre 1/S et 1−1/S. Pour un point intérieur fixé, cette condition est satisfaite à tous les niveaux assez fins. Le script v3_densite.py calcule S par une récurrence entière et le recoupe par un crible. Sur t=1…36, le plus grand 2M/S est 1600/241≈6,6390041494, atteint à t=4. C'est un budget suffisant uniforme sur le banc.
+
+Il existe également une borne valable à tout niveau t≥1. Dans [1,Q]², le nombre de paires d'entiers copremiers vaut 2S−1. Le nombre de paires ayant un diviseur premier commun est au plus Q² Σ_{p premier}p⁻². Cette série est strictement inférieure à 1/2, car sa contribution pour 2 est 1/4 et la contribution des impairs est majorée par Σ_{k≥1}1/(2k+1)² < Σ_{k≥1}1/[4k(k+1)]=1/4. Ainsi S>Q²/4. Il vient 2M/S < 8(1+1/Q)² ≤ 8,82 pour Q≥20. Le budget 10 suffit pour tous les centres assez intérieurs. Les témoins à un pas uniforme n'ont pas besoin des approximations asymptotiques de la densité de Farey.
+
+2. Maille à effectif apparié dont tous les anciens sommets persistent
+Au niveau t, partir de N=45·2^t=(9/40)M cellules uniformes. Poser r=S−N et ajouter le milieu de la cellule i, 0≤i<N, exactement lorsque ⌊(i+1)r/N⌋−⌊ir/N⌋ vaut 1. La somme de ces différences vaut r, ce qui donne exactement S+1 sommets. Chaque sommet ainsi construit appartient à la grille uniforme de base du niveau suivant car N double. Le terrain lui-même est donc emboîté.
+
+Cette construction est définie pour tous les t≥1. La borne S>Q²/4 et Q≥20 donnent S/M > 1/[4(1+1/Q)²] ≥ 100/441 > 9/40. D’autre part toute paire d’entiers pairs est non copremière. Ainsi S ≤ (Q²−⌊Q/2⌋²+1)/2 ≤ (3Q²+2Q+3)/8 < (9/20)M pour Q≥20. Cela prouve N<S<2N.
+
+La plus grande lacune est au plus 1/N. Dès que la fenêtre est intérieure au secteur, une demi-largeur 2/N permet d'atteindre les deux sommets nécessaires de chaque côté. Le budget 2M/N=80/9 suffit, y compris pour un nombre de Liouville. À l'inverse, la plus petite cellule a pour longueur au moins 1/(2N), supérieure à 2/M : au budget 2, une demi-fenêtre est trop courte pour contenir une cellule entière. Le fichier v3_temoin_emboite.json conserve les comptages géométriques obtenus sur chaque fenêtre, en plus des garanties théoriques.
+
+3. Exemple reproduit dans le manuscrit
+À t=14, M=3 276 800, Q=1 810 et S=996 022. Pour x=[0; huit fois 1, 59, puis uniquement des 1] et b=10, les trois sommets de Farey de la fenêtre sont 1105/1789, 1084/1755 et 1063/1721. Les trois sont à droite de x. Sur la grille uniforme de même effectif, les sommets de la fenêtre ont les indices j=615 202 à 615 207 sur S. Les trois premiers sont à gauche du centre et les trois suivants à droite. Dans les deux terrains, le complexe visible est un chemin, d'où V−E=1. Dans cette expérience le verdict change par la répartition locale des sommets à effectif global et fenêtre identiques.

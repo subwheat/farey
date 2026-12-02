@@ -1,0 +1,7 @@
+passive : 150 fenêtres certifiées, 150 après élargissement.
+max_F : 150 fenêtres certifiées, 150 après élargissement.
+cross_only : 150 fenêtres certifiées, 150 après élargissement.
+F_over_deg_only : 150 fenêtres certifiées, 150 après élargissement.
+cross_and_F_over_deg : 150 fenêtres certifiées, 150 après élargissement.
+min_F_seeker : 150 fenêtres certifiées, 150 après élargissement.
+cross_and_F_over_deg_random : 150 fenêtres certifiées, 150 après élargissement.

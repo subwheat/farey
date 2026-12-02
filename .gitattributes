@@ -1,0 +1,9 @@
+* text=auto
+*.py text eol=lf
+*.tex text eol=lf
+*.md text eol=lf
+Makefile text eol=lf
+# Preserve reference bytes so SHA-256 checks remain stable on checkout.
+data/** -text
+*.pdf binary
+*.png binary

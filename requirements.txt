@@ -1,0 +1,4 @@
+# Numerical certificates and archived simulators use only the Python standard library.
+# These dependencies are used for plotting only; tested versions:
+numpy==2.3.5
+matplotlib==3.10.8

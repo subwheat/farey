@@ -1,0 +1,5 @@
+passive {'N': 720, 'N_oui_30': 250, 'N_oui_40p5': 297, 'n_sans_coupure_40p5': 0, 'mediane_superieure': 56.477659257650146, 'p95': 19291.426112590554, 'mediane_superieure_maxima': 1881.165415738277, 'maximum': 160053525.68088347, 'inf': 0}
+W1 {'N': 720, 'N_oui_30': 433, 'N_oui_40p5': 462, 'n_sans_coupure_40p5': 1, 'mediane_superieure': 17.936397105014347, 'p95': 881.8874052103749, 'mediane_superieure_maxima': 1194.6058087368824, 'maximum': 1614.9410682956413, 'inf': 0}
+W2 {'N': 720, 'N_oui_30': 401, 'N_oui_40p5': 444, 'n_sans_coupure_40p5': 0, 'mediane_superieure': 23.642872909175452, 'p95': 769.7305295731788, 'mediane_superieure_maxima': 1075.5874659024055, 'maximum': 1516.78856709343, 'inf': 0}
+W3 {'N': 720, 'N_oui_30': 599, 'N_oui_40p5': 691, 'n_sans_coupure_40p5': 11, 'mediane_superieure': 15.950073597080296, 'p95': 38.95067800859117, 'mediane_superieure_maxima': 44.64925535777772, 'maximum': 57.64576331128634, 'inf': 0}
+hybride {'N': 720, 'N_oui_30': 644, 'N_oui_40p5': 720, 'n_sans_coupure_40p5': 30, 'mediane_superieure': 17.22879182934528, 'p95': 34.3777659100894, 'mediane_superieure_maxima': 37.36282542050808, 'maximum': 40.3872356645213, 'inf': 0}

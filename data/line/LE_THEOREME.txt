@@ -1,0 +1,33 @@
+TRAVERSÉES SUR LA DROITE DE FAREY
+=================================
+
+Terrain et mesure
+-----------------
+On travaille dans [0,1]. Au niveau M, les sommets sont les p/q irréductibles de dénominateur q ≤ √M et les cellules sont les segments entre sommets consécutifs. Deux cellules sont adjacentes si elles partagent un sommet. Dans la fenêtre fermée [c−h,c+h], une traversée demande une cellule entière dans chaque demi-fenêtre fermée et un chemin de cellules entre elles. En dimension un, les deux cellules garantissent à elles seules le chemin. Le centre peut coïncider avec un sommet, qui appartient alors aux deux demi-fenêtres. On prend M_t = M_0 2^t, h_t = B/M_t. B exprime ici un budget en coordonnée réelle ordinaire. Les constantes du disque en unités de √3 ne s'y transposent pas directement.
+
+Théorème
+--------
+Pour x intérieur à [0,1], il existe un budget fini B et une suite de fenêtres emboîtées de limite x ayant une traversée à chaque niveau dyadique à partir d'un certain niveau si et seulement si x est mal approximable. Dans le sens suffisant, un centre immobile en x convient. L'amorçage peut dépendre de x et B.
+
+Nécessité. À chaque niveau ouvert, pour chaque rationnel p/q, il existe un sommet visible a/b distinct de p/q. Le déterminant donne |a/b−p/q| ≥ 1/(q√M). Les points x et a/b appartiennent à la même fenêtre, de diamètre 2B/M. Ainsi |x−p/q| ≥ 1/(q√M) − 2B/M. Si x est rationnel, on fixe p/q=x et fait croître M, ce qui contredit l'inégalité. Pour q assez grand, choisir M dyadique dans [16B²q²,32B²q²). Le second terme est au plus la moitié du premier, d'où q²|x−p/q| ≥ 1/(8√2 B). L'irrationalité permet de couvrir les dénominateurs restants par une constante positive plus petite.
+
+Suffisance. Si les quotients partiels de x sont bornés par A, les dénominateurs de ses convergents vérifient q_{j+1} ≤ (A+1)q_j. Posons D=A+1 et prenons n tel que q_n ≤ √M < q_{n+1}. Pour M assez grand, les quatre convergents de rang n−3 à n sont distincts et alternent des deux côtés de x. Chacun est visible. La borne |x−p_j/q_j| < 1/(q_j q_{j+1}) place tous les quatre à moins de D^7/M de x, puisque q_{n−3}>√M/D^4 et q_{n−2}>√M/D^3. Le budget B=D^7 suffit. C'est une majoration de preuve, pas une suggestion de réglage optimal.
+
+Contrôle. Sur un réseau uniforme de pas 1/M, h=2/M assure une cellule entière de chaque côté de tout centre intérieur, pour M assez grand. Un nombre de Liouville passe également. La propriété sélective repose sur les espacements des rationnels de Farey.
+Référence pour l'équivalence entre mauvaise approximabilité et quotients partiels bornés : W. M. Schmidt, « On badly approximable numbers », Mathematika 12 (1965), DOI 10.1112/S002557930000509X.
+
+Un déplacement réel vérifié à tous les niveaux
+-----------------------------------------------
+Partons de c_0=5/8 avec B=10 et K=65. Viser x=(√5−1)/2 en choisissant à chaque coup, parmi les sondes j∈{−32,…,32}, le centre c_{t+1}=c_t+j h_t/64 le plus proche de x. L'axe cible est connu du pilote dans cet exemple. Comme |c_0−x|<h_0/2, et par récurrence, le candidat le plus proche est à distance au plus h_t/128=h_{t+1}/64 de x. Les fenêtres sont emboîtées et ont x pour limite. Le script vérifie par énumération les 36 premiers niveaux payants. Voici en outre une borne uniforme pour tous les niveaux.
+
+Soient F_0=0, F_1=1 et v_n=(F_{n−1},F_n) les vecteurs des convergents de x. Choisissons n tel que F_n≤√M<F_{n+1}. Ici n≥7 et r=F_{n−1}/F_n est dans [8/13,5/8], intervalle stable par r↦1/(1+r). D'un côté de x, les points v_n et v_{n−2} ont des dénominateurs admissibles et sont à distance au plus (11/3)/F_n² de x. En effet, |x−v_n|<1/F_n² et |v_n−v_{n−2}|=1/(F_n F_{n−2})≤(8/3)/F_n². De l'autre côté, prenons v_{n−1} et la fraction portée par v_{n−1}+v_{n−3}. Le second dénominateur est (3r−1)F_n≤F_n. Les distances à x sont au plus [1/r+1/(r(3r−1))]/F_n²≤(39/11)/F_n². On a donc M h_req(x,M)<(11/3)(13/8)²=1859/192.
+
+Pour tout sommet y=p/q dans [0,1], |y−x|=|p²+pq−q²|/[q²(y+1+x)] ≥ 1/[(2+x)M] lorsque q²≤M. Comme 10/64<1/(2+x), le déplacement du centre par rapport à x ne franchit aucun sommet visible. Les deux cellules témoins restent de leurs côtés respectifs. Elles restent dans le faisceau déplacé puisque 1859/192 + 10/64 = 1889/192 < 10. Le pilote ouvre donc réellement à tous les niveaux t≥1, même si le départ initial était rationnel. Ce témoin ne prétend pas minimiser B.
+
+Calculs reproductibles
+----------------------
+Depuis le dossier extrait, exécuter avec Python 3.9 ou ultérieur, bibliothèque standard uniquement :
+  python3 ligne1d_banc.py
+  python3 ligne1d_pilotage.py
+
+Les fichiers JSON livrent les 36 états de chaque test. Dans le banc à centre fixe, le coût est fourni à la fois sous forme exacte (coeff_x × x + constante) et arrondi à huit décimales certifiées. Le fichier ligne1d_fibonacci.txt établit les deux extrêmes asymptotiques pour le nombre d'or immobile.

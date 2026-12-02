@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# Large external datasets of the Kirkwood side-study (re-fetchable, see manifest)
+kirkwood_farey/data/aei.npy
+kirkwood_farey/data/mba_jpl.csv

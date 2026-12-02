@@ -7,3 +7,5 @@ kirkwood_farey/data/aei.npy
 kirkwood_farey/data/mba_jpl.csv
 # Unrelated local project, never published here
 seam/
+# Local build outputs (submission archives)
+dist/

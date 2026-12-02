@@ -7,9 +7,10 @@
 \usepackage{booktabs,tabularx,array,longtable}
 \usepackage{microtype}
 \usepackage{graphicx}
+\usepackage{capt-of}
 \graphicspath{{../figures/out/}{figures/}}
 \usepackage{hyperref}
-\hypersetup{hidelinks}
+\hypersetup{hidelinks,pdfauthor={Julien Tournier}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -34,7 +35,7 @@
 \setcounter{bottomnumber}{2}
 \setcounter{totalnumber}{4}
 \title{Farey Crossings under Dyadic Zoom:\\ Diophantine Bounds and Finite-Horizon Viability}
-\author{} % Author details to be supplied by the authors.
+\author{Julien Tournier} % Affiliation and ORCID to be supplied.
 \date{}
 \begin{document}
 \maketitle
@@ -90,7 +91,7 @@ holds for the induced angular complex: its vertices form a contiguous boundary a
 \begin{figure}[htbp]
  \centering
  \includegraphics[width=.96\linewidth,height=.70\textheight,keepaspectratio]{fig1_sector.pdf}
- \caption{The height-truncated Farey sector and a crossing window. Indicate the angular centre $\theta$, the two boundary angles $\theta\pm h$, a mixed face intersecting both halves, a pure-left and a pure-right witness face, and the path between them in the full-edge adjacency dual. All displayed faces of the path must be resolved at the same $M$ and have their vertices inside the window. A contact at a single vertex is not an edge of the dual.}
+ \caption{The height-truncated Farey sector and a crossing window. The angular centre $\theta$ and the boundary angles $\theta\pm h$ delimit a window containing a mixed face intersecting both halves, a pure-left and a pure-right witness face, and the path between them in the full-edge adjacency dual. All displayed faces of the path are resolved at the same $M$ and have their vertices inside the window. A contact at a single vertex is not an edge of the dual.}
  \label{fig:sector}
 \end{figure}
 
@@ -329,7 +330,7 @@ The first height remains required on $R_{30},\ldots,R_{37}$. At $R_{38}$ a secon
 \begin{figure}[htbp]
  \centering
  \includegraphics[width=.96\linewidth,height=.70\textheight,keepaspectratio]{fig2_blackout.pdf}
- \caption{Two-stage closure for the fixed seam $\theta=10e^\circ$. Plot the reduced required cost $U_k$ relative to the constant budget $B_0$ (horizontal line $U_k/B_0=1$). The plateau of height $27\,202\,084\,961\,061$ on $R_{30}$--$R_{37}$ is followed at $R_{38}$ by the threshold $417\,616\,144\,293\,541$. A dashed extension of the first plateau gives the counterfactual reopening at $R_{39}$; the measured reopening is $R_{43}$. Mark the thirteen consecutive closed states and distinguish actual plateaux from the counterfactual duration.}
+ \caption{Two-stage closure for the fixed seam $\theta=10e^\circ$. The ordinate is the reduced required cost $U_k$ relative to the constant budget $B_0$ (horizontal line $U_k/B_0=1$). The plateau of height $27\,202\,084\,961\,061$ on $R_{30}$--$R_{37}$ is followed at $R_{38}$ by the threshold $417\,616\,144\,293\,541$. A dashed extension of the first plateau gives the counterfactual reopening at $R_{39}$; the measured reopening is $R_{43}$. Filled markers and the bracket identify the thirteen consecutive closed states, and the dashed curve distinguishes the counterfactual duration from the observed plateaux.}
  \label{fig:10e}
 \end{figure}
 
@@ -428,7 +429,7 @@ This formula, not just the overall amplitude, is needed for the bronze case beca
 \begin{figure}[htbp]
  \centering
  \includegraphics[width=.96\linewidth,height=.70\textheight,keepaspectratio]{fig3_periodic.pdf}
- \caption{Periodic staircase and dyadic sampling. Display the normalized corner products $H_jG_j$ and $H_j^-G_j$ versus logarithmic width over one period, with the budget $B=30$ indicated. Show the two positive-width active steps in the bronze case and their logarithmic lengths separately; a limiting zero-width step contributes no phase length. The open fractions are the relative logarithmic lengths in \eqref{eq:freq}. The plot is a representation of the asymptotic corners, not a fitted finite-sample envelope.}
+ \caption{Periodic staircase and dyadic sampling. The normalized corner products $H_jG_j$ and $H_j^-G_j$ are represented against logarithmic width over one period, with a horizontal line at budget $B=30$. The two positive-width active steps in the bronze case are distinguished and their logarithmic lengths are labelled separately; a limiting zero-width step contributes no phase length. The open fractions are the relative logarithmic lengths in \eqref{eq:freq}. The curves represent asymptotic corners, not fitted finite-sample envelopes.}
  \label{fig:bands}
 \end{figure}
 
@@ -508,7 +509,7 @@ Table~\ref{tab:line} isolates two effects. At $b=2$, the denser uniform grid ope
 \begin{figure}[htbp]
  \centering
  \includegraphics[width=.96\linewidth,height=.70\textheight,keepaspectratio]{fig4_matched.pdf}
- \caption{A matched window at $t=14$ and $b=10$ for the fixed slope with eight digits 1, one digit 59, and then only 1. Here $M=3\,276\,800$, $Q=1810$, and both Farey and the uniform equal-count grid have $996\,023$ vertices on $[0,1]$. The three Farey vertices in the window, $1105/1789$, $1084/1755$, and $1063/1721$, all lie to the right of the centre. The uniform grid has six vertices in the same window, with indices $615202$--$615207$ over denominator $996022$, three on either side. Use the same horizontal scale and the same closed boundaries in the two panels. Both nonempty induced complexes have Euler characteristic one; only the uniform grid has a crossing.}
+ \caption{A matched window at $t=14$ and $b=10$ for the fixed slope with eight digits 1, one digit 59, and then only 1. Here $M=3\,276\,800$, $Q=1810$, and both Farey and the uniform equal-count grid have $996\,023$ vertices on $[0,1]$. The three Farey vertices in the window, $1105/1789$, $1084/1755$, and $1063/1721$, all lie to the right of the centre. The uniform grid has six vertices in the same window, with indices $615202$--$615207$ over denominator $996022$, three on either side. The two panels share a horizontal scale and identical closed boundaries. Both nonempty induced complexes have Euler characteristic one; only the uniform grid has a crossing.}
  \label{fig:matched}
 \end{figure}
 
@@ -614,7 +615,7 @@ The budget sweep in Table~\ref{tab:depth}(b) fixes the nominal half-width clock 
 \begin{figure}[htbp]
  \centering
  \includegraphics[width=.96\linewidth,height=.70\textheight,keepaspectratio]{fig5_lamp.pdf}
- \caption{Local steering and its finite-horizon controls. (a) At $M=3200$ and $h=0.9375^\circ$, plot $F$, $D$, $F/D$ and the crossing bit at the eleven prescribed offsets around $3/1$. (b) Opening counts of the 150 combined-rule and 150 passive centres after freezing at $t=21$, through $t=37$. The combined rule drops from 150 to 64 open states at the first new level. (c) Fraction of ones and pooled geometric mean on the nine realized budgets of Table~\ref{tab:depth}(b), with the readable-digit counts indicated. The apparent optimum concerns the recorded finite sample; do not interpolate a universal curve or a limiting law.}
+ \caption{Local steering and its finite-horizon controls. (a) Values of $F$, $D$, $F/D$ and the crossing bit at the eleven prescribed offsets around $3/1$ for $M=3200$ and $h=0.9375^\circ$. (b) Opening counts of the 150 combined-rule and 150 passive centres after freezing at $t=21$, through $t=37$. The combined rule drops from 150 to 64 open states at the first new level. (c) Fraction of ones and pooled geometric mean on the nine realized budgets of Table~\ref{tab:depth}(b), with the readable-digit counts indicated. The apparent optimum concerns the recorded finite sample; the points neither specify a universal interpolating curve nor establish a limiting law.}
  \label{fig:lamp}
 \end{figure}
 
@@ -765,7 +766,7 @@ In Table~\ref{tab:matchedlaser}, every one of the thirty deep trajectory maxima 
 \begin{figure}[htbp]
  \centering
  \includegraphics[width=.96\linewidth,height=.70\textheight,keepaspectratio]{fig6_lookahead.pdf}
- \caption{Common-start comparison of held-candidate horizons. For each of the 30 initial angles, connect the maximum reduced cost $u$ on levels $12$--35 for $W=1,2,3$ (and hybrid, if displayed) with a thin line. Use a logarithmic cost scale and retain the trajectory pairing. All 30 maxima decrease from $W=2$ to $W=3$; between $W=1$ and $W=2$ the counts are 13 decreases, two ties and 15 increases. Indicate the reduced budget $40.5$ and the hybrid's 720/720 deep openings, distinct from its full-run 1058/1080.}
+ \caption{Common-start comparison of held-candidate horizons and the hybrid policy. Each thin line connects the maximum reduced cost $u$ on levels $12$--35 for one of the 30 initial angles across $W=1,2,3$ and the hybrid policy. The costs are plotted on a logarithmic scale, retaining the trajectory pairing. All 30 maxima decrease from $W=2$ to $W=3$; between $W=1$ and $W=2$ the counts are 13 decreases, two ties and 15 increases. The dotted horizontal line marks the reduced budget $40.5$. The hybrid's 720/720 deep openings are distinct from its full-run 1058/1080.}
  \label{fig:lookahead}
 \end{figure}
 
@@ -902,7 +903,7 @@ The two attained budgets and the empty intervening interval separate $\mathcal F
 \begin{figure}[htbp]
  \centering
  \includegraphics[width=.96\linewidth,height=.70\textheight,keepaspectratio]{fig7_isolated.pdf}
- \caption{Mechanism of the isolated budget in the coupled 65-probe lattice. Plot the first-pointing angles $s+j\sqrt3 B/(12800)$ for signed probes $j=-32,\ldots,32$ against $B$, and the fixed rational contact $\theta(13/2)$. The angle $\theta(11/2)$ bounds the next envelope component of possible crossing centres; below $B_+$ it is not reachable at the first move. Mark the intersection for $j=9$ at $B_*$, the smaller intersections $9B_*/j$ for $j=10,\ldots,32$ eliminated by start 7, and the feasible contact at $B_+$. An inset on the budget axis shows the isolated point and the open infeasible interval $(B_*,B_+)$. These are exact boundary statements for the prescribed starts and closed halves, not interpolated success rates.}
+ \caption{Mechanism of the isolated budget in the coupled 65-probe lattice. The first-pointing angles $s+j\sqrt3 B/(12800)$ for signed probes $j=-32,\ldots,32$ are represented against $B$ together with the fixed rational contact $\theta(13/2)$. The angle $\theta(11/2)$ bounds the next envelope component of possible crossing centres; below $B_+$ it is not reachable at the first move. The highlighted intersections identify $j=9$ at $B_*$, the smaller intersections $9B_*/j$ for $j=10,\ldots,32$ eliminated by start 7, and the feasible contact at $B_+$. An inset on the budget axis shows the isolated point and the open infeasible interval $(B_*,B_+)$. These are exact boundary statements for the prescribed starts and closed halves, not interpolated success rates.}
  \label{fig:isolated}
 \end{figure}
 
@@ -1056,9 +1057,10 @@ For the continuum certificate, a complete finite algorithm for a cell partition 
 \end{enumerate}
 For the lower recurrence in the fixed-mobility certificate, compute every $P_t(n)$ in \eqref{eq:minimax-dp} for $t=1,2,3$ using the same seam oracle. The ordered comparisons of interval values (or equal state identities) choose the maximum and then minimum. For the coupled exclusions, the explicit three finite meshes and \eqref{eq:viability-sets} give a separate procedure using face incidence, not the numerical forecast. For upper witnesses at any stated budget, use the route indices with the corresponding lattice recurrence. At each level form the closed window, and enumerate the full induced complex by the same mediant recursion, retaining vertices, edges, and triangles with their respective endpoints inside. Mark a face pure left if its maximum vertex angle is at most the centre, pure right if its minimum is at least the centre. Join two intact faces precisely when they share an edge. A breadth-first search from all pure-left faces succeeds exactly if it reaches any pure-right face. Check Euler independently. The single contact equality at the symbolic budget is resolved before this search, not by a tolerance on the crossing bit. This supplies a direct way to check the route witnesses below without reproducing the controller's heuristic or tie choices.
 
-\begin{table}[htbp]
+\begin{center}
+ \begin{minipage}{\textwidth}
  \centering\small
- \caption{Finite threshold certificate, with continuation panels below. Panel (a) reports the held-candidate policy thresholds with the initial level scored. Each entry is the maximum of the required reduced costs for its own recorded 30 paths, rounded to two decimals. Panels (b)--(c) certify the continuum bound, (d) the fixed-mobility lower recurrence, (e)--(f) the coupled exclusion, (g)--(h) full route witnesses, and (i) the secondary passive baseline.}\label{tab:A3}
+ \captionof{table}{Finite threshold certificate, with continuation panels below. Panel (a) reports the held-candidate policy thresholds with the initial level scored. Each entry is the maximum of the required reduced costs for its own recorded 30 paths, rounded to two decimals. Panels (b)--(c) certify the continuum bound, (d) the fixed-mobility lower recurrence, (e)--(f) the coupled exclusion, (g)--(h) full route witnesses, and (i) the secondary passive baseline.}\label{tab:A3}
  \textit{(a) Held-candidate policy thresholds, $t=0,\ldots,35$}\par\smallskip
  \begin{tabular}{@{}rrrrr@{}}\toprule
  $K$ & $W=3$ & $W=4$ & $W=5$ & $W=6$\\\midrule
@@ -1071,7 +1073,8 @@ For the lower recurrence in the fixed-mobility certificate, compute every $P_t(n
 65 & 84.17 & 84.17 & 84.17 & 84.17\\
 \bottomrule
  \end{tabular}
-\end{table}
+ \end{minipage}
+\end{center}
 
 \noindent The exact initial-state cost for start 7 has interval enclosure
 \[ [84.171147160097235802,84.171147160097235803]. \]
@@ -1167,10 +1170,12 @@ $t$ & $n_1$ & $U_1^+$ & $n_2$ & $U_2^+$ & $n_3$ & $U_3^+$\\\midrule\endhead
 \end{longtable}
 \endgroup
 
+\begin{samepage}
 \noindent\textit{Table A3 (continued), (d) Post-pointing fixed-mobility thresholds.} The held-candidate policy with $K=65,W=3$ has binding start 23 at level 24, and the certified decimal enclosure
 \[
  [30.600455583700750,\;30.600455583701660].
 \]
+\end{samepage}
 The unrounded bisection endpoints in the certificate are $30.60045558370075013954\ldots$ (infeasible for this path) and $30.60045558370165963424\ldots$ (feasible); 1080 upper-endpoint and one lower-endpoint triangulations verify the claims. These endpoints concern the recorded rule, not arbitrary paths. For the recentering optimum, start 19 gives the following exhaustive three-move recurrence, with interval enclosures displayed outwards at twelve decimal places:
 \begin{center}\small
 \begin{tabular}{@{}rrrrl@{}}\toprule
@@ -1200,7 +1205,8 @@ The full envelope contains 24 vertices, 34 edges and 11 faces. Labels $L_{\mathc
 \end{minipage}
 \end{center}
 
-\begin{center}\small
+\begin{center}
+\begin{minipage}{\textwidth}\centering\small
 \textit{Table A3 (continued), (f) Exhaustive smaller-budget exclusion by start 7}\par\smallskip
 \begin{tabular}{@{}rrrrrrr@{}}\toprule
  &\multicolumn{2}{c}{$t=1$}&\multicolumn{2}{c}{$t=2$}&\multicolumn{2}{c}{$t=3$}\\
@@ -1232,6 +1238,7 @@ $j$ & Tested & Viable & Tested & Viable & Tested & Viable\\\midrule
 \end{tabular}\par\smallskip
 \begin{minipage}{0.94\textwidth}\footnotesize
 For each $j$ the budget is $9B_*/j$ exactly. A tested count is the size of the deduplicated candidate set generated by the previous viable set and all 65 probes. A dash denotes an already empty viable set. The integer recurrence is \eqref{eq:viability-sets}; all comparisons for these candidates are strictly separated by the 80-decimal outward enclosures.
+\end{minipage}
 \end{minipage}
 \end{center}
 

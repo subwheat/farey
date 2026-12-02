@@ -26,4 +26,4 @@ The audit's group-specific entry points are `python src/static_seams.py`, `pytho
 
 ## Publication checklist
 
-This is a local repository, not a public deposit. Replace the blank author field in the manuscript and placeholder author metadata in `CITATION.cff`. Confirm licensing and the author list, publish the repository, add the public repository URL and Zenodo DOI when assigned, and choose the journal/arXiv license and formatting requirements. No DOI or publication status is invented. Code is MIT; data and figures are CC BY 4.0 (see [LICENSE](LICENSE)).
+This is a local repository, not a public deposit. The manuscript and `CITATION.cff` identify Julien Tournier; affiliation and ORCID remain to be supplied. Confirm licensing and the author list, publish the repository, add the public repository URL and Zenodo DOI when assigned, and choose the journal/arXiv license and formatting requirements. No DOI or publication status is invented. Code is MIT; data and figures are CC BY 4.0 (see [LICENSE](LICENSE)).

@@ -36,6 +36,6 @@ Auto-audit Euler (V - E + F = 1 ou 0) vérifié sur 100 % des états.
   3.00 |    97.5%             3.53       1.0%    18.79
   5.00 |    99.0%             2.38       2.0%    18.41
 
-Temps d'exécution total : 7.02 s
+Temps d'exécution total : 7.20 s
 ==================================================================================================
 Certificat JSON écrit dans : replayed_passive.json

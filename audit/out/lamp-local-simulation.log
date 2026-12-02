@@ -44,5 +44,5 @@ min_F_seeker           |   8.9  1.76  7.32 3.59 |   2.9 4.141 4.108  42.7  50.7 
     theta= 44.43172°  certCF=[2, 1, 1, 1, 1, 1, 2, 1, 4, 3]
     theta= 44.44448°  certCF=[2, 1, 1, 1, 1, 1, 2, 2, 1, 2, 1, 1]
     theta= 23.78400°  certCF=[4, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1]
-Temps d'exécution total : 7.70 s
+Temps d'exécution total : 7.64 s
 Certificat JSON écrit dans : replayed_local.json

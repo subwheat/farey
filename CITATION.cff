@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Please cite this repository and its accompanying manuscript when using the code or data."
 title: "Farey Crossings under Dyadic Zoom: Diophantine Bounds and Finite-Horizon Viability"
 type: software
-version: 1.0.1
-date-released: "2026-12-02"
+version: 1.0.2
+date-released: "2026-12-03"
 authors:
   - family-names: "Tournier"
     given-names: "Julien"

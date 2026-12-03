@@ -26,6 +26,6 @@ The audit's group-specific entry points are `python src/static_seams.py`, `pytho
 
 ## Citation and licence
 
-Julien Tournier, *Farey Crossings under Dyadic Zoom: Diophantine Bounds and Finite-Horizon Viability*, version 1.0.1, December 2026. Repository: <https://github.com/subwheat/farey>. Archived on Zenodo, concept DOI [10.5281/zenodo.24752805](https://doi.org/10.5281/zenodo.24752805) (resolves to the latest version). See [CITATION.cff](CITATION.cff).
+Julien Tournier, *Farey Crossings under Dyadic Zoom: Diophantine Bounds and Finite-Horizon Viability*, version 1.0.2, December 2026. Repository: <https://github.com/subwheat/farey>. Archived on Zenodo, concept DOI [10.5281/zenodo.24752805](https://doi.org/10.5281/zenodo.24752805) (resolves to the latest version). See [CITATION.cff](CITATION.cff).
 
-Version 1.0.1 publishes the full manuscript (Sections 1–6 and Appendix A) together with the original v0.1.1 certificate bundle (commit `5fac86d`). It supersedes v1.0.0, which contained only a draft of Sections 1–3. Code is MIT; data and figures are CC BY 4.0 (see [LICENSE](LICENSE)). No journal publication status is claimed.
+Version 1.0.1 publishes the full manuscript (Sections 1–6 and Appendix A) together with the original v0.1.1 certificate bundle (commit `5fac86d`). It supersedes v1.0.0, which contained only a draft of Sections 1–3. Version 1.0.2 answers an external review: it cites Dani's correspondence, presents the matched line controls (Table 4) as an illustration fixed in advance by the spacing bounds, and states the limited meaning of "certified". No numerical result changed. Code is MIT; data and figures are CC BY 4.0 (see [LICENSE](LICENSE)). No journal publication status is claimed.
